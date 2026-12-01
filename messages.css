@@ -748,11 +748,6 @@
     margin: 0;
 }
 
-#campus-map {
-    height: 340px;
-    border-radius: 10px;
-}
-
 /* REQUIRED: height */
 .spot-list {
     display: flex;
@@ -797,6 +792,81 @@
 
 #map-confirm-btn:disabled {
     opacity: .4;
+}
+
+/* ---------- Input row: fit on small phones ---------- */
+.chat-form {
+    align-items: center;
+}
+
+.chat-form input {
+    min-width: 0;
+    /* lets the input shrink instead of pushing buttons out */
+}
+
+.chat-pin {
+    font-size: 1.1rem;
+    line-height: 1;
+}
+
+.chat-send {
+    flex-shrink: 0;
+    white-space: nowrap;
+    /* "보내기" stays on one line */
+}
+
+/* ---------- Meeting point bar on phones ---------- */
+.meeting-point-bar {
+    flex-shrink: 0;
+    /* the messages area can't squash it */
+    margin: 6px 10px;
+    padding: 6px 12px;
+}
+
+/* ---------- Map modal on phones ---------- */
+.map-modal-content {
+    max-height: 92vh;
+    overflow-y: auto;
+    /* scroll inside the modal if the screen is short */
+}
+
+#campus-map {
+    height: 45vh;
+    /* replaces the fixed 340px on phones */
+    min-height: 240px;
+}
+
+.spot-list {
+    flex-wrap: nowrap;
+    /* one row of chips you can swipe sideways */
+    overflow-x: auto;
+    padding-bottom: 4px;
+}
+
+.spot-list button {
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+/* ---------- Very small phones (≤ 400px) ---------- */
+@media (max-width: 400px) {
+    .chat-form {
+        gap: 0.375rem;
+        padding: 0.625rem 0.625rem;
+    }
+
+    .chat-form input {
+        padding: 0.5rem 0.75rem;
+    }
+
+    .chat-attach {
+        width: 38px;
+        height: 38px;
+    }
+
+    .chat-send {
+        padding: 0.5rem 0.875rem;
+    }
 }
 
 /* =====================================================
@@ -852,6 +922,16 @@
     .chat-tab {
         flex: none;
         /* tablet+: normal button size */
+    }
+
+    #campus-map {
+        height: 340px;
+    }
+
+    .spot-list {
+        flex-wrap: wrap;
+        /* chips wrap normally on wide screens */
+        overflow-x: visible;
     }
 }
 
