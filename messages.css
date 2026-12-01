@@ -678,13 +678,14 @@
 
 /* pinned bar */
 .meeting-point-bar {
+    flex-shrink: 0;
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 8px 14px;
-    margin: 6px 12px;
-    background: #eef6f1;
-    border: 1px solid #cfe5d8;
+    margin: 6px 10px;
+    padding: 6px 12px;
+    background-color: var(--ewha-green-light);
+    border: 1px solid var(--border);
     border-radius: 10px;
 }
 
@@ -697,24 +698,11 @@
     min-width: 0;
 }
 
-.mp-label {
-    font-size: 11px;
-    color: #00462A;
-    font-weight: 600;
-}
-
 .mp-name {
     font-size: 14px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-}
-
-.meeting-point-bar button {
-    border: none;
-    background: none;
-    cursor: pointer;
-    color: #00462A;
 }
 
 /* modal */
@@ -728,52 +716,11 @@
     z-index: 2000;
 }
 
-.map-modal-content {
-    background: #fff;
-    width: min(560px, 92vw);
-    border-radius: 14px;
-    padding: 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
 
 .map-modal-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-}
-
-.map-modal-header h3 {
-    margin: 0;
-}
-
-/* REQUIRED: height */
-.spot-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-}
-
-.spot-list button {
-    border: 1px solid #00462A;
-    color: #00462A;
-    background: #fff;
-    border-radius: 999px;
-    padding: 4px 10px;
-    font-size: 12px;
-    cursor: pointer;
-}
-
-.spot-list button:hover {
-    background: #00462A;
-    color: #fff;
-}
-
-#spot-name-input {
-    padding: 8px;
-    border: 1px solid #ccc;
-    border-radius: 8px;
 }
 
 .map-modal-footer {
@@ -782,16 +729,137 @@
     gap: 8px;
 }
 
-#map-confirm-btn {
-    background: #00462A;
-    color: #fff;
-    border: none;
-    padding: 8px 14px;
-    border-radius: 8px;
+.mp-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--ewha-green);
 }
 
-#map-confirm-btn:disabled {
-    opacity: .4;
+.mp-view-btn {
+    flex-shrink: 0;
+    padding: 0.3rem 0.875rem;
+    border: 1px solid var(--ewha-green);
+    border-radius: 999px;
+    background-color: var(--card-bg);
+    color: var(--ewha-green);
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.mp-view-btn:hover {
+    background-color: var(--ewha-green);
+    color: #fff;
+}
+
+/* Round ✕ buttons (remove meeting point + close map) - same feel as .chat-back */
+.icon-btn {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: none;
+    border-radius: 50%;
+    background: none;
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    cursor: pointer;
+}
+
+.icon-btn:hover {
+    background-color: var(--ewha-green-light);
+    color: var(--ewha-green);
+}
+
+/* ---------- Map modal ---------- */
+.map-modal-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    width: min(560px, 92vw);
+    padding: 1rem 1.125rem;
+    border-radius: 16px;
+    background-color: var(--card-bg);
+    box-shadow: var(--shadow-sm);
+}
+
+.map-modal-header h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.spot-chip {
+    padding: 0.3rem 0.75rem;
+    border: 1px solid var(--ewha-green);
+    border-radius: 999px;
+    background-color: var(--card-bg);
+    color: var(--ewha-green);
+    font: inherit;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.spot-chip:hover {
+    background-color: var(--ewha-green);
+    color: #fff;
+}
+
+.map-name-input {
+    padding: 0.625rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    /* same pill as the chat input */
+    background-color: var(--bg-sidebar);
+    font: inherit;
+    outline: none;
+}
+
+.map-name-input:focus {
+    border-color: var(--ewha-green);
+}
+
+/* Footer buttons: same shape as .chat-send */
+.map-btn {
+    padding: 0.625rem 1.25rem;
+    border-radius: 10px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.map-btn-secondary {
+    border: 1px solid var(--border);
+    background-color: var(--bg-sidebar);
+    color: var(--text-main);
+}
+
+.map-btn-secondary:hover {
+    border-color: var(--ewha-green);
+    color: var(--ewha-green);
+}
+
+.map-btn-primary {
+    border: none;
+    background-color: var(--ewha-green);
+    color: #fff;
+}
+
+.map-btn-primary:hover:not(:disabled) {
+    background-color: var(--ewha-green-hover);
+}
+
+.map-btn-primary:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
 }
 
 /* ---------- Input row: fit on small phones ---------- */
@@ -815,14 +883,6 @@
     /* "보내기" stays on one line */
 }
 
-/* ---------- Meeting point bar on phones ---------- */
-.meeting-point-bar {
-    flex-shrink: 0;
-    /* the messages area can't squash it */
-    margin: 6px 10px;
-    padding: 6px 12px;
-}
-
 /* ---------- Map modal on phones ---------- */
 .map-modal-content {
     max-height: 92vh;
@@ -834,6 +894,7 @@
     height: 45vh;
     /* replaces the fixed 340px on phones */
     min-height: 240px;
+    border-radius: 10px;
 }
 
 .spot-list {
@@ -841,11 +902,8 @@
     /* one row of chips you can swipe sideways */
     overflow-x: auto;
     padding-bottom: 4px;
-}
-
-.spot-list button {
-    flex-shrink: 0;
-    white-space: nowrap;
+    display: flex;
+    gap: 6px;
 }
 
 /* ---------- Very small phones (≤ 400px) ---------- */
@@ -866,6 +924,11 @@
 
     .chat-send {
         padding: 0.5rem 0.875rem;
+    }
+
+    .map-btn {
+        flex: 1;
+        padding: 0.625rem 0.75rem;
     }
 }
 

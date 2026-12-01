@@ -544,7 +544,7 @@ document.addEventListener("meetingpoint:set", (e) => {
     if (!typedMessages[openId]) typedMessages[openId] = [];
     typedMessages[openId].push({
         mine: true,
-        text: "📍 Let's meet at " + e.detail.name,
+        text: t("chat.meet.bubble").replace("{name}", e.detail.name),
         time: new Date()
     });
     renderMessages();

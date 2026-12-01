@@ -145,13 +145,15 @@
                                 </a>
                             </header>
                             <div id="meeting-point-bar" class="meeting-point-bar hidden">
-                                <span class="mp-icon">📍</span>
+                                <span class="mp-icon" aria-hidden="true">📍</span>
                                 <div class="mp-text">
-                                    <div class="mp-label">Meeting point</div>
+                                    <div class="mp-label" data-i18n="chat.meet.label">Meeting point</div>
                                     <div id="mp-name" class="mp-name"></div>
                                 </div>
-                                <button id="mp-view-btn" type="button">View</button>
-                                <button id="mp-remove-btn" type="button" title="Remove">✕</button>
+                                <button id="mp-view-btn" type="button" class="mp-view-btn"
+                                    data-i18n="chat.meet.view">View</button>
+                                <button id="mp-remove-btn" type="button" class="icon-btn"
+                                    aria-label="Remove meeting point" data-i18n-aria="chat.meet.remove">✕</button>
                             </div>
 
                             <!-- Middle: messages -->
@@ -178,7 +180,8 @@
                                             d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48" />
                                     </svg>
                                 </button>
-                                <button id="pick-place-btn" type="button" class="chat-attach chat-pin" title="Choose meeting point" aria-label="Choose meeting point">📍</button>
+                                <button id="pick-place-btn" type="button" class="chat-attach chat-pin"
+                                    aria-label="Choose meeting point" data-i18n-aria="chat.meet.pick">📍</button>
 
                                 <button type="submit" class="chat-send" data-i18n="chat.send">Send</button>
                             </form>
@@ -189,18 +192,22 @@
         </div>
     </div>
 
-    <div id="map-modal" class="map-modal hidden">
+    <div id="map-modal" class="map-modal hidden" role="dialog" aria-modal="true" aria-labelledby="map-modal-title">
         <div class="map-modal-content">
             <div class="map-modal-header">
-                <h3>Choose a meeting spot</h3>
-                <button id="map-close-btn" type="button">✕</button>
+                <h3 id="map-modal-title" data-i18n="chat.meet.title">Choose a meeting spot</h3>
+                <button id="map-close-btn" type="button" class="icon-btn" aria-label="Close"
+                    data-i18n-aria="chat.meet.close">✕</button>
             </div>
             <div id="spot-list" class="spot-list"></div>
             <div id="campus-map"></div>
-            <input id="spot-name-input" type="text" placeholder="Place name (e.g. ECC B4 entrance)" />
+            <input id="spot-name-input" class="map-name-input" type="text" maxlength="100"
+                placeholder="Place name (e.g. ECC B4 entrance)" data-i18n-placeholder="chat.meet.namePlaceholder">
             <div class="map-modal-footer">
-                <button id="map-cancel-btn" type="button">Cancel</button>
-                <button id="map-confirm-btn" type="button" disabled>Set as meeting point</button>
+                <button id="map-cancel-btn" type="button" class="map-btn map-btn-secondary"
+                    data-i18n="chat.meet.cancel">Cancel</button>
+                <button id="map-confirm-btn" type="button" class="map-btn map-btn-primary" data-i18n="chat.meet.confirm"
+                    disabled>Set as meeting point</button>
             </div>
         </div>
     </div>
