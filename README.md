@@ -7,7 +7,7 @@ Team **code_till_death** · Open Software Platform (Fall 2026)
 **Live site:** https://zhanerkesha.github.io/project_for_osp/
 
 ## Features
-- **Ewha-only accounts** — sign up with @ewha.ac.kr / @ewhain.net and verify by email
+- **Ewha-only accounts** — sign up with `@ewha.ac.kr` / `@ewhain.net` and verify by email
 - **Buy & Sell, Rent & Borrow, Student Services, Study Notes** in one place
 - **Search and categories** to find items quickly
 - **Favorites and 1:1 chat** with sellers
