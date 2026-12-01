@@ -263,6 +263,10 @@
       "register.error.profile":
         "Could not save your profile. Please try again.",
       "nav.login": "👤 Log In",
+      "nav.backToProfile": "Back to Profile",
+      "search.placeholder": "Enter item title, course code, or keyword...",
+      "legal.backToRegister": "Back to Registration",
+      "legal.backToSettings": "Back to Settings",
       "nav.logout": "Log out",
       "login.remember": "Remember me",
       "login.error.emailRequired": "Please enter your email address.",
@@ -559,6 +563,10 @@
       "register.error.profile":
         "프로필을 저장할 수 없습니다. 다시 시도해 주세요.",
       "nav.login": "👤 로그인",
+      "nav.backToProfile": "프로필로 돌아가기",
+      "search.placeholder": "물품명, 학수번호 또는 키워드를 입력하세요...",
+      "legal.backToRegister": "회원가입으로 돌아가기",
+      "legal.backToSettings": "설정으로 돌아가기",
       "nav.logout": "로그아웃",
       "login.remember": "로그인 상태 유지",
       "login.error.emailRequired": "이메일 주소를 입력해 주세요.",

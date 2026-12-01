@@ -84,12 +84,26 @@
       </main>
 
       <nav class="legal-footer">
-        <a href="index.html">← <span data-i18n="login.back">Back to Marketplace</span></a>
-        <a href="terms.html"><span data-lang="en">Terms of Use</span><span data-lang="ko">이용약관</span></a>
+        <a href="register.html" id="legalBack">← <span data-i18n="legal.backToRegister">Back to Registration</span></a>
+        <a href="terms.html" id="legalOther"><span data-lang="en">Terms of Use</span><span data-lang="ko">이용약관</span></a>
       </nav>
     </div>
 
     <script src="listings-i18n.js"></script>
     <script src="lang-toggle.js"></script>
+    <script>
+      // Opened from Settings (?from=settings): "Back" returns to Settings and the
+      // Terms/Privacy link keeps that. Otherwise "Back" goes to Registration.
+      (function () {
+        if (new URLSearchParams(window.location.search).get("from") !== "settings") return;
+        var back = document.getElementById("legalBack");
+        var other = document.getElementById("legalOther");
+        var label = back.querySelector("span");
+        back.setAttribute("href", "profile.html#settings");
+        label.setAttribute("data-i18n", "legal.backToSettings");
+        label.textContent = window.EwhaI18n ? window.EwhaI18n.t("legal.backToSettings") : "Back to Settings";
+        other.setAttribute("href", other.getAttribute("href") + "?from=settings");
+      })();
+    </script>
   </body>
 </html>

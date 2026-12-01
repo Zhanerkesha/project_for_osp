@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="listings.css">
     <link rel="stylesheet" href="auth-ui.css">
+    <link rel="stylesheet" href="back-link.css">
 </head>
 <body data-requires-auth>
     <div class="app-layout">
@@ -40,6 +41,12 @@
             </header>
 
             <main class="page-content">
+                <a href="profile.html" class="backlink">
+                    <span aria-hidden="true">←</span>
+                    <span data-i18n="nav.backToProfile">Back to Profile</span>
+                </a>
+
+
                 <div class="page-header mylist-header">
                     <div>
                         <h1 data-i18n="mylist.title">📋 My Listings</h1>
@@ -114,6 +121,7 @@
         </div>
     </div>
     <script src="listings-i18n.js"></script>
+    <script src="lang-toggle.js"></script>
     <!-- Modules: listings-data.js imports Firebase, so both files load as modules (they still run in this order). -->
     <script type="module" src="listings-data.js"></script>
     <script type="module" src="my-listings.js"></script>
