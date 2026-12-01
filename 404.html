@@ -112,6 +112,7 @@
                 function applyLang(lang) {
                     const normalized = lang === 'ko' ? 'ko' : 'en';
                     const dict = STRINGS_404[normalized];
+
                     document.documentElement.setAttribute('lang', normalized);
                     try { localStorage.setItem('lang', normalized); } catch (e) {}
 
@@ -122,12 +123,16 @@
                             else el.textContent = dict[key];
                         }
                     });
+
                     document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
                         const key = el.getAttribute('data-i18n-placeholder');
                         if (dict[key] !== undefined) el.setAttribute('placeholder', dict[key]);
                     });
+
                     const btn = document.getElementById('langToggle');
-                    if (btn) btn.textContent = normalized === 'ko' ? '🌐 KO ▾' : '🌐 EN ▾';
+                    if (btn) {
+                        btn.textContent = normalized === 'ko' ? '🌐 KO ▾' : '🌐 EN ▾';
+                    }
                 }
 
                 document.addEventListener('DOMContentLoaded', () => {

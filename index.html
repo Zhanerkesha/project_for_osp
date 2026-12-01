@@ -229,6 +229,7 @@
                         'badge.buy': 'Buy',
                         'badge.rent': 'Rent',
                         'badge.notes': 'Notes',
+                        'badge.service': 'Service',
                         'price.free': 'Free',
                         'btn.addItem': '➕ Add item',
                         'widget.exchangeTitle': 'Campus Exchange',
@@ -263,6 +264,7 @@
                         'badge.buy': '판매',
                         'badge.rent': '대여',
                         'badge.notes': '노트',
+                        'badge.service': '서비스',
                         'price.free': '무료',
                         'btn.addItem': '➕ 물품 등록하기',
                         'widget.exchangeTitle': '캠퍼스 직거래',
@@ -280,7 +282,7 @@
                     const dict = HOME_STRINGS[normalized];
 
                     document.documentElement.setAttribute('lang', normalized);
-                    try  {
+                    try {
                         localStorage.setItem('lang', normalized);
                     } catch (e) {}
 
@@ -312,28 +314,37 @@
                     });
                 }
 
-                document.addEventListener('DOMContentLoaded', () => {
+                function initLang() {
                     let saved = 'en';
-                    try { 
-                        saved = localStorage.getItem('lang') || 'en'; 
+                    try {
+                        saved = localStorage.getItem('lang') || 'en';
                     } catch (e) {}
                     setLanguage(saved);
 
                     const topToggle = document.getElementById('langToggle');
                     if (topToggle) {
-                        topToggle.addEventListener('click', () => {
+                        topToggle.onclick = function () {
                             const current = document.documentElement.getAttribute('lang') || 'en';
                             setLanguage(current === 'en' ? 'ko' : 'en');
-                        });
+                        };
                     }
 
                     document.querySelectorAll('.lang-pills .pill').forEach(pill => {
-                        pill.addEventListener('click', () => setLanguage(pill.dataset.lang));
+                        pill.onclick = function () {
+                            setLanguage(pill.dataset.lang);
+                        };
                     });
-                });
-            }) ();
+                }
+
+                if (document.readyState === 'loading') {
+                    document.addEventListener('DOMContentLoaded', initLang);
+                } else {
+                    initLang();
+                }
+            })();
         </script>
         <script type="module" src="auth-ui.js"></script>
         <script type="module" src="favorites.js"></script>
+        <script type="module" src="home.js"></script>
     </body>
 </html>
