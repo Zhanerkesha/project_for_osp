@@ -52,8 +52,10 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     /* phone: one column, list on top, chat below */
-    grid-template-rows: minmax(0, 1fr); /*visible side fills the screen*/
-    height: 75vh; /*75% of the screen*/
+    grid-template-rows: minmax(0, 1fr);
+    /*visible side fills the screen*/
+    height: 75vh;
+    /*75% of the screen*/
     background-color: var(--card-bg);
     border: 1px solid var(--border);
     border-radius: 16px;
@@ -65,7 +67,8 @@
     display: flex;
     flex-direction: column;
     min-height: 0;
-    overflow: hidden; /*noting overlaps with the chat window*/
+    overflow: hidden;
+    /*noting overlaps with the chat window*/
 }
 
 .chat-window {
@@ -651,7 +654,8 @@
     padding: 8px 10px;
     border-radius: 10px;
     background-color: rgba(0, 0, 0, 0.06);
-    color: inherit;                      /* white in green bubbles, dark in grey */
+    color: inherit;
+    /* white in green bubbles, dark in grey */
     text-decoration: none;
 }
 
@@ -666,6 +670,133 @@
 .chat-bubble-file-size {
     font-size: 0.72rem;
     opacity: 0.75;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* pinned bar */
+.meeting-point-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 14px;
+    margin: 6px 12px;
+    background: #eef6f1;
+    border: 1px solid #cfe5d8;
+    border-radius: 10px;
+}
+
+.mp-icon {
+    font-size: 20px;
+}
+
+.mp-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.mp-label {
+    font-size: 11px;
+    color: #00462A;
+    font-weight: 600;
+}
+
+.mp-name {
+    font-size: 14px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.meeting-point-bar button {
+    border: none;
+    background: none;
+    cursor: pointer;
+    color: #00462A;
+}
+
+/* modal */
+.map-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, .45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+}
+
+.map-modal-content {
+    background: #fff;
+    width: min(560px, 92vw);
+    border-radius: 14px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.map-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.map-modal-header h3 {
+    margin: 0;
+}
+
+#campus-map {
+    height: 340px;
+    border-radius: 10px;
+}
+
+/* REQUIRED: height */
+.spot-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.spot-list button {
+    border: 1px solid #00462A;
+    color: #00462A;
+    background: #fff;
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.spot-list button:hover {
+    background: #00462A;
+    color: #fff;
+}
+
+#spot-name-input {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+
+.map-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+#map-confirm-btn {
+    background: #00462A;
+    color: #fff;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+}
+
+#map-confirm-btn:disabled {
+    opacity: .4;
 }
 
 /* =====================================================
@@ -689,7 +820,7 @@
         display: flex;
     }
 
-        /* tablet+: tabs, header always visible */
+    /* tablet+: tabs, header always visible */
     .page-content:has(.chat-layout.is-chat-open) .chat-tabs {
         display: flex;
     }
