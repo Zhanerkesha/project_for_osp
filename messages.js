@@ -21,6 +21,8 @@ import {
     saveMyLookup
 } from "./messages-data.js";
 
+import { watchMeetingPoint } from "./meeting-map.js";
+
 // ---------- 1. Page elements ----------
 const tabs = document.querySelectorAll(".chat-tab");
 const layout = document.getElementById("chatLayout");
@@ -315,6 +317,7 @@ function openChat(id) {
     fillHeader(conversation);
     renderChatList();          // move the green highlight
     renderMessages();
+    watchMeetingPoint(id, conversation.type === "listing");
     input.focus();
 }
 
@@ -533,6 +536,19 @@ form.addEventListener("submit", (event) => {
     input.value = "";
     renderMessages();
     renderChatList();
+});
+
+// Meeting point chosen on the map -> show it as my sample message
+document.addEventListener("meetingpoint:set", (e) => {
+    if (!openId) return;
+    if (!typedMessages[openId]) typedMessages[openId] = [];
+    typedMessages[openId].push({
+        mine: true,
+        text: t("chat.meet.bubble").replace("{name}", e.detail.name),
+        time: new Date()
+    });
+    renderMessages();
+    renderChatList();   // update the preview in the list
 });
 
 // ---------- 12. Add a person by email ----------
