@@ -1,5 +1,4 @@
 # Ewha Market
-
 A campus-only marketplace where verified Ewha students buy, sell, rent and trade
 items and services — no app install needed.
 Team **code_till_death** · Open Software Platform (Fall 2026)
@@ -33,6 +32,7 @@ open the folder in VS Code, and start it with the Live Server extension.
 | --- | --- | --- | --- | --- | --- |
 | [Firebase JS SDK](https://github.com/firebase/firebase-js-sdk) – Auth | 10.14.1 | Apache-2.0 | Sign-up, login, email verification, password reset | Supabase Auth | Built-in email verification enforces Ewha-only access; runs fully in the browser on static hosting |
 | [Firebase JS SDK](https://github.com/firebase/firebase-js-sdk) – Firestore | 10.14.1 | Apache-2.0 | Listings, users, favorites, real-time chat | Supabase, PocketBase | Flexible documents fit 3 listing types; real-time sync makes chat work without our own server |
+| [Fuse.js](https://www.fusejs.io) | 7.0.0 | Apache-2.0 | Typo-tolerant fuzzy search on `search.html` | Lunr.js | Lightweight client-side fuzzy matching with zero backend setup |
 | [Lucide](https://lucide.dev) | 0.468.0 | ISC | Category icons | Font Awesome | Free, no attribution required, consistent style |
 | [Git](https://git-scm.com) | — | GPL-2.0 | Branches, pull requests, peer review | — | Lets 6 members build in parallel |
 
