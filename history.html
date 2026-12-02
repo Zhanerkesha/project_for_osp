@@ -8,6 +8,7 @@
 
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="history.css">
+    <link rel="stylesheet" href="auth-ui.css">
 </head>
 
 <body>
@@ -66,6 +67,24 @@
         <!-- MAIN CONTENT -->
         <div class="main-wrapper">
 
+            <!-- TOPBAR -->
+            <header class="topbar">
+                <form action="search.html" method="GET" class="search-bar">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" name="q" data-i18n-placeholder="search.placeholder"
+                        placeholder="Enter item title, course code, or keyword..." aria-label="Enter item title">
+                    <a href="search.html" class="filter-btn" title="Filters">🎛️</a>
+                </form>
+
+                <div class="topbar-actions">
+                    <button id="langToggle" class="lang-btn" type="button">🌐 EN ▾</button>
+                    <a href="messages.html" class="icon-btn" title="Chat">💬</a>
+                    <a href="login.html" class="login-pill" title="Profile / Log In">
+                        <span data-i18n="nav.login">Log In</span>
+                    </a>
+                </div>
+            </header>
+
             <main class="page-content history-page">
 
                 <header class="history-header">
@@ -76,15 +95,6 @@
                         </p>
                     </div>
 
-                    <div class="history-actions">
-                        <button id="languageToggle" class="lang-btn" type="button">
-                            🌐 EN ▾
-                        </button>
-
-                        <a href="messages.html" class="icon-btn" title="Chat">
-                            💬
-                        </a>
-                    </div>
                 </header>
 
                 <section class="history-section">
@@ -132,8 +142,10 @@
         </div>
     </div>
 
+    <script src="listings-i18n.js"></script>
+    <script src="lang-toggle.js"></script>
     <script type="module" src="history.js"></script>
-    <script type="module" src="lang-toggle.js"></script>
+    <script type="module" src="auth-ui.js"></script>
 </body>
 
 </html>
