@@ -1,0 +1,41 @@
+/* Ewha Market - small "Back to Profile" link at the top of My Listings, Favorites and History.
+   Own file so no teammate's stylesheet (or style.css) has to change. */
+
+.backlink {
+    display: inline-flex;
+    align-items: center;
+    gap: .375rem;
+    margin: 0 0 .875rem;
+    padding: .375rem .75rem .375rem .5rem;
+    border-radius: 1.875rem;
+    color: var(--ewha-green, #00462a);
+    font-size: .8125rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color .2s ease;
+}
+
+.backlink span[aria-hidden="true"] {
+    display: inline-block;
+    transition: transform .2s ease;
+}
+
+.backlink:hover {
+    background: var(--ewha-green-light, #e6f0ec);
+}
+
+.backlink:hover span[aria-hidden="true"] {
+    transform: translateX(-.1875rem);
+}
+
+.backlink:focus-visible {
+    outline: .125rem solid var(--ewha-green, #00462a);
+    outline-offset: .125rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .backlink,
+    .backlink span[aria-hidden="true"] {
+        transition: none;
+    }
+}

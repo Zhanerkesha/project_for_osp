@@ -150,6 +150,23 @@ import { paintButton } from './favorites.js';
             sellerAvatar.textContent = sellerName.trim().charAt(0).toUpperCase() || '👤';
         }
 
+        // The seller card opens the seller's public profile (student.html)
+        const sellerCard = document.querySelector('.item-seller');
+        if (sellerCard && listing.ownerId) {
+            const profileUrl =
+                'student.html?id=' + encodeURIComponent(listing.ownerId);
+
+            sellerCard.style.cursor = 'pointer';
+            sellerCard.setAttribute('role', 'link');
+            sellerCard.setAttribute('tabindex', '0');
+            sellerCard.addEventListener('click', function () {
+                window.location.href = profileUrl;
+            });
+            sellerCard.addEventListener('keydown', function (event) {
+                if (event.key === 'Enter') window.location.href = profileUrl;
+            });
+        }
+
         const breadcrumbs = document.querySelector('.item-breadcrumbs');
         if (breadcrumbs) {
             const category = breadcrumbs.querySelectorAll('a')[1];
