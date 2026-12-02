@@ -14,8 +14,7 @@ import {
   ReCaptchaV3Provider,
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app-check.js";
 
-const SITE_KEY = "PASTE_RECAPTCHA_V3_SITE_KEY_HERE";
-
+const SITE_KEY = "6LdRcz0uAAAAAMrZfZvWOjm_F7kLAkNAoNps6RgZ";
 if (SITE_KEY.startsWith("PASTE_")) {
   console.info("App Check is off: set SITE_KEY in app-check.js");
 } else {
