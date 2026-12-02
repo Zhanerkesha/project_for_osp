@@ -78,10 +78,10 @@
             <main class="page-content student-page">
 
                 <!-- Loading -->
-                <section class="student-state" id="studentLoading" role="status">
+                <div class="student-state" id="studentLoading" role="status">
                     <div class="student-spinner" aria-hidden="true"></div>
                     <p data-i18n="student.loading">Loading profile…</p>
-                </section>
+                </div>
 
                 <!-- Not found -->
                 <section class="student-state" id="studentMissing" hidden>
@@ -146,17 +146,17 @@
                         <div class="student-listings-head">
                             <h2 id="stuListingsTitle" data-i18n="student.listings">Active listings</h2>
 
-                            <div class="student-tabs" role="tablist" aria-label="Listing type" id="stuTabs">
-                                <button type="button" role="tab" data-filter="all" aria-selected="true">
+                            <div class="student-tabs" role="group" aria-label="Listing type" id="stuTabs">
+                                <button type="button" data-filter="all" aria-pressed="true">
                                     <span data-i18n="student.tabAll">All</span> <em id="cntAll">0</em>
                                 </button>
-                                <button type="button" role="tab" data-filter="buy" aria-selected="false">
+                                <button type="button" data-filter="buy" aria-pressed="false">
                                     <span data-i18n="student.tabBuy">Buy</span> <em id="cntBuy">0</em>
                                 </button>
-                                <button type="button" role="tab" data-filter="rent" aria-selected="false">
+                                <button type="button" data-filter="rent" aria-pressed="false">
                                     <span data-i18n="student.tabRent">Rent</span> <em id="cntRent">0</em>
                                 </button>
-                                <button type="button" role="tab" data-filter="service" aria-selected="false">
+                                <button type="button" data-filter="service" aria-pressed="false">
                                     <span data-i18n="student.tabService">Services</span> <em id="cntService">0</em>
                                 </button>
                             </div>
