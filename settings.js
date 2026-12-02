@@ -6,6 +6,7 @@
 
 import { auth, db } from "./firebase-config.js";
 import { uploadImage } from "./cloudinary.js";
+import { actionCodeSettings } from "./auth-common.js";
 
 import {
   onAuthStateChanged,
@@ -470,7 +471,7 @@ passwordBtn.addEventListener("click", async () => {
 
   passwordBtn.disabled = true;
   try {
-    await sendPasswordResetEmail(auth, currentUser.email);
+    await sendPasswordResetEmail(auth, currentUser.email, actionCodeSettings);
     setStatus(securityStatus, "settings.security.passwordSent", "success", {
       email: currentUser.email,
     });
@@ -488,7 +489,7 @@ verifyBtn.addEventListener("click", async () => {
 
   verifyBtn.disabled = true;
   try {
-    await sendEmailVerification(currentUser);
+    await sendEmailVerification(currentUser, actionCodeSettings);
     setStatus(securityStatus, "settings.security.verifySent", "success");
   } catch (error) {
     console.error("[settings] verification email failed:", error);
