@@ -84,7 +84,7 @@
       </main>
 
       <nav class="legal-footer">
-        <a href="register.html" id="legalBack">← <span data-i18n="legal.backToRegister">Back to Registration</span></a>
+        <a href="register.html" id="legalBack">← <span data-lang="en" data-i18n="legal.backToRegister">Back to Registration</span><span data-lang="ko">회원가입으로 돌아가기</span></a>
         <a href="privacy.html" id="legalOther"><span data-lang="en">Privacy Policy</span><span data-lang="ko">개인정보 처리방침</span></a>
       </nav>
     </div>
@@ -93,16 +93,35 @@
     <script src="lang-toggle.js"></script>
     <script>
       // Opened from Settings (?from=settings): "Back" returns to Settings and the
-      // Terms/Privacy link keeps that. Otherwise "Back" goes to Registration.
+      // Terms/Privacy link keeps that. Otherwise "Back" goes to Registration (or closes tab).
       (function () {
-        if (new URLSearchParams(window.location.search).get("from") !== "settings") return;
-        var back = document.getElementById("legalBack");
+        var back = document.getElementById("legalBack") || document.getElementById("backToRegister");
         var other = document.getElementById("legalOther");
-        var label = back.querySelector("span");
-        back.setAttribute("href", "profile.html#settings");
-        label.setAttribute("data-i18n", "legal.backToSettings");
-        label.textContent = window.EwhaI18n ? window.EwhaI18n.t("legal.backToSettings") : "Back to Settings";
-        other.setAttribute("href", other.getAttribute("href") + "?from=settings");
+        if (!back) return;
+
+        if (new URLSearchParams(window.location.search).get("from") === "settings") {
+          var label = back.querySelector("span");
+          back.setAttribute("href", "profile.html#settings");
+          if (label) {
+            label.setAttribute("data-i18n", "legal.backToSettings");
+            label.textContent = window.EwhaI18n ? window.EwhaI18n.t("legal.backToSettings") : "Back to Settings";
+          }
+          if (other) {
+            other.setAttribute("href", other.getAttribute("href") + "?from=settings");
+          }
+          return;
+        }
+
+        back.addEventListener("click", function (event) {
+          var fromRegister = /register\.html/.test(document.referrer);
+          if (fromRegister && window.history.length <= 1) {
+            event.preventDefault();
+            window.close();
+            setTimeout(function () {
+              window.location.href = "register.html";
+            }, 300);
+          }
+        });
       })();
     </script>
   </body>
