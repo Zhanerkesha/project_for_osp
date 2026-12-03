@@ -96,8 +96,8 @@
 
                 <header class="history-header">
                     <div>
-                        <h1>Recently Viewed</h1>
-                        <p class="text-muted">
+                        <h1 data-i18n="history.title">Recently Viewed</h1>
+                        <p class="text-muted" data-i18n="history.subtitle">
                             Listings you have recently explored
                         </p>
                     </div>
@@ -108,14 +108,14 @@
 
                     <div class="history-section-heading">
                         <div>
-                            <h2>Your viewing history</h2>
-                            <p id="historyCount" class="text-muted">
+                            <h2 data-i18n="history.heading">Your viewing history</h2>
+                            <p id="historyCount" class="text-muted" data-i18n="history.loading">
                                 Loading your history...
                             </p>
                         </div>
 
                         <button id="clearHistoryBtn" class="clear-history-btn" type="button" hidden>
-                            Clear History
+                            <span data-i18n="history.clear">Clear History</span>
                         </button>
                     </div>
 
@@ -123,17 +123,17 @@
 
                     <div id="historyEmpty" class="history-empty" hidden>
                         <div class="empty-history-icon">◷</div>
-                        <h3>No recently viewed listings</h3>
-                        <p>
+                        <h3 data-i18n="history.empty.title">No recently viewed listings</h3>
+                        <p data-i18n="history.empty.text">
                             Listings you open will appear here so you can
                             easily find them again.
                         </p>
-                        <a href="index.html" class="browse-listings-btn">
+                        <a  href="index.html" class="browse-listings-btn" data-i18n="history.browse">
                             Browse Listings
                         </a>
                     </div>
 
-                    <p id="historyError" class="history-error" hidden>
+                    <p id="historyError" class="history-error" hidden data-i18n="history.error">
                         Could not load your viewing history. Please refresh
                         the page and try again.
                     </p>
@@ -141,7 +141,7 @@
                 </section>
 
                 <div class="history-back">
-                    <a href="profile.html">← Back to My Profile</a>
+                    <a href="profile.html" data-i18n="history.back">← Back to My Profile</a>
                 </div>
 
             </main>
