@@ -71,3 +71,4 @@ Libraries load from their official CDNs (not redistributed). Versions are pinned
 ## Credits
 - Hero and background photos: [Unsplash](https://unsplash.com) (Unsplash License)
 - Icons: [Lucide](https://lucide.dev) (ISC)
+- Photo gallery: [Swiper](https://swiperjs.com) (MIT)
