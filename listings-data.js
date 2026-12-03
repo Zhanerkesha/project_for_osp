@@ -1,7 +1,7 @@
-// Ewha Market - shared data layer for add-item.html and my-listings.html
+// Ewha Market - shared data layer for add-item.html, my-listings.html and the Home page
 // Owner: Zhanerke
 //
-// Both pages read and write listings ONLY through window.EwhaListings.store,
+// Pages read and write listings ONLY through window.EwhaListings.store,
 // so the pages never talk to Firebase directly. This file connects to:
 //   - Firestore      -> the shared "listings" collection
 //                       (schema: Notion > "3. Tech Stack & Team Rules")
@@ -171,6 +171,20 @@ const store = {
         if (!id) return null;
         const snapshot = await getDoc(doc(db, LISTINGS, id));
         return snapshot.exists() ? fromDoc(snapshot) : null;
+    },
+
+    // All active listings from every student, newest first.
+    // Used by Home (latest items); Search / Categories can use it too.
+    // Filtered by status only and sorted here, so Firestore needs no extra index.
+    getActiveListings: async function () {
+        const snap = await getDocs(query(collection(db, LISTINGS), where('status', '==', 'active')));
+        return snap.docs.map(fromDoc).sort(function (a, b) { return b.createdAt - a.createdAt; });
+    },
+
+    // The newest active listings for the Home page. count = how many (default 6).
+    getLatestListings: async function (count) {
+        const listings = await store.getActiveListings();
+        return listings.slice(0, count || 6);
     },
 
     // Saves a new listing. One write: the id is created first so it can be stored
