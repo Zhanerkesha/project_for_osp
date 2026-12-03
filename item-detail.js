@@ -266,16 +266,22 @@ import { paintButton } from './favorites.js';
         const dots = document.createElement('div');
         dots.className = 'swiper-pagination';
 
-        // Previous / next arrows
+        // Previous / next arrows (labels follow the page language)
+        const label = function (key, fallback) {
+            return (window.EwhaI18n && window.EwhaI18n.t(key)) || fallback;
+        };
+        const prevLabel = function () { return label('itemDetail.gallery.prev', 'Previous photo'); };
+        const nextLabel = function () { return label('itemDetail.gallery.next', 'Next photo'); };
+
         const prev = document.createElement('button');
         prev.type = 'button';
         prev.className = 'swiper-button-prev';
-        prev.setAttribute('aria-label', 'Previous photo');
+        prev.setAttribute('aria-label', prevLabel());
 
         const next = document.createElement('button');
         next.type = 'button';
         next.className = 'swiper-button-next';
-        next.setAttribute('aria-label', 'Next photo');
+        next.setAttribute('aria-label', nextLabel());
 
         gallery.appendChild(dots);
         gallery.appendChild(prev);
@@ -285,9 +291,19 @@ import { paintButton } from './favorites.js';
             pagination: { el: dots, clickable: true },
             navigation: { prevEl: prev, nextEl: next },
             keyboard: { enabled: true },
-            a11y: { enabled: true },
+            a11y: {
+                enabled: true,
+                prevSlideMessage: prevLabel(),
+                nextSlideMessage: nextLabel()
+            },
             observer: true,
             observeParents: true
+        });
+
+        // Update the arrow labels when the language is switched
+        document.addEventListener('ewha:langchange', function () {
+            prev.setAttribute('aria-label', prevLabel());
+            next.setAttribute('aria-label', nextLabel());
         });
     }
 
