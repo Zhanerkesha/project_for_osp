@@ -26,6 +26,7 @@ import {
   submitLabel,
   afterLoginUrl,
   keepNextOnLinks,
+  actionCodeSettings,
 } from "./auth-common.js";
 
 // Student ID: letters and numbers, 4-15 characters (exchange students have letters too).
@@ -252,7 +253,7 @@ resendVerify.addEventListener("click", async () => {
   verifyMessage.clear();
 
   try {
-    await sendEmailVerification(auth.currentUser);
+    await sendEmailVerification(auth.currentUser, actionCodeSettings);
     verifyMessage.show("register.verify.sent", "success");
     startCooldown(RESEND_SECONDS);
   } catch (error) {
@@ -342,7 +343,7 @@ form.addEventListener("submit", async (event) => {
 
     let emailSent = true;
     try {
-      await sendEmailVerification(credential.user);
+      await sendEmailVerification(credential.user, actionCodeSettings);
     } catch (sendError) {
       console.error("Verification email error:", sendError);
       emailSent = false;
