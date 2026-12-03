@@ -291,13 +291,13 @@
     background: rgba(0, 0, 0, .06);
 }
 
-.student-tabs button[aria-selected="true"] {
+.student-tabs button[aria-pressed="true"] {
     background: var(--ewha-green);
     color: #ffffff;
     box-shadow: 0 .125rem .5rem rgba(0, 70, 42, .25);
 }
 
-.student-tabs button[aria-selected="true"] em {
+.student-tabs button[aria-pressed="true"] em {
     background: rgba(255, 255, 255, .22);
 }
 
