@@ -50,9 +50,9 @@ import './listings-data.js';
         const price = Number(listing.price || 0).toLocaleString('ko-KR');
 
         const unit = {
-            per_day: '/ day',
-            per_week: '/ week',
-            per_hour: '/ hour',
+            per_day: t('history.price.perDay'),
+            per_week: t('history.price.perWeek'),
+            per_hour: t('history.price.perHour'),
             once: ''
         }[listing.priceUnit] || '';
 
@@ -95,7 +95,7 @@ import './listings-data.js';
         if (listing.imageUrl) {
             const image = document.createElement('img');
             image.src = listing.imageUrl;
-            image.alt = listing.title || 'Listing image';
+            image.alt = listing.title || t('history.imageAlt');
             imageContainer.appendChild(image);
         } else {
             const placeholder = document.createElement('span');
@@ -113,7 +113,7 @@ import './listings-data.js';
         type.textContent = formatType(listing.listingType);
 
         const title = document.createElement('h3');
-        title.textContent = listing.title || 'Untitled listing';
+        title.textContent = listing.title || t('history.untitled');
 
         const price = document.createElement('div');
         price.className = 'history-card-price';
@@ -123,7 +123,7 @@ import './listings-data.js';
         meta.className = 'history-card-meta';
 
         const seller = document.createElement('span');
-        seller.textContent = listing.ownerNickname || 'Unknown seller';
+        seller.textContent = listing.ownerNickname || t('history.unknownSeller');
 
         const date = document.createElement('span');
         date.textContent = formatViewedDate(viewedAt);

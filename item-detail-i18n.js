@@ -42,7 +42,6 @@
             "itemDetail.filters": "Filters",
             "itemDetail.chat": "Chat",
             "itemDetail.profileLogin": "Profile / Log In",
-            "itemDetail.reviews": "★ 4.9 (18 reviews)",
             "itemDetail.mainNavigation": "Main navigation",
             "nav.home": "Home",
             "nav.categories": "Categories",
@@ -65,12 +64,6 @@
             "itemDetail.error.notFound": "This listing could not be found.",
             "itemDetail.error.load": "Could not load listing. Please check your database connection.",
 
-            "sidebar.home": "🏠 Home",
-            "sidebar.categories": "🗂️ Categories",
-            "sidebar.chat": "💬 Chat",
-            "sidebar.profile": "👤 My Profile",
-            "sidebar.campusHub": "Ewha Campus Hub",
-            "sidebar.verifiedOnly": "Verified students only (@ewha.ac.kr / @ewhain.net)"
         },
 
         ko: {
@@ -102,7 +95,6 @@
             "itemDetail.filters": "필터",
             "itemDetail.chat": "채팅",
             "itemDetail.profileLogin": "프로필 / 로그인",
-            "itemDetail.reviews": "★ 4.9 (18개의 후기)",
             "itemDetail.mainNavigation": "메인 네비게이션",
             "nav.home": "홈",
             "nav.categories": "카테고리",
@@ -125,12 +117,6 @@
             "itemDetail.error.notFound": "물품을 찾을 수 없습니다.",
             "itemDetail.error.load": "물품을 불러오지 못했습니다. 데이터베이스 연결을 확인해 주세요.",
 
-            "sidebar.home": "🏠 홈",
-            "sidebar.categories": "🗂️ 카테고리",
-            "sidebar.chat": "💬 채팅",
-            "sidebar.profile": "👤 내 프로필",
-            "sidebar.campusHub": "이화 캠퍼스 허브",
-            "sidebar.verifiedOnly": "인증된 학생 전용 (@ewha.ac.kr / @ewhain.net)"
         }
     };
 

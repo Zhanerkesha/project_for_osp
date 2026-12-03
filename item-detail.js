@@ -4,6 +4,8 @@
 
 import './listings-data.js';
 import { paintButton } from './favorites.js';
+import { db } from './firebase-config.js';
+import { doc, getDoc } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 
 (function () {
     'use strict';
@@ -160,8 +162,14 @@ import { paintButton } from './favorites.js';
             formatPrice(listing);
 
         // Condition
-        document.getElementById('itemCondition').textContent =
-            '✦ ' + formatCondition(listing.condition);
+        const conditionElement = document.getElementById('itemCondition');
+        if (conditionElement) {
+            const condition = String(listing.condition || '').trim();
+            conditionElement.hidden = !condition;
+            conditionElement.textContent = condition
+                ? '✦ ' + formatCondition(condition)
+                : '';
+        }
 
         // Category
         document.getElementById('itemCategory').textContent =
@@ -229,7 +237,18 @@ import { paintButton } from './favorites.js';
         const sellerAvatar = document.getElementById('sellerAvatar');
         if (sellerAvatar) {
             const sellerName = listing.ownerNickname || t('itemDetail.unknownSeller');
-            sellerAvatar.textContent = sellerName.trim().charAt(0).toUpperCase() || '👤';
+            const fallback = sellerName.trim().charAt(0).toUpperCase() || '👤';
+            sellerAvatar.textContent = fallback;
+
+            if (listing.sellerPhotoURL) {
+                const image = document.createElement('img');
+                image.src = listing.sellerPhotoURL;
+                image.alt = '';
+                image.addEventListener('error', function () {
+                    sellerAvatar.textContent = fallback;
+                }, { once: true });
+                sellerAvatar.replaceChildren(image);
+            }
         }
 
         // The seller card opens the seller's public profile (student.html)
@@ -415,6 +434,19 @@ import { paintButton } from './favorites.js';
             if (!listing) {
                 showErrorKey('itemDetail.error.notFound');
                 return;
+            }
+
+            if (listing.ownerId) {
+                try {
+                    const profileSnapshot = await getDoc(
+                        doc(db, 'publicProfiles', listing.ownerId)
+                    );
+                    if (profileSnapshot.exists()) {
+                        listing.sellerPhotoURL = profileSnapshot.data().photoURL || '';
+                    }
+                } catch (profileError) {
+                    console.warn('Could not load seller profile photo:', profileError);
+                }
             }
 
             saveRecentlyViewed(listing);
