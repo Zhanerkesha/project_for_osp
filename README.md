@@ -36,6 +36,7 @@ open the folder in VS Code, and start it with the Live Server extension.
 | [Lucide](https://lucide.dev) | 0.468.0 | ISC | Category icons | Font Awesome | Free, no attribution required, consistent style | 
 | [Swiper](https://swiperjs.com) | 11.2.10 | MIT | Swipe gallery for listings with several photos on `item-detail.html` | CSS scroll-snap | Touch swiping, pagination dots, keyboard and screen-reader support out of the box |
 | [Git](https://git-scm.com) | — | GPL-2.0 | Branches, pull requests, peer review | — | Lets 6 members build in parallel |
+| [Leaflet](https://leafletjs.com) + [OpenStreetMap](https://www.openstreetmap.org) | 1.9.4 | BSD-2-Clause (map data: ODbL) | Pick a meetup spot on a map in chat (`messages.html`) | Google Maps JS API | Free, no API key or billing; OSM attribution shown on the map |
 
 Libraries load from their official CDNs (not redistributed). Versions are pinned so every page uses the same release.
 
@@ -73,3 +74,4 @@ Libraries load from their official CDNs (not redistributed). Versions are pinned
 - Hero and background photos: [Unsplash](https://unsplash.com) (Unsplash License)
 - Icons: [Lucide](https://lucide.dev) (ISC)
 - Photo gallery: [Swiper](https://swiperjs.com) (MIT)
+- Map: [Leaflet](https://leafletjs.com) (BSD-2-Clause), map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (ODbL)
