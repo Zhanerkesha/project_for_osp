@@ -715,11 +715,11 @@
     function createListingCard(listing) {
 
         const card = createElement(
-            "a",
+            "article",
             "item-card result-card-link"
         );
 
-        card.href = "item-detail.html?id=" +
+        const detailURL = "item-detail.html?id=" +
             encodeURIComponent(listing.id);
 
         // IMAGE
@@ -784,7 +784,16 @@
                 : typeLabels[listing.type]
         );
 
-        imageWrapper.append(image, badge);
+        const imageLink = createElement(
+            "a",
+            "item-image-link"
+        );
+
+        imageLink.href = detailURL;
+
+        imageLink.append(image, badge);
+
+        imageWrapper.appendChild(imageLink);
 
         // LISTING INFORMATION
 
@@ -811,7 +820,173 @@
             listing.description
         );
 
-        info.append(price, title, description);
+        // LISTING TITLE AND ACTION BUTTONS
+
+        const titleRow = createElement(
+            "div",
+            "item-title-row"
+        );
+
+        const titleLink = createElement(
+            "a",
+            "item-title-link"
+        );
+
+        titleLink.href = detailURL;
+        titleLink.appendChild(title);
+
+        const actions = createElement(
+            "div",
+            "item-quick-actions"
+        );
+
+        // WISHLIST BUTTON
+
+        const wishlistButton = createElement(
+            "button",
+            "item-action-btn wishlist-btn"
+        );
+
+        wishlistButton.type = "button";
+
+        wishlistButton.innerHTML = `
+           <svg xmlns="http://www.w3.org/2000/svg"
+               width="18" height="18"
+               viewBox="0 0 24 24"
+               fill="none"
+               stroke="currentColor"
+               stroke-width="2"
+               stroke-linecap="round"
+               stroke-linejoin="round"
+               aria-hidden="true">
+               <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12
+               5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78
+               7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0
+               0-7.78z"/>
+           </svg>
+        `;
+
+
+        function updateWishlistButton() {
+
+            const wishlist = JSON.parse(
+                localStorage.getItem("ewhaWishlist") || "[]"
+            );
+
+            const saved = wishlist.includes(listing.id);
+
+            wishlistButton.classList.toggle("active", saved);
+
+            wishlistButton.title = saved
+                ? "Remove from wishlist"
+                : "Add to wishlist";
+
+            wishlistButton.setAttribute(
+                "aria-label", wishlistButton.title
+            );
+
+            wishlistButton.setAttribute(
+                "aria-pressed", String(saved)
+            );
+        }
+
+        updateWishlistButton();
+
+        wishlistButton.addEventListener("click", function () {
+
+            let wishlist = JSON.parse(
+                localStorage.getItem("ewhaWishlist") || "[]"
+            );
+
+            if (wishlist.includes(listing.id)) {
+
+                wishlist = wishlist.filter(
+                    id => id !== listing.id
+                );
+
+            } else {
+
+                wishlist.push(listing.id);
+
+            }
+
+            localStorage.setItem(
+                "ewhaWishlist",
+                JSON.stringify(wishlist)
+            );
+
+            updateWishlistButton();
+        });
+
+        // SHARE BUTTON
+
+        const shareButton = createElement(
+            "button",
+            "item-action-btn share-btn"
+        );
+
+        shareButton.type = "button";
+        shareButton.title = "Share listing";
+        shareButton.setAttribute("aria-label", "Share listing");
+
+        shareButton.innerHTML = `
+    <svg xmlns="http://www.w3.org/2000/svg"
+        width="18" height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true">
+        <circle cx="18" cy="5" r="3"/>
+        <circle cx="6" cy="12" r="3"/>
+        <circle cx="18" cy="19" r="3"/>
+        <line x1="8.7" y1="13.5" x2="15.3" y2="17.5"/>
+        <line x1="15.3" y1="6.5" x2="8.7" y2="10.5"/>
+    </svg>
+`;
+
+        shareButton.addEventListener("click", async function () {
+
+            const shareURL = new URL(
+                detailURL,
+                window.location.href
+            ).href;
+
+            try {
+
+                if (navigator.share) {
+
+                    await navigator.share({
+                        title: listing.title,
+                        text: "Check out this listing on Ewha Market!",
+                        url: shareURL
+                    });
+
+                } else {
+
+                    await navigator.clipboard.writeText(shareURL);
+
+                    alert("Link copied!");
+
+                }
+
+            } catch (error) {
+
+                if (error.name !== "AbortError") {
+                    window.prompt("Copy this link:", shareURL);
+                }
+
+            }
+
+        });
+
+        actions.append(wishlistButton, shareButton);
+
+        titleRow.append(titleLink, actions);
+
+        info.append(price, titleRow, description);
 
         // COURSE INFORMATION
 
@@ -878,6 +1053,18 @@
     // =====================================
 
     function renderResults(results) {
+        results.forEach(listing => {
+
+            const card = createListingCard(listing);
+
+            searchResults.appendChild(card);
+
+        });
+
+        // Render Lucide icons
+        if (window.lucide) {
+            window.lucide.createIcons();
+        }
 
         searchResults.innerHTML = "";
 
@@ -1560,7 +1747,7 @@
         );
 
     });
-    
+
     // =====================================
     // INITIALIZE SEARCH PAGE
     // =====================================
