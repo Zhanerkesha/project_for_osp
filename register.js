@@ -26,7 +26,7 @@ import {
   submitLabel,
   afterLoginUrl,
   keepNextOnLinks,
-  keepNextOnBackLink,
+  actionCodeSettings,
 } from "./auth-common.js";
 
 // Student ID: letters and numbers, 4-15 characters (exchange students have letters too).
@@ -48,26 +48,12 @@ const confirmInput = $("confirmPassword");
 const termsInput = $("terms");
 
 const message = messenger($("registerMessage"));
-const setBusy = submitLabel(
-  $("registerButton"),
-  "register.submit",
-  "register.loading",
-);
+const setBusy = submitLabel($("registerButton"), "register.submit", "register.loading");
 
 setupPasswordToggle($("togglePassword"), [passwordInput, confirmInput]);
 keepNextOnLinks('a[href^="login.html"]');
-keepNextOnBackLink();
 
-const fields = [
-  nameInput,
-  nicknameInput,
-  typeInput,
-  studentInput,
-  emailInput,
-  passwordInput,
-  confirmInput,
-  termsInput,
-];
+const fields = [nameInput, nicknameInput, typeInput, studentInput, emailInput, passwordInput, confirmInput, termsInput];
 
 /* ---------- field behaviour ---------- */
 
@@ -158,14 +144,7 @@ function validate() {
 
 /* ---------- profile + student ID (one atomic step) ---------- */
 
-async function saveProfile(
-  user,
-  name,
-  nickname,
-  studentType,
-  studentId,
-  major,
-) {
+async function saveProfile(user, name, nickname, studentType, studentId, major) {
   await runTransaction(db, async (tx) => {
     const idRef = doc(db, "studentIds", studentId);
     if ((await tx.get(idRef)).exists()) throw new Error("student-id-taken");
@@ -181,11 +160,13 @@ async function saveProfile(
       studentIdVerified: false, // only an admin / Cloud Function may set this to true
       createdAt: serverTimestamp(),
     });
-
-    // So other students can find me by email in Messages
-    tx.set(doc(db, "emailLookup", user.email.toLowerCase()), {
-      uid: user.uid,
+    // Safe-to-share copy shown on student.html (never contains student ID or email)
+    tx.set(doc(db, "publicProfiles", user.uid), {
       nickname,
+      major,
+      photoURL: "",
+      studentType,
+      createdAt: serverTimestamp(),
     });
   });
 }
@@ -272,7 +253,7 @@ resendVerify.addEventListener("click", async () => {
   verifyMessage.clear();
 
   try {
-    await sendEmailVerification(auth.currentUser);
+    await sendEmailVerification(auth.currentUser, actionCodeSettings);
     verifyMessage.show("register.verify.sent", "success");
     startCooldown(RESEND_SECONDS);
   } catch (error) {
@@ -345,9 +326,7 @@ form.addEventListener("submit", async (event) => {
     );
 
     try {
-      await updateProfile(credential.user, {
-        displayName: nicknameInput.value.trim(),
-      });
+      await updateProfile(credential.user, { displayName: nicknameInput.value.trim() });
       await saveProfile(
         credential.user,
         name,
@@ -364,7 +343,7 @@ form.addEventListener("submit", async (event) => {
 
     let emailSent = true;
     try {
-      await sendEmailVerification(credential.user);
+      await sendEmailVerification(credential.user, actionCodeSettings);
     } catch (sendError) {
       console.error("Verification email error:", sendError);
       emailSent = false;

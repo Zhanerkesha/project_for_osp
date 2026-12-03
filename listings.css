@@ -267,10 +267,17 @@
     margin-bottom: 1.125rem;
 }
 
+.mylist-header .btn-ewha {
+    width: 100%; /* phones: full-width New Listing button */
+    text-align: center;
+}
+
+/* phones: 4 tabs as an even 2 x 2 grid */
 .mylist-tabs {
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     gap: 0.5rem;
-    flex-wrap: wrap;
+    width: 100%;
 }
 
 .mylist-tab {
@@ -415,4 +422,55 @@
         width: auto;
         min-width: 10rem;
     }
+
+    .mylist-header .btn-ewha {
+        width: auto;
+    }
+
+    .mylist-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        width: auto;
+    }
+}
+
+/* Multiple photos (up to 5): thumbnails with a remove button; the first is the cover */
+.additem-preview-grid {
+    flex-wrap: wrap;
+}
+
+.additem-thumb {
+    position: relative;
+}
+
+.additem-thumb-cover {
+    position: absolute;
+    left: 6px;
+    bottom: 6px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background-color: var(--ewha-green);
+    color: #ffffff;
+    font-size: 0.7rem;
+    font-weight: 700;
+}
+
+.additem-thumb-remove {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 26px;
+    height: 26px;
+    border: none;
+    border-radius: 50%;
+    background-color: rgba(0, 0, 0, 0.6);
+    color: #ffffff;
+    font-size: 1rem;
+    line-height: 26px;
+    cursor: pointer;
+}
+
+.additem-thumb-remove:hover,
+.additem-thumb-remove:focus-visible {
+    background-color: rgba(0, 0, 0, 0.85);
 }

@@ -380,3 +380,38 @@ Owner: Sara */
     }
 
 }
+
+/* Swiper gallery (Swiper 11.2.10, MIT) – listings with 2+ photos */
+
+.item-main-image.swiper .swiper-slide {
+    height: 100%;
+}
+
+/* Dots: active dot in Ewha green */
+.item-main-image .swiper-pagination-bullet-active {
+    background: var(--ewha-green);
+}
+
+/* Prev / next arrows */
+.item-main-image .swiper-button-prev,
+.item-main-image .swiper-button-next {
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.8);
+    color: var(--ewha-green);
+    cursor: pointer;
+}
+
+.item-main-image .swiper-button-prev:hover,
+.item-main-image .swiper-button-next:hover {
+    background: #ffffff;
+}
+
+.item-main-image .swiper-button-prev::after,
+.item-main-image .swiper-button-next::after {
+    font-size: 1rem;
+    font-weight: 700;
+}

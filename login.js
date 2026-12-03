@@ -20,7 +20,7 @@ import {
   submitLabel,
   afterLoginUrl,
   keepNextOnLinks,
-  keepNextOnBackLink,
+  actionCodeSettings,
 } from "./auth-common.js";
 
 const $ = (id) => document.getElementById(id);
@@ -33,15 +33,10 @@ const forgotLink = $("forgotLink");
 const resendBtn = $("resendBtn");
 
 const message = messenger($("loginMessage"));
-const setLoginBusy = submitLabel(
-  $("loginButton"),
-  "login.submit",
-  "login.loading",
-);
+const setLoginBusy = submitLabel($("loginButton"), "login.submit", "login.loading");
 
 setupPasswordToggle($("togglePassword"), [passwordInput]);
 keepNextOnLinks('a[href^="register.html"]');
-keepNextOnBackLink();
 
 let unverifiedUser = null;
 let isLoggingIn = false;
@@ -145,7 +140,7 @@ resendBtn.addEventListener("click", async () => {
   resendBtn.disabled = true;
 
   try {
-    await sendEmailVerification(unverifiedUser);
+    await sendEmailVerification(unverifiedUser, actionCodeSettings);
     message.show("login.success.verification", "success");
 
     // Unverified users must not stay signed in
@@ -186,7 +181,7 @@ forgotLink.addEventListener("click", async (event) => {
   }
 
   try {
-    await sendPasswordResetEmail(auth, email);
+    await sendPasswordResetEmail(auth, email, actionCodeSettings);
     message.show("login.success.reset", "success");
   } catch (error) {
     console.error("Password reset error:", error);
