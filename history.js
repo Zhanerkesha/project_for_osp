@@ -9,6 +9,14 @@ import './listings-data.js';
 
     const store = window.EwhaListings.store;
 
+    function t(key, params = {}) {
+        const text = window.EwhaI18n?.t(key) || key;
+
+        return text.replace(/\{(\w+)\}/g, (match, name) => {
+            return params[name] ?? match;
+        });
+    }
+
     const HISTORY_KEY = 'ewhaRecentlyViewed';
 
     const historyGrid = document.getElementById('historyGrid');
@@ -36,7 +44,7 @@ import './listings-data.js';
     // Format listing price
     function formatPrice(listing) {
         if (listing.isFree || listing.priceUnit === 'free') {
-            return 'Free';
+            return t('history.price.free');
         }
 
         const price = Number(listing.price || 0).toLocaleString('ko-KR');
@@ -51,22 +59,25 @@ import './listings-data.js';
         return '₩' + price + unit;
     }
 
-    // Make listing type readable
     function formatType(type) {
-        const types = {
-            buy: 'Buy & Sell',
-            rent: 'Rent & Borrow',
-            service: 'Student Service'
+        const keys = {
+            buy: 'history.type.buy',
+            rent: 'history.type.rent',
+            service: 'history.type.service'
         };
 
-        return types[type] || 'Listing';
+        return t(keys[type] || 'history.type.other');
     }
 
     // Format when the listing was viewed
     function formatViewedDate(timestamp) {
-        if (!timestamp) return 'Recently viewed';
+        if (!timestamp) return t('history.date.recent');
 
-        return 'Viewed ' + new Date(timestamp).toLocaleDateString();
+        const date = new Date(timestamp).toLocaleDateString(
+            window.EwhaI18n?.currentLang() === 'ko' ? 'ko-KR' : 'en-US'
+        );
+
+        return t('history.date.viewed', { date });
     }
 
     // Create one listing card
@@ -173,10 +184,12 @@ import './listings-data.js';
                 return;
             }
 
-            historyCount.textContent =
-                validResults.length + (validResults.length === 1
-                    ? ' listing viewed'
-                    : ' listings viewed');
+            historyCount.textContent = t(
+                validResults.length === 1
+                    ? 'history.count.one'
+                    : 'history.count.other',
+                { n: validResults.length }
+            );
 
             clearButton.hidden = false;
             historyEmpty.hidden = true;
@@ -193,23 +206,21 @@ import './listings-data.js';
         } catch (error) {
             console.error('Error loading history:', error);
             historyError.hidden = false;
-            historyCount.textContent = 'Unable to load history';
+            historyCount.textContent = t('history.count.error');
         }
     }
 
     // Display empty state
     function showEmptyState() {
         historyGrid.replaceChildren();
-        historyCount.textContent = 'No listings viewed yet';
+        historyCount.textContent = t('history.count.none');
         historyEmpty.hidden = false;
         clearButton.hidden = true;
     }
 
     // Clear all viewing history
     clearButton.addEventListener('click', function () {
-        const confirmed = window.confirm(
-            'Are you sure you want to clear your viewing history?'
-        );
+        const confirmed = window.confirm(t('history.confirmClear'));
 
         if (!confirmed) return;
 
@@ -218,5 +229,9 @@ import './listings-data.js';
     });
 
     loadHistory();
+
+    document.addEventListener('ewha:langchange', function () {
+        loadHistory();
+    });
 
 })();

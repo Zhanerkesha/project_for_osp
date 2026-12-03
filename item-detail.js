@@ -14,6 +14,34 @@ import { paintButton } from './favorites.js';
     const loading = document.getElementById('itemLoading');
     const error = document.getElementById('itemError');
     const details = document.getElementById('itemDetails');
+    let renderedListing = null;
+
+    function t(key, params) {
+        return window.EwhaI18n?.t
+            ? window.EwhaI18n.t(key, params)
+            : key;
+    }
+
+    function formatListingType(value) {
+        const key = 'itemDetail.type.' + String(value || '').toLowerCase();
+        const translated = t(key);
+        return translated === key ? formatText(value) : translated;
+    }
+
+    function formatCondition(value) {
+        if (!value) return t('itemDetail.notSpecified');
+        const normalized = String(value).trim();
+        const keys = {
+            'new': 'itemDetail.condition.new',
+            'like new': 'itemDetail.condition.likeNew',
+            'good': 'itemDetail.condition.good',
+            'fair': 'itemDetail.condition.fair'
+        };
+        const key = keys[normalized.toLowerCase()];
+        if (!key) return normalized;
+        const translated = t(key);
+        return translated === key ? normalized : translated;
+    }
 
     // Show an error message
     function showError(message) {
@@ -28,11 +56,23 @@ import { paintButton } from './favorites.js';
         console.error(message);
     }
 
+    function showErrorKey(key) {
+        showError(t(key));
+    }
+
     // Make category codes readable
     function formatText(value) {
-        if (!value) return 'Not specified';
+        if (!value) return t('itemDetail.notSpecified');
 
-        return String(value)
+        const normalized = String(value).trim();
+        const categoryKey = 'cat.' + normalized.toLowerCase().replace(/\s+/g, '_');
+        if (window.EwhaI18n && (
+            window.EwhaI18n.strings?.[window.EwhaI18n.currentLang()]?.[categoryKey]
+        )) {
+            return t(categoryKey);
+        }
+
+        return normalized
             .replace(/_/g, ' ')
             .replace(/\b\w/g, letter => letter.toUpperCase());
     }
@@ -40,24 +80,64 @@ import { paintButton } from './favorites.js';
     // Format the price
     function formatPrice(listing) {
         if (listing.isFree || listing.priceUnit === 'free') {
-            return 'Free';
+            return t('itemDetail.free');
         }
 
         const price = Number(listing.price || 0).toLocaleString('ko-KR');
 
         const units = {
-            per_day: '/ day',
-            per_week: '/ week',
-            per_hour: '/ hour',
+            per_day: t('itemDetail.price.perDay'),
+            per_week: t('itemDetail.price.perWeek'),
+            per_hour: t('itemDetail.price.perHour'),
             once: ''
         };
 
         return '₩' + price + (units[listing.priceUnit] || '');
     }
 
+    // Save a listing to recently viewed history
+    function saveRecentlyViewed(listing) {
+        const HISTORY_KEY = 'ewhaRecentlyViewed';
+
+        const id = listing.listingId || listingId;
+
+        if (!id) return;
+
+        try {
+            // Read the existing history
+            const history = JSON.parse(
+                localStorage.getItem(HISTORY_KEY) || '[]'
+            );
+
+            // Create the new history entry
+            const entry = {
+                id: id,
+                viewedAt: Date.now()
+            };
+
+            // Remove an older entry for this same listing
+            const updatedHistory = Array.isArray(history)
+                ? history.filter(item => item.id !== id)
+                : [];
+
+            // Add this listing to the beginning of the history
+            updatedHistory.unshift(entry);
+
+            // Save the updated history
+            localStorage.setItem(
+                HISTORY_KEY,
+                JSON.stringify(updatedHistory)
+            );
+
+        } catch (error) {
+            console.error('Could not save viewing history:', error);
+        }
+    }
+
     // Display listing information
     function renderListing(listing) {
-        const title = listing.title || 'Untitled listing';
+        renderedListing = listing;
+        const title = listing.title || t('itemDetail.untitled');
         const listingId = listing.listingId || params.get('id');
 
         // Listing title
@@ -66,13 +146,13 @@ import { paintButton } from './favorites.js';
         // Listing type badge
         const typeBadge = document.getElementById('itemTypeBadge');
         if (typeBadge) {
-            typeBadge.textContent = '◇ ' + formatText(listing.listingType);
+            typeBadge.textContent = '◇ ' + formatListingType(listing.listingType);
         }
 
         // Listing type in metadata
         const typeElement = document.getElementById('itemType');
         if (typeElement) {
-            typeElement.textContent = formatText(listing.listingType);
+            typeElement.textContent = formatListingType(listing.listingType);
         }
 
         // Price
@@ -81,7 +161,7 @@ import { paintButton } from './favorites.js';
 
         // Condition
         document.getElementById('itemCondition').textContent =
-            '✦ ' + (listing.condition || 'Not specified');
+            '✦ ' + formatCondition(listing.condition);
 
         // Category
         document.getElementById('itemCategory').textContent =
@@ -105,7 +185,7 @@ import { paintButton } from './favorites.js';
 
         if (locationElement) {
             locationElement.textContent =
-                listing.location || 'Location not specified';
+                listing.location || t('itemDetail.locationNotSpecified');
         }
 
         const postedElement = document.getElementById('itemPosted');
@@ -114,16 +194,18 @@ import { paintButton } from './favorites.js';
             if (createdAt) {
                 const diff = Math.max(0, Date.now() - createdAt);
                 const minutes = Math.floor(diff / 60000);
-                let posted = 'Posted just now';
+                let posted = t('itemDetail.postedJustNow');
                 if (minutes >= 60) {
                     const hours = Math.floor(minutes / 60);
                     posted = hours < 24
-                        ? 'Posted ' + hours + (hours === 1 ? ' hour ago' : ' hours ago')
-                        : 'Posted ' + Math.floor(hours / 24) + (Math.floor(hours / 24) === 1 ? ' day ago' : ' days ago');
+                        ? t(hours === 1 ? 'itemDetail.postedHour' : 'itemDetail.postedHours', { n: hours })
+                        : t(Math.floor(hours / 24) === 1 ? 'itemDetail.postedDay' : 'itemDetail.postedDays', { n: Math.floor(hours / 24) });
                 } else if (minutes > 0) {
-                    posted = 'Posted ' + minutes + (minutes === 1 ? ' minute ago' : ' minutes ago');
+                    posted = t(minutes === 1 ? 'itemDetail.postedMinute' : 'itemDetail.postedMinutes', { n: minutes });
                 }
                 postedElement.textContent = posted;
+            } else {
+                postedElement.textContent = t('itemDetail.postedJustNow');
             }
         }
 
@@ -133,7 +215,7 @@ import { paintButton } from './favorites.js';
 
         if (descriptionElement) {
             descriptionElement.textContent =
-                listing.description || 'No description provided.';
+                listing.description || t('itemDetail.noDescription');
         }
 
         // Seller
@@ -141,12 +223,12 @@ import { paintButton } from './favorites.js';
 
         if (sellerElement) {
             sellerElement.textContent =
-                listing.ownerNickname || 'Unknown seller';
+                listing.ownerNickname || t('itemDetail.unknownSeller');
         }
 
         const sellerAvatar = document.getElementById('sellerAvatar');
         if (sellerAvatar) {
-            const sellerName = listing.ownerNickname || 'Unknown seller';
+            const sellerName = listing.ownerNickname || t('itemDetail.unknownSeller');
             sellerAvatar.textContent = sellerName.trim().charAt(0).toUpperCase() || '👤';
         }
 
@@ -190,6 +272,7 @@ import { paintButton } from './favorites.js';
         if (image) {
             image.src = listing.imageUrl || 'images/ewha.jpg';
             image.alt = title;
+            image.setAttribute('aria-label', t('itemDetail.imageAlt'));
             image.addEventListener('error', function () {
                 if (image.src.endsWith('/images/ewha.jpg')) return;
                 image.src = 'images/ewha.jpg';
@@ -205,10 +288,14 @@ import { paintButton } from './favorites.js';
         if (details) details.hidden = false;
     }
 
+    document.addEventListener('ewha:langchange', function () {
+        if (renderedListing) renderListing(renderedListing);
+    });
+
     // Load listing from the data store
     async function loadListing() {
         if (!listingId) {
-            showError('No listing ID was provided. Please open this page by selecting a listing.');
+            showErrorKey('itemDetail.error.noId');
             return;
         }
 
@@ -216,7 +303,7 @@ import { paintButton } from './favorites.js';
         const store = window.EwhaListings?.store;
 
         if (!store || typeof store.getListing !== 'function') {
-            showError('The listing data store could not be found. Check listings-data.js.');
+            showErrorKey('itemDetail.error.noStore');
             return;
         }
 
@@ -224,15 +311,17 @@ import { paintButton } from './favorites.js';
             const listing = await store.getListing(listingId);
 
             if (!listing) {
-                showError('This listing could not be found.');
+                showErrorKey('itemDetail.error.notFound');
                 return;
             }
+
+            saveRecentlyViewed(listing);
 
             renderListing(listing);
 
         } catch (err) {
             console.error('Error loading listing:', err);
-            showError('Could not load listing. Please check your database connection.');
+            showErrorKey('itemDetail.error.load');
         }
     }
 

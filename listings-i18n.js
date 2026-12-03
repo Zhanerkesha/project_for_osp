@@ -325,6 +325,30 @@
       "logout.text": "Logging you out…",
       "register.success":
         "Account created! We sent a verification email. Please verify it, then log in.",
+
+      // history page
+      "history.title": "Recently Viewed",
+      "history.subtitle": "Listings you have recently explored",
+      "history.heading": "Your viewing history",
+      "history.loading": "Loading your history...",
+      "history.clear": "Clear History",
+      "history.empty.title": "No recently viewed listings",
+      "history.empty.text": "Listings you open will appear here so you can easily find them again.",
+      "history.browse": "Browse Listings",
+      "history.error": "Could not load your viewing history. Please refresh the page and try again.",
+      "history.back": "Back to My Profile",
+      "history.count.one": "{n} listing viewed",
+      "history.count.other": "{n} listings viewed",
+      "history.count.none": "No listings viewed yet",
+      "history.count.error": "Unable to load history",
+      "history.confirmClear": "Are you sure you want to clear your viewing history?",
+      "history.type.buy": "Buy & Sell",
+      "history.type.rent": "Rent & Borrow",
+      "history.type.service": "Student Service",
+      "history.type.other": "Listing",
+      "history.price.free": "Free",
+      "history.date.recent": "Recently viewed",
+      "history.date.viewed": "Viewed {date}",
     },
 
     ko: {
@@ -622,6 +646,30 @@
       "logout.text": "로그아웃하는 중…",
       "register.success":
         "계정이 만들어졌습니다! 인증 이메일을 보냈으니 인증 후 로그인해 주세요.",
+
+      // history page
+      "history.title": "최근 본 게시물",
+      "history.subtitle": "최근에 확인한 게시물입니다",
+      "history.heading": "열람 기록",
+      "history.loading": "열람 기록을 불러오는 중...",
+      "history.clear": "기록 삭제",
+      "history.empty.title": "최근 본 게시물이 없습니다",
+      "history.empty.text": "확인한 게시물이 여기에 표시되어 다시 쉽게 찾을 수 있습니다.",
+      "history.browse": "게시물 둘러보기",
+      "history.error": "열람 기록을 불러오지 못했습니다. 페이지를 새로고침한 후 다시 시도해 주세요.",
+      "history.back": "내 프로필로 돌아가기",
+      "history.count.one": "{n}개 게시물을 확인했습니다",
+      "history.count.other": "{n}개 게시물을 확인했습니다",
+      "history.count.none": "아직 확인한 게시물이 없습니다",
+      "history.count.error": "열람 기록을 불러올 수 없습니다",
+      "history.confirmClear": "열람 기록을 모두 삭제할까요?",
+      "history.type.buy": "판매",
+      "history.type.rent": "대여",
+      "history.type.service": "학생 서비스",
+      "history.type.other": "게시물",
+      "history.price.free": "무료",
+      "history.date.recent": "최근 확인",
+      "history.date.viewed": "{date}에 확인",
     },
   };
 
