@@ -182,6 +182,10 @@ Owner: Sara */
     align-items: center;
 }
 
+.item-meta span[hidden] {
+    display: none;
+}
+
 /* Location Information */
 
 .item-location-info {
@@ -227,6 +231,7 @@ Owner: Sara */
     width: 2.875rem;
     height: 2.875rem;
     min-width: 2.875rem;
+    overflow: hidden;
 
     display: flex;
     align-items: center;
@@ -236,6 +241,13 @@ Owner: Sara */
     border-radius: 50%;
 
     font-size: 1.375rem;
+}
+
+.seller-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
 }
 
 .seller-details {
@@ -257,10 +269,6 @@ Owner: Sara */
 
     font-size: .75rem;
     color: var(--text-muted);
-}
-
-.seller-rating {
-    color: #c38a47;
 }
 
 /* Action Buttons */
