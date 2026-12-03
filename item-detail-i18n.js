@@ -64,12 +64,6 @@
             "itemDetail.error.notFound": "This listing could not be found.",
             "itemDetail.error.load": "Could not load listing. Please check your database connection.",
 
-            "sidebar.home": "Home",
-            "sidebar.categories": "Categories",
-            "sidebar.chat": "Chat",
-            "sidebar.profile": "My Profile",
-            "sidebar.campusHub": "Ewha Campus Hub",
-            "sidebar.verifiedOnly": "Verified students only (@ewha.ac.kr / @ewhain.net)"
         },
 
         ko: {
@@ -123,12 +117,6 @@
             "itemDetail.error.notFound": "물품을 찾을 수 없습니다.",
             "itemDetail.error.load": "물품을 불러오지 못했습니다. 데이터베이스 연결을 확인해 주세요.",
 
-            "sidebar.home": "홈",
-            "sidebar.categories": "카테고리",
-            "sidebar.chat": "채팅",
-            "sidebar.profile": "내 프로필",
-            "sidebar.campusHub": "이화 캠퍼스 허브",
-            "sidebar.verifiedOnly": "인증된 학생 전용 (@ewha.ac.kr / @ewhain.net)"
         }
     };
 

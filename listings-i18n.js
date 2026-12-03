@@ -265,7 +265,13 @@
       "register.error.profile":
         "Could not save your profile. Please try again.",
       "nav.login": "👤 Log In",
+      "nav.home": "Home",
+      "nav.categories": "Categories",
+      "nav.chat": "Chat",
+      "nav.profile": "My Profile",
       "nav.backToProfile": "Back to Profile",
+      "sidebar.hub": "Ewha Campus Hub",
+      "sidebar.verified": "Verified students only",
       "search.placeholder": "Enter item title, course code, or keyword...",
       "legal.backToRegister": "Back to Registration",
       "legal.backToSettings": "Back to Settings",
@@ -333,6 +339,7 @@
         "Account created! We sent a verification email. Please verify it, then log in.",
 
       // history page
+      "history.pageTitle": "Recently Viewed - Ewha Market",
       "history.title": "Recently Viewed",
       "history.subtitle": "Listings you have recently explored",
       "history.heading": "Your viewing history",
@@ -353,8 +360,14 @@
       "history.type.service": "Student Service",
       "history.type.other": "Listing",
       "history.price.free": "Free",
+      "history.price.perDay": "/ day",
+      "history.price.perWeek": "/ week",
+      "history.price.perHour": "/ hour",
       "history.date.recent": "Recently viewed",
       "history.date.viewed": "Viewed {date}",
+      "history.untitled": "Untitled listing",
+      "history.unknownSeller": "Unknown seller",
+      "history.imageAlt": "Listing image",
     },
 
     ko: {
@@ -591,7 +604,13 @@
       "register.error.profile":
         "프로필을 저장할 수 없습니다. 다시 시도해 주세요.",
       "nav.login": "👤 로그인",
+      "nav.home": "홈",
+      "nav.categories": "카테고리",
+      "nav.chat": "채팅",
+      "nav.profile": "마이페이지",
       "nav.backToProfile": "프로필로 돌아가기",
+      "sidebar.hub": "이화 캠퍼스 허브",
+      "sidebar.verified": "이화인 인증 학생 전용",
       "search.placeholder": "물품명, 학수번호 또는 키워드를 입력하세요...",
       "legal.backToRegister": "회원가입으로 돌아가기",
       "legal.backToSettings": "설정으로 돌아가기",
@@ -660,6 +679,7 @@
         "계정이 만들어졌습니다! 인증 이메일을 보냈으니 인증 후 로그인해 주세요.",
 
       // history page
+      "history.pageTitle": "최근 본 게시물 - 이화마켓",
       "history.title": "최근 본 게시물",
       "history.subtitle": "최근에 확인한 게시물입니다",
       "history.heading": "열람 기록",
@@ -680,8 +700,14 @@
       "history.type.service": "학생 서비스",
       "history.type.other": "게시물",
       "history.price.free": "무료",
+      "history.price.perDay": "/ 일",
+      "history.price.perWeek": "/ 주",
+      "history.price.perHour": "/ 시간",
       "history.date.recent": "최근 확인",
       "history.date.viewed": "{date}에 확인",
+      "history.untitled": "제목 없는 게시물",
+      "history.unknownSeller": "알 수 없는 판매자",
+      "history.imageAlt": "게시물 이미지",
     },
   };
 
