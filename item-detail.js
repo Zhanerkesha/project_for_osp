@@ -237,6 +237,7 @@ import { paintButton } from './favorites.js';
 
         if (urls.length < 2 || !gallery || !slides) return;
         if (typeof window.Swiper !== 'function') return; // library did not load
+        if (gallery.swiper) return; // already built (e.g. page re-drawn after a language change)
 
         const total = urls.length;
 
