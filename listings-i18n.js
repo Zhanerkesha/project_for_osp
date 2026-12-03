@@ -69,11 +69,13 @@
       "field.location.select": "Select a campus spot (optional)",
 
       // add-item: photo
-      "additem.step4": "4. Photo",
-      "field.photo.cta": "Click to upload a photo",
-      "field.photo.help": "JPG or PNG, up to 5 MB",
-      "field.photo.remove": "Remove photo",
+      "additem.step4": "4. Photos",
+      "field.photo.cta": "Click to upload photos",
+      "field.photo.help": "JPG or PNG, up to 5 MB each · max 5 photos · the first one is the cover",
       "field.photo.preview": "Selected photo preview",
+      "field.photo.cover": "Cover",
+      "field.photo.removeOne": "Remove this photo",
+      "msg.photoTooMany": "You can add up to 5 photos.",
 
       // add-item: policy & actions
       "policy.title": "📌 Ewha Market content policy",
@@ -404,10 +406,12 @@
       "field.location.select": "캠퍼스 장소 선택 (선택 사항)",
 
       "additem.step4": "4. 사진",
-      "field.photo.cta": "클릭하여 사진 업로드",
-      "field.photo.help": "JPG 또는 PNG, 최대 5MB",
-      "field.photo.remove": "사진 삭제",
+      "field.photo.cta": "클릭하여 사진 업로드 (여러 장 가능)",
+      "field.photo.help": "JPG 또는 PNG, 장당 최대 5MB · 최대 5장 · 첫 번째 사진이 대표 사진",
       "field.photo.preview": "선택한 사진 미리보기",
+      "field.photo.cover": "대표",
+      "field.photo.removeOne": "이 사진 삭제",
+      "msg.photoTooMany": "사진은 최대 5장까지 추가할 수 있어요.",
 
       "policy.title": "📌 이화마켓 게시 규칙",
       "policy.own": "본인이 소유하고 공유할 수 있는 물품과 자료만 올려주세요.",

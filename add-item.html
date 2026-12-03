@@ -211,17 +211,14 @@
 
                     <!-- 4. Photo -->
                     <section class="content-card">
-                        <h2 class="additem-section-title" data-i18n="additem.step4">4. Photo</h2>
+                        <h2 class="additem-section-title" data-i18n="additem.step4">4. Photos</h2>
                         <label class="additem-upload" for="photo">
                             <span class="additem-upload-emoji" aria-hidden="true">📷</span>
-                            <strong data-i18n="field.photo.cta">Click to upload a photo</strong>
-                            <span class="text-muted" data-i18n="field.photo.help">JPG or PNG, up to 5 MB</span>
-                            <input type="file" id="photo" name="photo" accept="image/jpeg,image/png">
+                            <strong data-i18n="field.photo.cta">Click to upload photos</strong>
+                            <span class="text-muted" data-i18n="field.photo.help">JPG or PNG, up to 5 MB each · max 5 photos · the first one is the cover</span>
+                            <input type="file" id="photo" name="photo" accept="image/jpeg,image/png" multiple>
                         </label>
-                        <div id="photoPreview" class="additem-preview" hidden>
-                            <img id="photoPreviewImg" src="" alt="Selected photo preview" data-i18n-aria="field.photo.preview">
-                            <button type="button" id="photoRemove" class="btn-outline-ewha additem-photo-remove" data-i18n="field.photo.remove">Remove photo</button>
-                        </div>
+                        <div id="photoPreview" class="additem-preview additem-preview-grid" hidden></div>
                     </section>
 
                     <!-- 5. Content policy + submit -->

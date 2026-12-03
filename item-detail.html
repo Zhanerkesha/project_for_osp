@@ -8,6 +8,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title data-i18n="itemDetail.pageTitle">Item Details - Ewha Market</title>
     <link rel="stylesheet" href="style.css">
+    <!-- Swiper 11.2.10 (MIT): swipeable photo gallery -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Swiper/11.2.10/swiper-bundle.min.css">
     <link rel="stylesheet" href="item-detail.css">
     <link rel="stylesheet" href="auth-ui.css">
 </head>
@@ -126,9 +128,13 @@
                             <!-- LEFT: IMAGE GALLERY -->
                             <div class="item-gallery">
 
-                                <!-- Main image -->
-                                <div class="item-main-image" id="mainItemImage">
-                                    <img id="itemImage" src="" alt="Listing image">
+                                <!-- Main image (becomes a Swiper gallery when there are 2+ photos) -->
+                                <div class="item-main-image swiper" id="mainItemImage">
+                                    <div class="swiper-wrapper" id="itemSlides">
+                                        <div class="swiper-slide">
+                                            <img id="itemImage" src="" alt="Listing image">
+                                        </div>
+                                    </div>
                                 </div>
 
                             </div>
@@ -230,6 +236,8 @@
     <script src="favorites-i18n.js"></script>
     <script src="item-detail-i18n.js"></script>
     <script src="lang-toggle.js"></script>
+    <!-- Swiper 11.2.10 (MIT) must load before item-detail.js uses it -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Swiper/11.2.10/swiper-bundle.min.js"></script>
     <script type="module" src="item-detail.js"></script>
     <script type="module" src="favorites.js"></script>
     <script type="module" src="auth-ui.js"></script>

@@ -15,6 +15,7 @@
 
     const MAX_PHOTO_BYTES = 5 * 1024 * 1024;
     const ALLOWED_PHOTO_TYPES = ['image/jpeg', 'image/png'];
+    const MAX_PHOTOS = 5; // the first photo is the cover (cards, My Listings, favorites)
 
     const form = document.getElementById('addItemForm');
     const message = document.getElementById('formMessage');
@@ -28,12 +29,12 @@
     const courseFields = document.getElementById('courseFields');
     const photoInput = document.getElementById('photo');
     const photoPreview = document.getElementById('photoPreview');
-    const photoPreviewImg = document.getElementById('photoPreviewImg');
-    const photoRemove = document.getElementById('photoRemove');
 
     const editId = new URLSearchParams(window.location.search).get('id');
-    let existingImageUrl = '';   // photo of the listing being edited
-    let previewObjectUrl = null; // local preview URL (released when replaced)
+    // Photos in display order. Each one is { url, file }:
+    //   - a new photo from this device: file is set, url is a local preview URL
+    //   - a photo already saved on Cloudinary (edit mode): file is null, url is its https link
+    let photos = [];
     let saving = false;
 
     // ---------- helpers ----------
@@ -125,42 +126,84 @@
         }
     }
 
-    // ---------- photo ----------
+    // ---------- photos (up to MAX_PHOTOS) ----------
 
-    function setPreview(src) {
-        if (previewObjectUrl && previewObjectUrl !== src) {
-            URL.revokeObjectURL(previewObjectUrl);
-            previewObjectUrl = null;
-        }
-        photoPreviewImg.src = src || '';
-        photoPreview.hidden = !src;
+    function releasePhoto(photo) {
+        if (photo && photo.file) URL.revokeObjectURL(photo.url);
+    }
+
+    // Draws one thumbnail per photo: the first gets a "Cover" badge, each gets a remove (x) button.
+    function renderPhotos() {
+        photoPreview.innerHTML = '';
+        photos.forEach(function (photo, index) {
+            const item = document.createElement('div');
+            item.className = 'additem-thumb';
+
+            const img = document.createElement('img');
+            img.src = photo.url;
+            img.alt = t('field.photo.preview') + ' ' + (index + 1);
+            item.appendChild(img);
+
+            if (index === 0) {
+                const cover = document.createElement('span');
+                cover.className = 'additem-thumb-cover';
+                cover.textContent = t('field.photo.cover');
+                item.appendChild(cover);
+            }
+
+            const remove = document.createElement('button');
+            remove.type = 'button';
+            remove.className = 'additem-thumb-remove';
+            remove.dataset.index = String(index);
+            remove.setAttribute('aria-label', t('field.photo.removeOne') + ' ' + (index + 1));
+            remove.textContent = '×';
+            item.appendChild(remove);
+
+            photoPreview.appendChild(item);
+        });
+        photoPreview.hidden = photos.length === 0;
     }
 
     function handlePhotoChange() {
-        const file = photoInput.files[0];
-        if (!file) return;
-
-        if (!ALLOWED_PHOTO_TYPES.includes(file.type)) {
-            showMessage(t('msg.photoType'), 'error');
-            photoInput.value = '';
-            return;
-        }
-        if (file.size > MAX_PHOTO_BYTES) {
-            showMessage(t('msg.photoTooBig'), 'error');
-            photoInput.value = '';
-            return;
-        }
+        const files = Array.from(photoInput.files);
+        photoInput.value = ''; // lets the user pick the same file again later
+        if (!files.length) return;
 
         clearMessage();
-        const url = URL.createObjectURL(file);
-        setPreview(url);
-        previewObjectUrl = url;
+        for (const file of files) {
+            if (photos.length >= MAX_PHOTOS) {
+                showMessage(t('msg.photoTooMany'), 'error');
+                break;
+            }
+            if (!ALLOWED_PHOTO_TYPES.includes(file.type)) {
+                showMessage(t('msg.photoType'), 'error');
+                continue;
+            }
+            if (file.size > MAX_PHOTO_BYTES) {
+                showMessage(t('msg.photoTooBig'), 'error');
+                continue;
+            }
+            photos.push({ url: URL.createObjectURL(file), file: file });
+        }
+        renderPhotos();
     }
 
-    function handlePhotoRemove() {
-        photoInput.value = '';
-        existingImageUrl = '';
-        setPreview('');
+    function handlePhotoRemove(event) {
+        const button = event.target.closest('.additem-thumb-remove');
+        if (!button) return;
+        const index = Number(button.dataset.index);
+        releasePhoto(photos[index]);
+        photos.splice(index, 1);
+        renderPhotos();
+    }
+
+    // Uploads the new photos one by one (keeps their order) and returns every photo URL.
+    async function uploadPhotos() {
+        const urls = [];
+        for (const photo of photos) {
+            urls.push(photo.file ? await store.uploadPhoto(photo.file) : photo.url);
+        }
+        return urls;
     }
 
     // ---------- validation ----------
@@ -243,8 +286,9 @@
             }
 
             const listing = buildListing();
-            const file = photoInput.files[0];
-            listing.imageUrl = file ? await store.uploadPhoto(file) : existingImageUrl;
+            const imageUrls = await uploadPhotos();
+            listing.imageUrls = imageUrls;          // all photos, shown as a swipe gallery on item-detail
+            listing.imageUrl = imageUrls[0] || '';  // cover photo, used by cards and My Listings
 
             if (editId) {
                 await store.updateListing(editId, listing);
@@ -295,8 +339,12 @@
         document.getElementById('courseCode').value = listing.courseCode || '';
         document.getElementById('subject').value = listing.subject || '';
 
-        existingImageUrl = listing.imageUrl || '';
-        setPreview(existingImageUrl);
+        // Older listings only have imageUrl; newer ones have the full imageUrls list.
+        const savedUrls = (Array.isArray(listing.imageUrls) && listing.imageUrls.length)
+            ? listing.imageUrls
+            : (listing.imageUrl ? [listing.imageUrl] : []);
+        photos = savedUrls.map(function (url) { return { url: url, file: null }; });
+        renderPhotos();
 
         renderCourseFields();
         renderFreeState();
@@ -323,7 +371,7 @@
     categorySelect.addEventListener('change', renderCourseFields);
     isFreeCheckbox.addEventListener('change', renderFreeState);
     photoInput.addEventListener('change', handlePhotoChange);
-    photoRemove.addEventListener('click', handlePhotoRemove);
+    photoPreview.addEventListener('click', handlePhotoRemove);
     form.addEventListener('submit', handleSubmit);
 
     // Clear the red border as soon as the user fixes a field.
@@ -340,6 +388,7 @@
         renderCourseFields();
         renderFreeState();
         if (!saving) submitBtn.textContent = t(editId ? 'btn.save' : 'btn.post');
+        renderPhotos(); // re-translate the "Cover" badge and button labels
     });
 
     // ---------- start ----------
