@@ -13,12 +13,10 @@
 }
 
 /*---------Top-bar without search---------*/
+/* Layout, gap and position come from .topbar-actions in style.css (same as the home page) */
 .messages-topbar-actions {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
     margin-left: auto;
-    /*push to the right*/
+    /* tablet+: push to the right, since there is no search bar on the left */
 }
 
 /*--------Tabs-------------*/
@@ -936,6 +934,12 @@
    Responsive: tablet and up
    ===================================================== */
 @media (min-width: 768px) {
+
+    /* same height as the home page top bar, which gets it from the search bar (45px) */
+    .messages-topbar {
+        min-height: 2.8125rem;
+    }
+
     .chat-layout {
         grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
         /* 2 columns */
