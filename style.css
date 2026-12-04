@@ -529,23 +529,30 @@ body {
 
 /* + Add item button */
 .add-item-bar {
-    display: block;
-    width: 100%;
-    text-align: center;
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.25rem;
+    z-index: 900;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 50%;
+
     background-color: var(--ewha-green);
     color: #ffffff;
     text-decoration: none;
-    font-weight: 700;
-    font-size: 1rem;
-    padding: 0.875rem; /* before: 14px; */
-    border-radius: 999px;
-    box-shadow: 0 4px 12px rgba(0, 70, 42, 0.25);
-    transition: background-color 0.2s ease, transform 0.15s ease;
+
+    box-shadow: 0 6px 18px rgba(0, 70, 42, 0.35);
+    transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .add-item-bar:hover {
     background-color: var(--ewha-green-hover);
-    transform: translateY(-2px);
+    transform: translateY(-3px) scale(1.04);
+    box-shadow: 0 8px 22px rgba(0, 70, 42, 0.45);
 }
 
 /* 4. Right Column widgets */
