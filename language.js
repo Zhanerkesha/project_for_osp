@@ -616,10 +616,19 @@ Object.entries(listingTranslations).forEach(([english, korean]) => {
 // SAVED LANGUAGE
 // ==========================================
 
-let currentLanguage =
-    localStorage.getItem("ewhaLanguage") === "ko"
-        ? "ko"
-        : "en";
+// The whole site shares ONE saved language: localStorage "lang"
+// (same key as lang-toggle.js, listings-i18n.js, index.html, 404.html).
+// "ewhaLanguage" is the old key; it is still read once so nobody loses their choice.
+let currentLanguage = (function () {
+    try {
+        const saved =
+            localStorage.getItem("lang") ||
+            localStorage.getItem("ewhaLanguage");
+        return saved === "ko" ? "ko" : "en";
+    } catch (error) {
+        return "en";
+    }
+})();
 
 
 // ==========================================
@@ -805,10 +814,10 @@ function applyLanguage(language) {
 
     document.documentElement.lang = currentLanguage;
 
-    localStorage.setItem(
-        "ewhaLanguage",
-        currentLanguage
-    );
+    try {
+        localStorage.setItem("lang", currentLanguage);
+        localStorage.setItem("ewhaLanguage", currentLanguage); // old key, kept in sync
+    } catch (error) {}
 
     translateStaticElements();
     translateDynamicElements();
@@ -892,4 +901,11 @@ document.addEventListener("DOMContentLoaded", function () {
             });
         }
     });
+});
+
+// Language changed in another open tab -> follow it here
+window.addEventListener("storage", function (event) {
+    if (event.key !== "lang") return;
+    if (event.newValue !== "en" && event.newValue !== "ko") return;
+    if (event.newValue !== currentLanguage) applyLanguage(event.newValue);
 });
