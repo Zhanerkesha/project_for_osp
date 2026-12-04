@@ -33,7 +33,7 @@
     padding: 0.5rem 1.625rem;
     border: 1px solid var(--border);
     /* thin light-grey line (color from style.css) */
-    border-radius: 10px;
+    border-radius: 999px;
     background-color: var(--bg-sidebar);
     color: var(--text-main);
     font-weight: 600;
@@ -95,7 +95,7 @@
     border: none;
     background: transparent;
     outline: none;
-    font-size: 0.88rem;
+    font-size: 1rem;
 }
 
 .chat-list {
@@ -307,7 +307,7 @@
 .chat-send {
     padding: 0.625rem 1.375rem;
     border: none;
-    border-radius: 10px;
+    border-radius: 999px;
     background-color: var(--ewha-green);
     color: #fff;
     font-weight: 700;
@@ -447,7 +447,7 @@
     border: 1px solid var(--border);
     border-radius: 999px;
     outline: none;
-    font-size: 0.85rem;
+    font-size: 1rem;
 }
 
 .chat-add-row input:focus {
@@ -829,7 +829,7 @@
 /* Footer buttons: same shape as .chat-send */
 .map-btn {
     padding: 0.625rem 1.25rem;
-    border-radius: 10px;
+    border-radius: 999px;
     font: inherit;
     font-weight: 700;
     cursor: pointer;

@@ -36,15 +36,6 @@
   min-height: 100dvh; /* mobile browsers: ignores the URL bar */
   background: var(--bg-page);
   color: var(--text-main);
-  font-family:
-    "Segoe UI",
-    -apple-system,
-    BlinkMacSystemFont,
-    "Malgun Gothic",
-    "Apple SD Gothic Neo",
-    "Noto Sans KR",
-    Arial,
-    sans-serif;
 }
 
 .auth-body button,
@@ -758,10 +749,6 @@
     flex: 1;
     justify-content: center;
     max-width: 32.8125rem;
-  }
-
-  .login-field .form-control {
-    font-size: 0.92rem;
   }
 
   /* Mouse users: normal-size links instead of big touch targets */
