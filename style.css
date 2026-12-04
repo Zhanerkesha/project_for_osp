@@ -31,7 +31,7 @@ img, video {
 }
 
 body {
-    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', Arial, sans-serif;
     background-color: var(--bg-page);
     color: var(--text-main);
     line-height: 1.45;
