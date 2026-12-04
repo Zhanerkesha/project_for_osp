@@ -171,7 +171,7 @@
                         </section>
 
                         <!-- + Add item button -->
-                        <a href="add-item.html" class="add-item-bar" aria-label="Add item" title="Add item">
+                        <a href="add-item.html" class="add-item-bar" data-i18n-aria="btn.addItem" data-i18n-title="btn.addItem" aria-label="Add item" title="Add item">
                             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
                                 <line x1="12" y1="5" x2="12" y2="19"/>
                                 <line x1="5" y1="12" x2="19" y2="12"/>
@@ -235,7 +235,7 @@
                         'badge.rent': 'Rent',
                         'badge.notes': 'Notes',
                         'price.free': 'Free',
-                        'btn.addItem': '➕ Add item',
+                        'btn.addItem': 'Add item',
                         'widget.exchangeTitle': 'Campus Exchange',
                         'widget.exchangeDesc': 'Safe meetups inside Ewha campus territory.',
                         'widget.language': '🌐 Language',
@@ -269,7 +269,7 @@
                         'badge.rent': '대여',
                         'badge.notes': '노트',
                         'price.free': '무료',
-                        'btn.addItem': '➕ 물품 등록하기',
+                        'btn.addItem': '물품 등록하기',
                         'widget.exchangeTitle': '캠퍼스 직거래',
                         'widget.exchangeDesc': '이화 캠퍼스 내에서 안전하게 만나 거래하세요.',
                         'widget.language': '🌐 언어 설정',
@@ -304,6 +304,20 @@
                         const key = el.getAttribute('data-i18n-placeholder');
                         if (dict[key] !== undefined) {
                             el.setAttribute('placeholder', dict[key]);
+                        }
+                    });
+
+                    document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+                        const key = el.getAttribute('data-i18n-aria');
+                        if (dict[key] !== undefined) {
+                            el.setAttribute('aria-label', dict[key]);
+                        }
+                    });
+
+                    document.querySelectorAll('[data-i18n-title]').forEach(el => {
+                        const key = el.getAttribute('data-i18n-title');
+                        if (dict[key] !== undefined) {
+                            el.setAttribute('title', dict[key]);
                         }
                     });
 
