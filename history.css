@@ -57,7 +57,7 @@
     background: #ffffff;
     color: #00462A;
     padding: .625rem 1rem;
-    border-radius: .5625rem;
+    border-radius: 999px;
     cursor: pointer;
     font-size: .8125rem;
     font-weight: 600;
@@ -179,7 +179,7 @@
     color: #ffffff;
     text-decoration: none;
     padding: .6875rem 1.1875rem;
-    border-radius: .5625rem;
+    border-radius: 999px;
     font-size: .875rem;
     font-weight: 600;
 }
