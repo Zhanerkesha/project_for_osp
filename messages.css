@@ -510,7 +510,7 @@
 
 /* "hidden" must win over display: flex */
 .chat-add-form[hidden],
-.chat-add-message[hidden]
+.chat-add-message[hidden],
 .chat-item[hidden] {
     display: none;
 }
