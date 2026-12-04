@@ -368,6 +368,20 @@
       "history.untitled": "Untitled listing",
       "history.unknownSeller": "Unknown seller",
       "history.imageAlt": "Listing image",
+      // footer
+      "footer.desc":
+        "Campus marketplace exclusively for verified Ewha students (@ewha.ac.kr / @ewhain.net).",
+      "footer.marketplace": "Marketplace",
+      "footer.browse": "Browse Listings",
+      "footer.categories": "Categories",
+      "footer.post": "Post an Item",
+      "footer.saved": "Saved Items",
+      "footer.safety": "Safety & Contact",
+      "footer.terms": "Terms of Service",
+      "footer.privacy": "Privacy Policy",
+      "footer.contact": "Contact Us",
+      "footer.copyright":
+        "© 2026 Ewha Market · Open Software Platform Project, Ewha Womans University",
     },
 
     ko: {
@@ -708,6 +722,20 @@
       "history.untitled": "제목 없는 게시물",
       "history.unknownSeller": "알 수 없는 판매자",
       "history.imageAlt": "게시물 이미지",
+      // footer
+      "footer.desc":
+        "이화여대 인증 학생(@ewha.ac.kr / @ewhain.net) 전용 캠퍼스 마켓플레이스입니다.",
+      "footer.marketplace": "마켓플레이스",
+      "footer.browse": "전체 게시글 보기",
+      "footer.categories": "카테고리",
+      "footer.post": "물품 등록하기",
+      "footer.saved": "찜한 목록",
+      "footer.safety": "안전 및 문의",
+      "footer.terms": "이용약관",
+      "footer.privacy": "개인정보 처리방침",
+      "footer.contact": "문의하기",
+      "footer.copyright":
+        "© 2026 Ewha Market · 이화여자대학교 오픈소스소프트웨어플랫폼 프로젝트",
     },
   };
 
