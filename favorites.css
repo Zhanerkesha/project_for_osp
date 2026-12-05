@@ -149,10 +149,37 @@
   color: #ffffff;
 }
 
-/* ---------- Cards: 2 per row on phones ---------- */
+/* Number of favorites in the category, like the tabs on the student page */
+.fav-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
 
-.fav-grid {
-  gap: 0.75rem;
+.fav-chip-count {
+  min-width: 1.35rem;
+  padding: 0.05rem 0.4rem;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.fav-chip[aria-pressed="true"] .fav-chip-count {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+/* ---------- Cards: same sizes as the Categories and Student pages ----------
+   1 per row on phones, 2 from 481px, 3 from 951px, 4 from 1101px;
+   every image is the same height and cards in a row line up. */
+
+.items-grid.fav-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.875rem;
 }
 
 .fav-grid[hidden] {
@@ -172,7 +199,9 @@
 }
 
 .fav-card .item-img-wrap img {
-  height: 8.5rem;
+  width: 100%;
+  height: 12.5rem; /* 200px on phones */
+  object-fit: cover;
   transition: transform 0.3s ease;
 }
 
@@ -426,12 +455,28 @@
     width: auto;
   }
 
+  .items-grid.fav-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .fav-card .item-img-wrap img {
-    height: 10rem;
+    height: 10.3125rem; /* 165px */
   }
 
   .fav-card .item-info {
     padding: 0.875rem;
+  }
+}
+
+@media (min-width: 951px) {
+  .items-grid.fav-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1101px) {
+  .items-grid.fav-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
@@ -441,7 +486,7 @@
     display: inline;
   }
 
-  .fav-grid {
+  .items-grid.fav-grid {
     gap: 1rem;
   }
 
