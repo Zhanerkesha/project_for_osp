@@ -534,18 +534,9 @@ input, select, textarea {
     background-color: var(--ewha-green);
     color: #ffffff;
     text-decoration: none;
-<<<<<<< HEAD
 
     box-shadow: 0 6px 18px rgba(0, 70, 42, 0.35);
     transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-=======
-    font-weight: 700;
-    font-size: 1rem;
-    padding: 0.875rem; 
-    border-radius: 999px;
-    box-shadow: 0 4px 12px rgba(0, 70, 42, 0.25);
-    transition: background-color 0.2s ease, transform 0.15s ease;
->>>>>>> main
 }
 
 .add-item-bar:hover {
