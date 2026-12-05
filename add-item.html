@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,22 +9,33 @@
     <link rel="stylesheet" href="listings.css">
     <link rel="stylesheet" href="auth-ui.css">
 </head>
+
 <body data-requires-auth>
     <div class="app-layout">
         <aside class="sidebar">
-                    <a href="index.html" class="brand-logo">
-                <svg class="brand-flower" viewBox="4 4 56 56" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M32 32 C25 22, 23 11, 29 8 C31 7, 32 9.5, 32 9.5 C32 9.5, 33 7, 35 8 C41 11, 39 22, 32 32 Z"/>
-                    <path d="M32 32 C25 22, 23 11, 29 8 C31 7, 32 9.5, 32 9.5 C32 9.5, 33 7, 35 8 C41 11, 39 22, 32 32 Z" transform="rotate(72 32 32)"/>
-                    <path d="M32 32 C25 22, 23 11, 29 8 C31 7, 32 9.5, 32 9.5 C32 9.5, 33 7, 35 8 C41 11, 39 22, 32 32 Z" transform="rotate(144 32 32)"/>
-                    <path d="M32 32 C25 22, 23 11, 29 8 C31 7, 32 9.5, 32 9.5 C32 9.5, 33 7, 35 8 C41 11, 39 22, 32 32 Z" transform="rotate(216 32 32)"/>
-                    <path d="M32 32 C25 22, 23 11, 29 8 C31 7, 32 9.5, 32 9.5 C32 9.5, 33 7, 35 8 C41 11, 39 22, 32 32 Z" transform="rotate(288 32 32)"/>
-                    <line x1="32" y1="32" x2="32" y2="21" stroke-width="1.8"/>
-                    <line x1="32" y1="32" x2="42.5" y2="28.5" stroke-width="1.8"/>
-                    <line x1="32" y1="32" x2="38.5" y2="41" stroke-width="1.8"/>
-                    <line x1="32" y1="32" x2="25.5" y2="41" stroke-width="1.8"/>
-                    <line x1="32" y1="32" x2="21.5" y2="28.5" stroke-width="1.8"/>
-                    <circle cx="32" cy="32" r="3.2" fill="#f1f5f9" stroke="currentColor" stroke-width="2.2"/>
+            <a href="index.html" class="brand-logo">
+                <svg class="brand-flower" viewBox="4 4 56 56" width="44" height="44" fill="none" stroke="currentColor"
+                    stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path
+                        d="M32 32 C25 22, 23 11, 29 8 C31 7, 32 9.5, 32 9.5 C32 9.5, 33 7, 35 8 C41 11, 39 22, 32 32 Z" />
+                    <path
+                        d="M32 32 C25 22, 23 11, 29 8 C31 7, 32 9.5, 32 9.5 C32 9.5, 33 7, 35 8 C41 11, 39 22, 32 32 Z"
+                        transform="rotate(72 32 32)" />
+                    <path
+                        d="M32 32 C25 22, 23 11, 29 8 C31 7, 32 9.5, 32 9.5 C32 9.5, 33 7, 35 8 C41 11, 39 22, 32 32 Z"
+                        transform="rotate(144 32 32)" />
+                    <path
+                        d="M32 32 C25 22, 23 11, 29 8 C31 7, 32 9.5, 32 9.5 C32 9.5, 33 7, 35 8 C41 11, 39 22, 32 32 Z"
+                        transform="rotate(216 32 32)" />
+                    <path
+                        d="M32 32 C25 22, 23 11, 29 8 C31 7, 32 9.5, 32 9.5 C32 9.5, 33 7, 35 8 C41 11, 39 22, 32 32 Z"
+                        transform="rotate(288 32 32)" />
+                    <line x1="32" y1="32" x2="32" y2="21" stroke-width="1.8" />
+                    <line x1="32" y1="32" x2="42.5" y2="28.5" stroke-width="1.8" />
+                    <line x1="32" y1="32" x2="38.5" y2="41" stroke-width="1.8" />
+                    <line x1="32" y1="32" x2="25.5" y2="41" stroke-width="1.8" />
+                    <line x1="32" y1="32" x2="21.5" y2="28.5" stroke-width="1.8" />
+                    <circle cx="32" cy="32" r="3.2" fill="#f1f5f9" stroke="currentColor" stroke-width="2.2" />
                 </svg>
                 <span>Ewha<br>Market</span>
             </a>
@@ -44,20 +56,22 @@
             <header class="topbar">
                 <form action="search.html" method="GET" class="search-bar">
                     <span class="search-icon">🔍</span>
-                    <input type="text" name="q" placeholder="Enter item title, course code, or keyword..." aria-label="Enter item title">
+                    <input type="text" name="q" placeholder="Enter item title, course code, or keyword..."
+                        aria-label="Enter item title">
                     <a href="search.html" class="filter-btn" title="Filters">🎛️</a>
                 </form>
                 <div class="topbar-actions">
-                    <button id="langToggle" class="lang-btn" type="button">🌐 EN ▾</button>
+                    <button id="langToggle" class="lang-btn" type="button">🌐 EN</button>
                     <a href="messages.html" class="icon-btn" title="Chat">💬</a>
-                    <a href="login.html" class="login-pill" title="Profile / Log In">👤 Log In</a>
+                    <a href="login.html" class="login-pill" title="Profile / Log In">👤 <span data-i18n="nav.login">Log In</span></a>
                 </div>
             </header>
 
             <main class="page-content">
                 <div class="page-header">
                     <h1 id="pageTitle" data-i18n="additem.title">➕ Create New Listing</h1>
-                    <p id="pageSubtitle" class="text-muted" data-i18n="additem.subtitle">Post an item for Buy, Rent, Study Notes, or Student Services</p>
+                    <p id="pageSubtitle" class="text-muted" data-i18n="additem.subtitle">Post an item for Buy, Rent,
+                        Study Notes, or Student Services</p>
                 </div>
 
                 <!-- Listing form (Owner: Zhanerke)
@@ -72,13 +86,15 @@
                     <!-- 1. Listing type -->
                     <section class="content-card">
                         <h2 class="additem-section-title" data-i18n="additem.step1">1. What are you posting?</h2>
-                        <div class="additem-type-group" role="radiogroup" aria-label="Listing type" data-i18n-aria="additem.typeGroup">
+                        <div class="additem-type-group" role="radiogroup" aria-label="Listing type"
+                            data-i18n-aria="additem.typeGroup">
                             <div class="additem-type-option">
                                 <input type="radio" id="typeBuy" name="listingType" value="buy" checked>
                                 <label for="typeBuy">
                                     <span class="additem-type-emoji" aria-hidden="true">🛍️</span>
                                     <span class="additem-type-name" data-i18n="type.buy">Buy &amp; Sell</span>
-                                    <span class="additem-type-hint" data-i18n="type.buy.hint">Items &amp; study notes</span>
+                                    <span class="additem-type-hint" data-i18n="type.buy.hint">Items &amp; study
+                                        notes</span>
                                 </label>
                             </div>
                             <div class="additem-type-option">
@@ -86,7 +102,8 @@
                                 <label for="typeRent">
                                     <span class="additem-type-emoji" aria-hidden="true">🔄</span>
                                     <span class="additem-type-name" data-i18n="type.rent">Rent &amp; Borrow</span>
-                                    <span class="additem-type-hint" data-i18n="type.rent.hint">Lend for a day or week</span>
+                                    <span class="additem-type-hint" data-i18n="type.rent.hint">Lend for a day or
+                                        week</span>
                                 </label>
                             </div>
                             <div class="additem-type-option">
@@ -94,7 +111,8 @@
                                 <label for="typeService">
                                     <span class="additem-type-emoji" aria-hidden="true">🤝</span>
                                     <span class="additem-type-name" data-i18n="type.service">Student Service</span>
-                                    <span class="additem-type-hint" data-i18n="type.service.hint">Tutoring, language exchange</span>
+                                    <span class="additem-type-hint" data-i18n="type.service.hint">Tutoring, language
+                                        exchange</span>
                                 </label>
                             </div>
                         </div>
@@ -105,14 +123,17 @@
                         <h2 class="additem-section-title" data-i18n="additem.step2">2. Basic information</h2>
 
                         <div class="form-group">
-                            <label class="form-label" for="title"><span data-i18n="field.title">Title</span> <span class="additem-required" aria-hidden="true">*</span></label>
+                            <label class="form-label" for="title"><span data-i18n="field.title">Title</span> <span
+                                    class="additem-required" aria-hidden="true">*</span></label>
                             <input type="text" id="title" name="title" class="form-control" maxlength="80" required
-                                   data-i18n-placeholder="field.title.ph" placeholder="e.g. Calculus 9th Edition Textbook">
+                                data-i18n-placeholder="field.title.ph" placeholder="e.g. Calculus 9th Edition Textbook">
                         </div>
 
                         <div class="additem-row">
                             <div class="form-group">
-                                <label class="form-label" for="category"><span data-i18n="field.category">Category</span> <span class="additem-required" aria-hidden="true">*</span></label>
+                                <label class="form-label" for="category"><span
+                                        data-i18n="field.category">Category</span> <span class="additem-required"
+                                        aria-hidden="true">*</span></label>
                                 <select id="category" name="category" class="form-control" required>
                                     <!-- Filled by add-item.js for the chosen listing type -->
                                 </select>
@@ -120,7 +141,9 @@
 
                             <!-- Buy & Rent only -->
                             <div class="form-group" data-show-for="buy rent">
-                                <label class="form-label" for="condition"><span data-i18n="field.condition">Condition</span> <span class="additem-required" aria-hidden="true">*</span></label>
+                                <label class="form-label" for="condition"><span
+                                        data-i18n="field.condition">Condition</span> <span class="additem-required"
+                                        aria-hidden="true">*</span></label>
                                 <select id="condition" name="condition" class="form-control">
                                     <!-- Filled by add-item.js -->
                                 </select>
@@ -128,32 +151,39 @@
                         </div>
 
                         <div class="form-group">
-                            <label class="form-label" for="description"><span data-i18n="field.description">Description</span> <span class="additem-required" aria-hidden="true">*</span></label>
+                            <label class="form-label" for="description"><span
+                                    data-i18n="field.description">Description</span> <span class="additem-required"
+                                    aria-hidden="true">*</span></label>
                             <textarea id="description" name="description" class="form-control" maxlength="1000" required
-                                      data-i18n-placeholder="field.description.ph"
-                                      placeholder="Describe the item or service: what's included, any damage, rental/return rules, languages, level..."></textarea>
+                                data-i18n-placeholder="field.description.ph"
+                                placeholder="Describe the item or service: what's included, any damage, rental/return rules, languages, level..."></textarea>
                         </div>
 
                         <!-- Study notes / Textbooks / Tutoring only (shown by add-item.js) -->
                         <div id="courseFields" hidden>
                             <div class="additem-row-3">
                                 <div class="form-group">
-                                    <label class="form-label" for="courseName" data-i18n="field.courseName">Course name</label>
-                                    <input type="text" id="courseName" name="courseName" class="form-control" maxlength="60"
-                                           data-i18n-placeholder="field.courseName.ph" placeholder="e.g. Calculus I">
+                                    <label class="form-label" for="courseName" data-i18n="field.courseName">Course
+                                        name</label>
+                                    <input type="text" id="courseName" name="courseName" class="form-control"
+                                        maxlength="60" data-i18n-placeholder="field.courseName.ph"
+                                        placeholder="e.g. Calculus I">
                                 </div>
                                 <div class="form-group">
-                                    <label class="form-label" for="courseCode" data-i18n="field.courseCode">Course code</label>
-                                    <input type="text" id="courseCode" name="courseCode" class="form-control" maxlength="20"
-                                           data-i18n-placeholder="field.courseCode.ph" placeholder="e.g. 36338">
+                                    <label class="form-label" for="courseCode" data-i18n="field.courseCode">Course
+                                        code</label>
+                                    <input type="text" id="courseCode" name="courseCode" class="form-control"
+                                        maxlength="20" data-i18n-placeholder="field.courseCode.ph"
+                                        placeholder="e.g. 36338">
                                 </div>
                                 <div class="form-group">
                                     <label class="form-label" for="subject" data-i18n="field.subject">Subject</label>
                                     <input type="text" id="subject" name="subject" class="form-control" maxlength="40"
-                                           data-i18n-placeholder="field.subject.ph" placeholder="e.g. Mathematics">
+                                        data-i18n-placeholder="field.subject.ph" placeholder="e.g. Mathematics">
                                 </div>
                             </div>
-                            <small class="additem-help" data-i18n="field.course.help">Optional, but helps students find your listing by course.</small>
+                            <small class="additem-help" data-i18n="field.course.help">Optional, but helps students find
+                                your listing by course.</small>
                         </div>
                     </section>
 
@@ -163,10 +193,12 @@
 
                         <div class="additem-row">
                             <div class="form-group">
-                                <label class="form-label" for="price"><span data-i18n="field.price">Price</span> <span class="additem-required" aria-hidden="true">*</span></label>
+                                <label class="form-label" for="price"><span data-i18n="field.price">Price</span> <span
+                                        class="additem-required" aria-hidden="true">*</span></label>
                                 <div class="additem-price-wrap">
                                     <span class="additem-currency" aria-hidden="true">₩</span>
-                                    <input type="number" id="price" name="price" class="form-control" min="0" max="10000000" step="1" inputmode="numeric" placeholder="0">
+                                    <input type="number" id="price" name="price" class="form-control" min="0"
+                                        max="10000000" step="1" inputmode="numeric" placeholder="0">
                                 </div>
                             </div>
 
@@ -188,16 +220,19 @@
 
                         <!-- Rent & Service only -->
                         <div class="form-group" data-show-for="rent service">
-                            <label class="form-label" for="availability" data-i18n="field.availability">Availability</label>
+                            <label class="form-label" for="availability"
+                                data-i18n="field.availability">Availability</label>
                             <input type="text" id="availability" name="availability" class="form-control" maxlength="80"
-                                   data-i18n-placeholder="field.availability.ph" placeholder="e.g. Available now / Mon &amp; Wed afternoons / Until Dec 15">
+                                data-i18n-placeholder="field.availability.ph"
+                                placeholder="e.g. Available now / Mon &amp; Wed afternoons / Until Dec 15">
                         </div>
 
                         <!-- NOTE: "location" is not in the Notion schema yet (proposed in PR #9) -->
                         <div class="form-group">
                             <label class="form-label" for="location" data-i18n="field.location">Meetup location</label>
                             <select id="location" name="location" class="form-control">
-                                <option value="" data-i18n="field.location.select">Select a campus spot (optional)</option>
+                                <option value="" data-i18n="field.location.select">Select a campus spot (optional)
+                                </option>
                                 <option value="ECC">ECC</option>
                                 <option value="Student Union">Student Union / 학생문화관</option>
                                 <option value="Main Library">Main Library / 중앙도서관</option>
@@ -215,7 +250,8 @@
                         <label class="additem-upload" for="photo">
                             <span class="additem-upload-emoji" aria-hidden="true">📷</span>
                             <strong data-i18n="field.photo.cta">Click to upload photos</strong>
-                            <span class="text-muted" data-i18n="field.photo.help">JPG or PNG, up to 5 MB each · max 5 photos · the first one is the cover</span>
+                            <span class="text-muted" data-i18n="field.photo.help">JPG or PNG, up to 5 MB each · max 5
+                                photos · the first one is the cover</span>
                             <input type="file" id="photo" name="photo" accept="image/jpeg,image/png" multiple>
                         </label>
                         <div id="photoPreview" class="additem-preview additem-preview-grid" hidden></div>
@@ -226,26 +262,97 @@
                         <div class="additem-policy">
                             <strong data-i18n="policy.title">📌 Ewha Market content policy</strong>
                             <ul>
-                                <li data-i18n="policy.own">Only post items and study materials you own and are allowed to share.</li>
-                                <li data-i18n="policy.copyright">No copyrighted textbook copies, lecture slides, or exam papers.</li>
-                                <li data-i18n="policy.contact">Do not post private contact details. Use Ewha Market chat instead.</li>
+                                <li data-i18n="policy.own">Only post items and study materials you own and are allowed
+                                    to share.</li>
+                                <li data-i18n="policy.copyright">No copyrighted textbook copies, lecture slides, or exam
+                                    papers.</li>
+                                <li data-i18n="policy.contact">Do not post private contact details. Use Ewha Market chat
+                                    instead.</li>
                             </ul>
                         </div>
 
                         <div class="form-group">
                             <label class="additem-checkbox">
                                 <input type="checkbox" id="policyAgree" name="policyAgree" required>
-                                <span><span data-i18n="policy.agree">I confirm this listing follows the content policy.</span> <span class="additem-required" aria-hidden="true">*</span></span>
+                                <span><span data-i18n="policy.agree">I confirm this listing follows the content
+                                        policy.</span> <span class="additem-required" aria-hidden="true">*</span></span>
                             </label>
                         </div>
 
                         <div class="additem-actions">
                             <a href="my-listings.html" class="btn-outline-ewha" data-i18n="btn.cancel">Cancel</a>
-                            <button type="submit" id="submitBtn" class="btn-ewha" data-i18n="btn.post">Post Listing</button>
+                            <button type="submit" id="submitBtn" class="btn-ewha" data-i18n="btn.post">Post
+                                Listing</button>
                         </div>
                     </section>
                 </form>
             </main>
+
+            <!-- footer  -->
+            <footer class="site-footer">
+                <div class="footer-grid">
+                    <div class="footer-brand">
+                        <a href="index.html" class="brand-logo footer-logo">
+                            <svg class="brand-flower" viewBox="4 4 56 56" width="44" height="44" fill="none"
+                                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true">
+                                <path
+                                    d="M32 32 C25 22, 23 11, 29 8 C31 7, 32 9.5, 32 9.5 C32 9.5, 33 7, 35 8 C41 11, 39 22, 32 32 Z" />
+                                <path
+                                    d="M32 32 C25 22, 23 11, 29 8 C31 7, 32 9.5, 32 9.5 C32 9.5, 33 7, 35 8 C41 11, 39 22, 32 32 Z"
+                                    transform="rotate(72 32 32)" />
+                                <path
+                                    d="M32 32 C25 22, 23 11, 29 8 C31 7, 32 9.5, 32 9.5 C32 9.5, 33 7, 35 8 C41 11, 39 22, 32 32 Z"
+                                    transform="rotate(144 32 32)" />
+                                <path
+                                    d="M32 32 C25 22, 23 11, 29 8 C31 7, 32 9.5, 32 9.5 C32 9.5, 33 7, 35 8 C41 11, 39 22, 32 32 Z"
+                                    transform="rotate(216 32 32)" />
+                                <path
+                                    d="M32 32 C25 22, 23 11, 29 8 C31 7, 32 9.5, 32 9.5 C32 9.5, 33 7, 35 8 C41 11, 39 22, 32 32 Z"
+                                    transform="rotate(288 32 32)" />
+
+                                <line x1="32" y1="32" x2="32" y2="21" stroke-width="1.8" />
+                                <line x1="32" y1="32" x2="42.5" y2="28.5" stroke-width="1.8" />
+                                <line x1="32" y1="32" x2="38.5" y2="41" stroke-width="1.8" />
+                                <line x1="32" y1="32" x2="25.5" y2="41" stroke-width="1.8" />
+                                <line x1="32" y1="32" x2="21.5" y2="28.5" stroke-width="1.8" />
+
+                                <circle cx="32" cy="32" r="3.2" fill="#f1f5f9" stroke="currentColor"
+                                    stroke-width="2.2" />
+                            </svg>
+                            <span>Ewha Market</span>
+                        </a>
+                        <p class="footer-desc" data-i18n="footer.desc">Campus marketplace exclusively for verified Ewha
+                            students (@ewha.ac.kr / @ewhain.net).</p>
+                    </div>
+
+                    <div class="footer-col">
+                        <h3 class="footer-heading" data-i18n="footer.marketplace">Marketplace</h3>
+                        <ul class="footer-links">
+                            <li><a href="search.html" data-i18n="footer.browse">Browse Listings</a></li>
+                            <li><a href="categories.html" data-i18n="footer.categories">Categories</a></li>
+                            <li><a href="add-item.html" data-i18n="footer.post">Post an Item</a></li>
+                            <li><a href="favorites.html" data-i18n="footer.saved">Saved Items</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-col">
+                        <h3 class="footer-heading" data-i18n="footer.safety">Safety &amp; Contact</h3>
+                        <ul class="footer-links">
+                            <li><a href="terms.html" data-i18n="footer.terms">Terms of Service</a></li>
+                            <li><a href="privacy.html" data-i18n="footer.privacy">Privacy Policy</a></li>
+                            <li><a href="mailto:ewhamarketteam@gmail.com"><span data-i18n="footer.contact">Contact
+                                        Us</span>: ewhamarketteam@gmail.com</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="footer-bottom">
+                    <p data-i18n="footer.copyright">&copy; 2026 Ewha Market &middot; Open Software Platform Project,
+                        Ewha Womans University</p>
+                </div>
+            </footer>
+
         </div>
     </div>
     <script src="listings-i18n.js"></script>
@@ -255,4 +362,5 @@
     <script type="module" src="add-item.js"></script>
     <script type="module" src="auth-ui.js"></script>
 </body>
+
 </html>

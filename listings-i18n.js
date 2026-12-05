@@ -87,6 +87,7 @@
         "Do not post private contact details. Use Ewha Market chat instead.",
       "policy.agree": "I confirm this listing follows the content policy.",
       "btn.cancel": "Cancel",
+      "btn.addItem": "Add item",
       "btn.post": "Post Listing",
       "btn.save": "Save Changes",
       "btn.saving": "Saving…",
@@ -368,6 +369,20 @@
       "history.untitled": "Untitled listing",
       "history.unknownSeller": "Unknown seller",
       "history.imageAlt": "Listing image",
+      // footer
+      "footer.desc":
+        "Campus marketplace exclusively for verified Ewha students (@ewha.ac.kr / @ewhain.net).",
+      "footer.marketplace": "Marketplace",
+      "footer.browse": "Browse Listings",
+      "footer.categories": "Categories",
+      "footer.post": "Post an Item",
+      "footer.saved": "Saved Items",
+      "footer.safety": "Safety & Contact",
+      "footer.terms": "Terms of Service",
+      "footer.privacy": "Privacy Policy",
+      "footer.contact": "Contact Us",
+      "footer.copyright":
+        "© 2026 Ewha Market · Open Software Platform Project, Ewha Womans University",
     },
 
     ko: {
@@ -433,6 +448,7 @@
       "policy.contact": "개인 연락처는 올리지 말고 이화마켓 채팅을 이용하세요.",
       "policy.agree": "이 게시물이 게시 규칙을 준수함을 확인합니다.",
       "btn.cancel": "취소",
+      "btn.addItem": "물품 등록하기",
       "btn.post": "등록하기",
       "btn.save": "변경사항 저장",
       "btn.saving": "저장 중…",
@@ -708,6 +724,20 @@
       "history.untitled": "제목 없는 게시물",
       "history.unknownSeller": "알 수 없는 판매자",
       "history.imageAlt": "게시물 이미지",
+      // footer
+      "footer.desc":
+        "이화여대 인증 학생(@ewha.ac.kr / @ewhain.net) 전용 캠퍼스 마켓플레이스입니다.",
+      "footer.marketplace": "마켓플레이스",
+      "footer.browse": "전체 게시글 보기",
+      "footer.categories": "카테고리",
+      "footer.post": "물품 등록하기",
+      "footer.saved": "찜한 목록",
+      "footer.safety": "안전 및 문의",
+      "footer.terms": "이용약관",
+      "footer.privacy": "개인정보 처리방침",
+      "footer.contact": "문의하기",
+      "footer.copyright":
+        "© 2026 Ewha Market · 이화여자대학교 오픈소스소프트웨어플랫폼 프로젝트",
     },
   };
 
@@ -756,6 +786,9 @@
     });
     scope.querySelectorAll("[data-i18n-aria]").forEach(function (el) {
       el.setAttribute("aria-label", t(el.getAttribute("data-i18n-aria")));
+    });
+    scope.querySelectorAll("[data-i18n-title]").forEach(function (el) {
+      el.setAttribute("title", t(el.getAttribute("data-i18n-title")));
     });
   }
 
