@@ -92,20 +92,24 @@
     <script src="listings-i18n.js"></script>
     <script src="lang-toggle.js"></script>
     <script>
-      // Opened from Settings (?from=settings): "Back" returns to Settings and the
-      // Terms/Privacy link keeps that. Otherwise "Back" goes to Registration (or closes tab).
+      // "Back" link at the bottom of the page:
+      //  - opened from Settings (?from=settings) -> back to Settings (and the other legal page keeps that)
+      //  - opened from the sign-up form           -> browser back, so the form is still filled in
+      //  - otherwise                              -> Registration (the link's normal href)
       (function () {
-        var back = document.getElementById("legalBack") || document.getElementById("backToRegister");
+        var back = document.getElementById("legalBack");
         var other = document.getElementById("legalOther");
         if (!back) return;
 
         if (new URLSearchParams(window.location.search).get("from") === "settings") {
           var label = back.querySelector("span");
-          back.setAttribute("href", "profile.html#settings");
+          back.setAttribute("href", "settings.html");
+          var labelKo = back.querySelector('span[data-lang="ko"]');
           if (label) {
             label.setAttribute("data-i18n", "legal.backToSettings");
-            label.textContent = window.EwhaI18n ? window.EwhaI18n.t("legal.backToSettings") : "Back to Settings";
+            label.textContent = "Back to Settings";
           }
+          if (labelKo) labelKo.textContent = "설정으로 돌아가기";
           if (other) {
             other.setAttribute("href", other.getAttribute("href") + "?from=settings");
           }
@@ -114,12 +118,9 @@
 
         back.addEventListener("click", function (event) {
           var fromRegister = /register\.html/.test(document.referrer);
-          if (fromRegister && window.history.length <= 1) {
+          if (fromRegister && window.history.length > 1) {
             event.preventDefault();
-            window.close();
-            setTimeout(function () {
-              window.location.href = "register.html";
-            }, 300);
+            window.history.back();
           }
         });
       })();
