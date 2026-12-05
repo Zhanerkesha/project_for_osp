@@ -931,4 +931,10 @@ input, select, textarea {
     .footer-bottom {
         text-align: left;
     }
+
+    .topbar-actions {
+        position: static;
+        margin-left: auto;
+        gap: 0.625rem;
+    }
 }

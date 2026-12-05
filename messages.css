@@ -12,15 +12,6 @@
     display: block;
 }
 
-/*---------Top-bar without search---------*/
-.messages-topbar-actions {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    margin-left: auto;
-    /*push to the right*/
-}
-
 /*--------Tabs-------------*/
 .chat-tabs {
     display: flex;
@@ -756,7 +747,8 @@
 }
 
 /* Round ✕ buttons (remove meeting point + close map) - same feel as .chat-back */
-.icon-btn {
+.meeting-point-bar .icon-btn,
+.map-modal .icon-btn {
     flex-shrink: 0;
     display: flex;
     align-items: center;
@@ -771,7 +763,8 @@
     cursor: pointer;
 }
 
-.icon-btn:hover {
+.meeting-point-bar .icon-btn:hover,
+.map-modal .icon-btn:hover {
     background-color: var(--ewha-green-light);
     color: var(--ewha-green);
 }

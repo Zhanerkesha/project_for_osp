@@ -18,7 +18,7 @@
 
   function updateLabel() {
     var btn = document.getElementById("langToggle");
-    if (btn) btn.textContent = "🌐 " + current().toUpperCase() + " ▾";
+    if (btn) btn.textContent = "🌐 " + current().toUpperCase();
 
     // English / 한국어 pills in the index right panel (if present)
     var pills = document.querySelectorAll(".lang-pills .pill");
