@@ -298,6 +298,8 @@
     border-radius: 999px;
     background-color: var(--bg-sidebar);
     outline: none;
+    font: inherit;
+    font-size: 16px;
 }
 
 .chat-form input:focus {
@@ -1007,5 +1009,14 @@
         /* list 1/3, chat 2/3 (your original) */
         height: 37.5rem;
         /* = 600px, like before */
+    }
+}
+
+/* ---------- iOS: stop auto-zoom when focusing inputs ---------- */
+/* Safari zooms in on any input under 16px; touch devices only, so desktop keeps the smaller look */
+@media (hover: none) and (pointer: coarse) {
+    .chat-search input,
+    .chat-add-row input {
+        font-size: 16px;
     }
 }
