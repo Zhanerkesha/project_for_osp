@@ -223,10 +223,16 @@ input, select, textarea {
     background: #ffffff;
     border: 1px solid var(--border);
     border-radius: 999px;
-    padding: 0.35rem 0.65rem; 
+    height: 2rem;
+    padding: 0 0.7rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
     cursor: pointer;
     font-weight: 600;
     font-size: 0.8rem;
+    line-height: 1;
     color: var(--text-main);
     box-shadow: var(--shadow-sm);
 }
@@ -238,12 +244,13 @@ input, select, textarea {
 .icon-btn {
     text-decoration: none;
     font-size: 1rem;
+    line-height: 1;
     background: #ffffff;
     border: 1px solid var(--border);
-    width: 2rem; 
+    width: 2rem;
     height: 2rem;
     border-radius: 50%;
-    display: flex;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
     box-shadow: var(--shadow-sm);
@@ -253,10 +260,16 @@ input, select, textarea {
     text-decoration: none;
     background-color: var(--ewha-green);
     color: #ffffff;
-    padding: 0.4rem 0.75rem; 
+    height: 2rem;
+    padding: 0 0.75rem;
     border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
     font-size: 0.8rem;
     font-weight: 600;
+    line-height: 1;
     white-space: nowrap;
     transition: background-color 0.2s ease;
 }
@@ -759,17 +772,19 @@ input, select, textarea {
         gap: 0.625rem;
     }
     .lang-btn {
-        padding: 0.45rem 0.875rem;
+        height: 2.375rem;
+        padding: 0 0.9rem;
         font-size: 0.88rem;
     }
     .icon-btn {
         width: 2.375rem;
         height: 2.375rem;
-        font-size: 1.2rem;
+        font-size: 1.1rem;
     }
     .login-pill {
-        padding: 0.5rem 1rem;
-        font-size: 0.9rem;
+        height: 2.375rem;
+        padding: 0 1rem;
+        font-size: 0.88rem;
     }
     .hero-banner {
         padding: 2.25rem 2rem;
