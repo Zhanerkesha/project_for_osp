@@ -343,6 +343,25 @@ const dictionary = {
     demoNote: [
         "Note: These are sample listings for the Ewha Market prototype. Real listings will be connected through Firebase later.",
         "안내: 이 게시글은 이화마켓 프로토타입의 예시입니다. 실제 게시글은 추후 Firebase를 통해 연동될 예정입니다."
+    ],
+
+    // FOOTER
+    "footer.desc": [
+        "Campus marketplace exclusively for verified Ewha students (@ewha.ac.kr / @ewhain.net).",
+        "이화여대 인증 학생(@ewha.ac.kr / @ewhain.net) 전용 캠퍼스 마켓플레이스입니다."
+    ],
+    "footer.marketplace": ["Marketplace", "마켓플레이스"],
+    "footer.browse": ["Browse Listings", "전체 게시글 보기"],
+    "footer.categories": ["Categories", "카테고리"],
+    "footer.post": ["Post an Item", "물품 등록하기"],
+    "footer.saved": ["Saved Items", "찜한 목록"],
+    "footer.safety": ["Safety & Contact", "안전 및 문의"],
+    "footer.terms": ["Terms of Service", "이용약관"],
+    "footer.privacy": ["Privacy Policy", "개인정보 처리방침"],
+    "footer.contact": ["Contact Us", "문의하기"],
+    "footer.copyright": [
+        "© 2026 Ewha Market · Open Software Platform Project, Ewha Womans University",
+        "© 2026 Ewha Market · 이화여자대학교 오픈소스소프트웨어플랫폼 프로젝트"
     ]
 };
 
@@ -817,7 +836,7 @@ function applyLanguage(language) {
     try {
         localStorage.setItem("lang", currentLanguage);
         localStorage.setItem("ewhaLanguage", currentLanguage); // old key, kept in sync
-    } catch (error) {}
+    } catch (error) { }
 
     translateStaticElements();
     translateDynamicElements();
