@@ -28,8 +28,8 @@
 
             // page
             "chat.pageTitle": "Messages - Ewha Market",
-            "chat.title": "💬 Campus Messages",
-            "chat.subtitle": "Chat directly with Ewha buyers, sellers, and study partners",
+            "chat.title": "Campus Messages",
+            "chat.subtitle": "Communicate with Ewha students about listings and study resources.",
             "chat.tab.buying": "Buying",
             "chat.tab.selling": "Selling",
 
@@ -108,8 +108,8 @@
             "chat.sidebar.verified": "이화인 인증 학생 전용",
 
             "chat.pageTitle": "메시지 - 이화마켓",
-            "chat.title": "💬 캠퍼스 메시지",
-            "chat.subtitle": "이화인 구매자, 판매자, 스터디 파트너와 바로 대화하세요",
+            "chat.title": "캠퍼스 메시지",
+            "chat.subtitle": "이화 학생과 게시물 및 학습 자료에 대해 대화하세요.",
             "chat.tab.buying": "구매",
             "chat.tab.selling": "판매",
 

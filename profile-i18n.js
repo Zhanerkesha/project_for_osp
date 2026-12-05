@@ -18,15 +18,15 @@
             "profile.pageTitle": "My Profile - Ewha Market",
             "profile.title": "My Profile",
             "profile.subtitle": "View your verified student badge, active listings, and saved favorites",
-            "profile.post": "Post New Listing",
+            "profile.post": "Post a Listing",
 
             // profile shortcuts
             "profile.myListings": "My Listings",
-            "profile.manageItems": "Manage your items",
+            "profile.manageItems": "Manage your listings",
             "profile.favorites": "Favorites",
-            "profile.savedItems": "Saved items",
+            "profile.savedItems": "View saved listings",
             "profile.history": "History",
-            "profile.recentlyViewed": "Recently viewed",
+            "profile.recentlyViewed": "View recently viewed listings",
 
             // active listings
             "profile.activeListings": "Active Listings",
@@ -67,7 +67,7 @@
             "profile.pageTitle": "내 프로필 - 이화 마켓",
             "profile.title": "내 프로필",
             "profile.subtitle": "학생 인증 배지, 판매 중인 상품 및 저장한 즐겨찾기를 확인하세요",
-            "profile.post": "새 상품 등록",
+            "profile.post": "게시물 등록",
 
             // profile shortcuts
             "profile.myListings": "내 등록 상품",

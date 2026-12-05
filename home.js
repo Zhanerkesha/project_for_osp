@@ -1,4 +1,4 @@
-// Home page: "Latest Items" with real listings from Firestore
+// Home page: "Latest Listings" with real listings from Firestore
 // Based on Tomyris's home.js; connected to the listings store by Zhanerke.
 //
 // Shows the newest active listings. If loading fails or there are none,
