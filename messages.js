@@ -35,6 +35,7 @@ const activeBox = document.getElementById("chatActive");
 const backButton = document.getElementById("chatBack");
 const userAvatar = document.getElementById("chatUserAvatar");
 const userName = document.getElementById("chatUserName");
+const userLink = document.getElementById("chatUserLink");
 const userRole = document.getElementById("chatUserRole");
 const itemLink = document.getElementById("chatItem");
 const itemImg = document.getElementById("chatItemImg");
@@ -102,9 +103,9 @@ function findConversation(id) {
 // roleKey (not the word) -> translated when drawn.
 function otherPerson(chat) {
     if (chat.buyerId === me.uid) {
-        return { name: chat.sellerNickname, roleKey: "chat.role.seller" };
+        return { uid: chat.sellerId, name: chat.sellerNickname, roleKey: "chat.role.seller" };
     }
-    return { name: chat.buyerNickname, roleKey: "chat.role.buyer" };
+    return { uid: chat.buyerId, name: chat.buyerNickname, roleKey: "chat.role.buyer" };
 }
 
 function firstLetter(name) {
@@ -157,6 +158,7 @@ function fromListingChat(chat) {
     return {
         id: chat.chatId,
         type: "listing",
+        uid: person.uid,
         name: person.name,
         subtitle: chat.listingTitle + " · " + formatPrice(chat),
         headerInfo: t(person.roleKey),
@@ -174,6 +176,7 @@ function fromContact(contact) {
     return {
         id: "direct_" + contact.uid,
         type: "direct",
+        uid: contact.uid,
         name: contact.nickname,
         subtitle: contact.email,
         headerInfo: contact.email,
@@ -336,6 +339,14 @@ function fillHeader(conversation) {
     userAvatar.className = conversation.type === "direct" ? "chat-avatar is-direct" : "chat-avatar";
     userName.textContent = conversation.name;
     userRole.textContent = conversation.headerInfo;
+    // Avatar + name -> the person's public profile
+    if (conversation.uid) {
+        userLink.href = "student.html?id=" + encodeURIComponent(conversation.uid);
+        userLink.setAttribute("aria-label", t("chat.profile.aria", { name: conversation.name }));
+    } else {
+        userLink.removeAttribute("href");
+        userLink.removeAttribute("aria-label");
+    }
 
     // Item card only for listing chats
     itemLink.hidden = !conversation.listing;

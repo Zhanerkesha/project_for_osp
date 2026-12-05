@@ -13,12 +13,10 @@
 }
 
 /*---------Top-bar without search---------*/
+/* Layout, gap and position come from .topbar-actions in style.css (same as the home page) */
 .messages-topbar-actions {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
     margin-left: auto;
-    /*push to the right*/
+    /* tablet+: push to the right, since there is no search bar on the left */
 }
 
 /*--------Tabs-------------*/
@@ -240,6 +238,28 @@
     color: var(--text-muted);
 }
 
+/* Avatar + name = link to the public profile; looks the same as before */
+.chat-user-link {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    /* same as .chat-user */
+    min-width: 0;
+    color: inherit;
+    text-decoration: none;
+    border-radius: 10px;
+}
+
+.chat-user-link[href]:hover .chat-user-name {
+    color: var(--ewha-green);
+    text-decoration: underline;
+}
+
+.chat-user-link:focus-visible {
+    outline: 2px solid var(--ewha-green);
+    outline-offset: 2px;
+}
+
 .chat-item {
     display: flex;
     align-items: center;
@@ -281,7 +301,16 @@
     flex-direction: column;
     gap: 0.625rem;
     padding: 1rem;
+    /* Faded Ewha campus photo: a light layer (82%) on top of the picture */
     background-color: var(--bg-page);
+    background-image:
+        linear-gradient(rgba(248, 250, 252, 0.82), rgba(248, 250, 252, 0.82)),
+        url('images/chat-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    /* "scroll" = stays still while the messages scroll over it (also works on iPhone) */
+    background-attachment: scroll;
 }
 
 .chat-form {
@@ -330,7 +359,9 @@
 .chat-bubble.is-theirs {
     align-self: flex-start;
     /* left */
-    background-color: #e9ecef;
+    background-color: var(--card-bg);
+    /* white, so it stands out from the photo */
+    box-shadow: var(--shadow-sm);
     border-bottom-left-radius: 4px;
     /* small "tail" corner */
 }
@@ -938,6 +969,12 @@
    Responsive: tablet and up
    ===================================================== */
 @media (min-width: 768px) {
+
+    /* same height as the home page top bar, which gets it from the search bar (45px) */
+    .messages-topbar {
+        min-height: 2.8125rem;
+    }
+
     .chat-layout {
         grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
         /* 2 columns */
