@@ -48,18 +48,6 @@
     margin-bottom: 6px;
 }
 
-.discovery-page .search-bar {
-    min-width: 0;
-}
-
-.discovery-page .search-bar input {
-    min-width: 0;
-}
-
-.discovery-page .topbar-actions {
-    flex-shrink: 0;
-}
-
 .discovery-page .page-header {
     margin-bottom: 18px;
 }
@@ -791,7 +779,7 @@
    RESPONSIVE - MOBILE
 ========================================= */
 
-@media (max-width: 768px) {
+@media (max-width: 767px) {
 
     .discovery-page .main-wrapper {
         width: 100%;

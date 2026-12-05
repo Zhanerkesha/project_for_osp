@@ -87,6 +87,7 @@
         "Do not post private contact details. Use Ewha Market chat instead.",
       "policy.agree": "I confirm this listing follows the content policy.",
       "btn.cancel": "Cancel",
+      "btn.addItem": "Add item",
       "btn.post": "Post Listing",
       "btn.save": "Save Changes",
       "btn.saving": "Saving…",
@@ -466,6 +467,7 @@
       "policy.contact": "개인 연락처는 올리지 말고 이화마켓 채팅을 이용하세요.",
       "policy.agree": "이 게시물이 게시 규칙을 준수함을 확인합니다.",
       "btn.cancel": "취소",
+      "btn.addItem": "물품 등록하기",
       "btn.post": "등록하기",
       "btn.save": "변경사항 저장",
       "btn.saving": "저장 중…",
@@ -822,6 +824,9 @@
     });
     scope.querySelectorAll("[data-i18n-aria]").forEach(function (el) {
       el.setAttribute("aria-label", t(el.getAttribute("data-i18n-aria")));
+    });
+    scope.querySelectorAll("[data-i18n-title]").forEach(function (el) {
+      el.setAttribute("title", t(el.getAttribute("data-i18n-title")));
     });
   }
 

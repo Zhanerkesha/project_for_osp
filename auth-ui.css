@@ -4,13 +4,16 @@
 
 .user-chip,
 .logout-btn {
-  display: inline-block;
-  padding: 0.5rem 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 2rem;
+  padding: 0 0.75rem;
   border-radius: 999px;
   font-family: inherit;
-  font-size: 0.9rem;
+  font-size: 0.8rem;
   font-weight: 600;
-  line-height: 1.45;
+  line-height: 1;
   white-space: nowrap;
   text-decoration: none;
 }
@@ -51,11 +54,18 @@
 /* Tablet and up: show the name chip, roomier buttons */
 @media (min-width: 768px) {
   .user-chip {
-    display: inline-block;
+    display: inline-flex;
   }
 
   .user-chip,
   .logout-btn {
-    padding: 0.5rem 1rem;
+    height: 2.375rem;
+    padding: 0 1rem;
+    font-size: 0.88rem;
   }
+}
+/* Hide "Log In" once the student is logged in (auth-ui.js sets [hidden];
+   .login-pill's display: inline-flex in style.css would otherwise keep it visible) */
+.login-pill[hidden] {
+  display: none;
 }
