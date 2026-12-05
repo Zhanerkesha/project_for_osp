@@ -18,7 +18,7 @@ import {
 
 import {
   t,
-  isEwhaEmail,
+  setupEmailPicker,
   meetsPasswordRules,
   messenger,
   setFieldError,
@@ -42,10 +42,15 @@ const nicknameInput = $("nickname");
 const typeInput = $("studentType");
 const studentInput = $("studentId");
 const majorInput = $("major");
-const emailInput = $("email");
+const collegeInput = $("college");
+const majorFields = $("majorFields");
+const emailInput = $("email"); // part before @
+const domainInput = $("emailDomain");
 const passwordInput = $("password");
 const confirmInput = $("confirmPassword");
 const termsInput = $("terms");
+
+const emailPicker = setupEmailPicker(emailInput, domainInput);
 
 const message = messenger($("registerMessage"));
 const setBusy = submitLabel($("registerButton"), "register.submit", "register.loading");
@@ -53,7 +58,35 @@ const setBusy = submitLabel($("registerButton"), "register.submit", "register.lo
 setupPasswordToggle($("togglePassword"), [passwordInput, confirmInput]);
 keepNextOnLinks('a[href^="login.html"]');
 
-const fields = [nameInput, nicknameInput, typeInput, studentInput, emailInput, passwordInput, confirmInput, termsInput];
+const fields = [nameInput, nicknameInput, typeInput, studentInput, collegeInput, majorInput, emailInput, passwordInput, confirmInput, termsInput];
+
+/* ---------- College + Major (ewha-majors.js) ---------- */
+
+// Exchange / visiting and language-institute students are not placed in an Ewha
+// department, so for them the two drop-downs are hidden and a fixed value is saved.
+function needsMajor() {
+  return !(window.EwhaMajors && window.EwhaMajors.noMajorFor(typeInput.value));
+}
+
+function updateMajorFields() {
+  const show = needsMajor();
+  majorFields.hidden = !show;
+  collegeInput.required = show;
+  majorInput.required = show;
+  if (!show) {
+    setFieldError(collegeInput, null);
+    setFieldError(majorInput, null);
+  }
+}
+
+// The major id to save, e.g. "cse" ("" if nothing is chosen yet)
+function chosenMajor() {
+  if (!window.EwhaMajors) return majorInput.value;
+  return needsMajor() ? majorInput.value : window.EwhaMajors.noMajorFor(typeInput.value);
+}
+
+typeInput.addEventListener("change", updateMajorFields);
+updateMajorFields();
 
 /* ---------- field behaviour ---------- */
 
@@ -66,9 +99,10 @@ studentInput.addEventListener("input", () => {
 });
 
 fields.forEach((input) => {
-  const eventName = input.type === "checkbox" ? "change" : "input";
+  const eventName = input.type === "checkbox" || input.tagName === "SELECT" ? "change" : "input";
   input.addEventListener(eventName, () => setFieldError(input, null));
 });
+domainInput.addEventListener("change", () => setFieldError(emailInput, null));
 
 // Already logged in with a verified email -> nothing to register
 onAuthStateChanged(auth, (user) => {
@@ -111,7 +145,6 @@ passwordInput.addEventListener("input", renderStrength);
 
 function validate() {
   const errors = [];
-  const email = emailInput.value.trim().toLowerCase();
 
   if (nameInput.value.trim().length < 2) {
     errors.push([nameInput, "register.error.name"]);
@@ -126,8 +159,17 @@ function validate() {
   if (!STUDENT_ID_REGEX.test(studentInput.value.trim().toUpperCase())) {
     errors.push([studentInput, "register.error.studentId"]);
   }
-  if (!isEwhaEmail(email)) {
-    errors.push([emailInput, "register.error.email"]);
+  if (needsMajor()) {
+    if (!collegeInput.value) {
+      errors.push([collegeInput, "register.error.college"]);
+    } else if (!majorInput.value || (window.EwhaMajors && !window.EwhaMajors.isValid(majorInput.value))) {
+      errors.push([majorInput, "register.error.major"]);
+    }
+  }
+  if (!emailInput.value.trim()) {
+    errors.push([emailInput, "register.error.emailLocal"]);
+  } else if (!emailPicker.isValid()) {
+    errors.push([emailInput, "register.error.emailFormat"]);
   }
   if (!meetsPasswordRules(passwordInput.value)) {
     errors.push([passwordInput, "register.error.weak"]);
@@ -314,7 +356,7 @@ form.addEventListener("submit", async (event) => {
   }
 
   const name = nameInput.value.trim();
-  const email = emailInput.value.trim().toLowerCase();
+  const email = emailPicker.value();
 
   setBusy(true);
 
@@ -333,7 +375,7 @@ form.addEventListener("submit", async (event) => {
         nicknameInput.value.trim(),
         typeInput.value,
         studentInput.value.trim().toUpperCase(),
-        majorInput.value.trim(),
+        chosenMajor(), // short id, e.g. "cse" (see ewha-majors.js)
       );
     } catch (profileError) {
       // Never leave an account without a profile, or with a duplicate student ID
@@ -362,6 +404,77 @@ form.addEventListener("submit", async (event) => {
   } finally {
     setBusy(false);
   }
+});
+
+/* ---------- Terms of Use / Privacy Policy in a pop-up (same tab) ---------- */
+
+// The text is read from terms.html / privacy.html, so there is only one copy of it.
+// If the page cannot be loaded (e.g. opened as a file), the link simply opens normally
+// in this tab; the legal page's "Back" button returns here.
+
+const legalDialog = $("legalDialog");
+const legalTitle = $("legalDialogTitle");
+const legalBody = $("legalDialogBody");
+const legalCache = new Map();
+let legalOpener = null;
+
+async function loadLegal(url) {
+  if (legalCache.has(url)) return legalCache.get(url);
+
+  const response = await fetch(url);
+  if (!response.ok) throw new Error("HTTP " + response.status);
+
+  const page = new DOMParser().parseFromString(await response.text(), "text/html");
+  const card = page.querySelector(".legal-card");
+  if (!card) throw new Error("No .legal-card in " + url);
+
+  const heading = card.querySelector("h1");
+  const title = heading ? heading.innerHTML : "";
+  if (heading) heading.remove();
+
+  const content = { title, body: card.innerHTML };
+  legalCache.set(url, content);
+  return content;
+}
+
+function closeLegal() {
+  if (legalDialog.open) legalDialog.close();
+}
+
+legalDialog.addEventListener("close", () => {
+  document.documentElement.classList.remove("legal-dialog-open");
+  if (legalOpener) legalOpener.focus();
+});
+
+// A click on the dark area outside the box closes it (Esc works too)
+legalDialog.addEventListener("click", (event) => {
+  if (event.target === legalDialog) closeLegal();
+});
+
+$("legalDialogX").addEventListener("click", closeLegal);
+$("legalDialogClose").addEventListener("click", closeLegal);
+
+document.querySelectorAll("a.legal-open").forEach((link) => {
+  link.addEventListener("click", async (event) => {
+    if (typeof legalDialog.showModal !== "function") return; // very old browser: normal link
+
+    event.preventDefault();
+    const url = link.getAttribute("href");
+
+    try {
+      const content = await loadLegal(url);
+      legalTitle.innerHTML = content.title;
+      legalBody.innerHTML = content.body;
+      legalOpener = link;
+      document.documentElement.classList.add("legal-dialog-open");
+      legalDialog.showModal();
+      legalBody.scrollTop = 0;
+      legalBody.focus();
+    } catch (error) {
+      console.warn("[register] could not show " + url + " in a pop-up:", error);
+      window.location.href = url;
+    }
+  });
 });
 
 renderStrength();

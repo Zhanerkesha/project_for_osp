@@ -59,9 +59,29 @@ import {
 
     // ---------- Display profile information ----------
 
+    // Profile photo (set on the Settings page) or the first letter of the nickname
+    function showAvatar(nickname, photoURL) {
+        const letter = nickname.charAt(0).toUpperCase();
+        avatarElement.textContent = letter;
+
+        if (!photoURL) return;
+
+        const image = document.createElement('img');
+        image.className = 'avatar-photo';
+        image.src = photoURL;
+        image.alt = '';
+        image.addEventListener('error', () => {
+            avatarElement.textContent = letter;
+        });
+
+        avatarElement.textContent = '';
+        avatarElement.appendChild(image);
+    }
+
     async function loadProfile(user) {
         let nickname = user.displayName ||
             (user.email ? user.email.split('@')[0] : 'Student');
+        let photoURL = user.photoURL || '';
 
         try {
             const userDoc = await getDoc(
@@ -74,6 +94,10 @@ import {
                 if (profileData.nickname) {
                     nickname = profileData.nickname;
                 }
+
+                if (profileData.photoURL) {
+                    photoURL = profileData.photoURL;
+                }
             }
 
         } catch (error) {
@@ -82,7 +106,7 @@ import {
 
         nicknameElement.textContent = nickname;
         emailElement.textContent = user.email || 'No email available';
-        avatarElement.textContent = nickname.charAt(0).toUpperCase();
+        showAvatar(nickname, photoURL);
 
         if (user.emailVerified) {
             verificationElement.textContent = '✓ Verified student';
