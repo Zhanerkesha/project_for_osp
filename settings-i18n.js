@@ -1,4 +1,4 @@
-// Ewha Market - English/Korean translations for the Settings section (profile.html)
+// Ewha Market - English/Korean translations for the Settings page (settings.html)
 // Owner: Safiyya
 //
 // Load after listings-i18n.js and before lang-toggle.js.
@@ -13,6 +13,7 @@
 
   const SETTINGS_STRINGS = {
     en: {
+      "settings.pageTitle": "Settings - Ewha Market",
       "settings.title": "Settings",
       "settings.subtitle": "Manage your account, security and preferences",
       "settings.loginPrompt": "Log in to manage your settings.",
@@ -33,8 +34,12 @@
       "settings.account.verified": "Verified",
       "settings.account.notVerified": "Not verified",
       "settings.account.pending": "Pending review",
+      "settings.account.ewhaStatus": "Ewha student",
+      "settings.account.ewhaVerified": "Verified via Ewha email",
       "settings.account.note":
-        "Your email and student ID can't be changed here because they identify you as an Ewha student. Need a correction? <a href=\"mailto:ewhamarketteam@gmail.com\">Contact the team</a>.",
+        "You're verified because only Ewha members get an @ewhain.net or @ewha.ac.kr address, and yours is confirmed. Your student ID is linked to this account only. Email and student ID can't be changed here; need a correction? <a href=\"mailto:ewhamarketteam@gmail.com\">Contact the team</a>.",
+      "settings.account.noteUnverified":
+        "Confirm your Ewha email to be verified as an Ewha student: use \"Send verification\" in Security below. Need help? <a href=\"mailto:ewhamarketteam@gmail.com\">Contact the team</a>.",
       "settings.type.degree": "Degree student",
       "settings.type.exchange": "Exchange student",
       "settings.type.nondegree": "Part-time / non-degree student",
@@ -54,15 +59,17 @@
       "settings.profile.subtitle": "How other students see you",
       "settings.profile.hint": "Your nickname appears on your listings and in chats.",
       "settings.profile.nickname": "Nickname",
-      "settings.profile.major": "Major (optional)",
-      "settings.profile.majorPlaceholder": "e.g. Computer Science",
+      "settings.profile.major": "Major",
+      "settings.profile.majorPlaceholder": "Select your major",
       "settings.profile.save": "Save changes",
       "settings.profile.viewPublic": "View my public profile",
       "settings.profile.saving": "Saving…",
       "settings.profile.saved": "Profile updated.",
       "settings.profile.nothing": "No changes to save.",
       "settings.profile.errorNickname": "Nickname must be 2-20 characters.",
-      "settings.profile.errorMajor": "Major can be at most 40 characters.",
+      "settings.profile.errorMajor": "Please select your major.",
+      "settings.profile.college": "College",
+      "settings.profile.errorCollege": "Please select your college.",
       "settings.profile.errorSave": "Couldn't save your changes. Please try again.",
 
       // security
@@ -77,6 +84,21 @@
       "settings.security.verifyText": "Your email isn't verified yet. Verify it to post and chat.",
       "settings.security.verifyButton": "Send verification",
       "settings.security.verifySent": "Verification email sent. Check your inbox.",
+      "settings.security.activity": "Account activity",
+      "settings.security.activityCreated": "Account created: {date}",
+      "settings.security.activityLast": "Last sign-in: {date}",
+      "settings.security.delete": "Delete account",
+      "settings.security.deleteText": "Permanently remove your account, profile and listings.",
+      "settings.security.deleteButton": "Delete account",
+      "settings.delete.title": "Delete your account?",
+      "settings.delete.text":
+        "This removes your login, your profile and your listings. Your chats stay with the other student. This can't be undone.",
+      "settings.delete.password": "Enter your password to confirm",
+      "settings.delete.cancel": "Cancel",
+      "settings.delete.confirm": "Delete my account",
+      "settings.delete.working": "Deleting…",
+      "settings.delete.errorEmpty": "Please enter your password.",
+      "settings.delete.errorPassword": "That password isn't correct.",
       "settings.security.logout": "Log out",
       "settings.security.logoutText": "Sign out of Ewha Market on this device.",
       "settings.security.logoutButton": "Log out",
@@ -114,6 +136,7 @@
     },
 
     ko: {
+      "settings.pageTitle": "설정 - 이화마켓",
       "settings.title": "설정",
       "settings.subtitle": "계정, 보안 및 환경설정을 관리하세요",
       "settings.loginPrompt": "설정을 관리하려면 로그인해 주세요.",
@@ -133,8 +156,12 @@
       "settings.account.verified": "인증됨",
       "settings.account.notVerified": "미인증",
       "settings.account.pending": "확인 대기 중",
+      "settings.account.ewhaStatus": "이화 학생 인증",
+      "settings.account.ewhaVerified": "이화 이메일로 인증됨",
       "settings.account.note":
-        "이메일과 학번은 이화 학생임을 확인하는 정보라 여기서 변경할 수 없습니다. 수정이 필요하면 <a href=\"mailto:ewhamarketteam@gmail.com\">운영팀에 문의</a>해 주세요.",
+        "@ewhain.net 또는 @ewha.ac.kr 주소는 이화 구성원만 받을 수 있고, 회원님의 이메일이 확인되어 인증되었습니다. 학번은 이 계정에만 연결됩니다. 이메일과 학번은 여기서 변경할 수 없으며, 수정이 필요하면 <a href=\"mailto:ewhamarketteam@gmail.com\">운영팀에 문의</a>해 주세요.",
+      "settings.account.noteUnverified":
+        "이화 이메일을 인증하면 이화 학생으로 인증됩니다. 아래 보안 항목의 ‘인증 메일 보내기’를 눌러 주세요. 도움이 필요하면 <a href=\"mailto:ewhamarketteam@gmail.com\">운영팀에 문의</a>해 주세요.",
       "settings.type.degree": "학위과정 학생",
       "settings.type.exchange": "교환학생",
       "settings.type.nondegree": "시간제 / 비학위 학생",
@@ -153,15 +180,17 @@
       "settings.profile.subtitle": "다른 학생에게 보이는 정보",
       "settings.profile.hint": "닉네임은 내 게시글과 채팅에 표시됩니다.",
       "settings.profile.nickname": "닉네임",
-      "settings.profile.major": "전공 (선택)",
-      "settings.profile.majorPlaceholder": "예: 컴퓨터공학",
+      "settings.profile.major": "전공",
+      "settings.profile.majorPlaceholder": "전공을 선택하세요",
       "settings.profile.save": "변경사항 저장",
       "settings.profile.viewPublic": "내 공개 프로필 보기",
       "settings.profile.saving": "저장 중…",
       "settings.profile.saved": "프로필이 수정되었습니다.",
       "settings.profile.nothing": "저장할 변경사항이 없습니다.",
       "settings.profile.errorNickname": "닉네임은 2~20자로 입력해 주세요.",
-      "settings.profile.errorMajor": "전공은 40자 이하로 입력해 주세요.",
+      "settings.profile.errorMajor": "전공을 선택해 주세요.",
+      "settings.profile.college": "단과대학",
+      "settings.profile.errorCollege": "단과대학을 선택해 주세요.",
       "settings.profile.errorSave": "저장하지 못했습니다. 다시 시도해 주세요.",
 
       "settings.security.title": "보안",
@@ -175,6 +204,21 @@
       "settings.security.verifyText": "이메일이 아직 인증되지 않았습니다. 인증해야 게시글 작성과 채팅을 할 수 있어요.",
       "settings.security.verifyButton": "인증 메일 보내기",
       "settings.security.verifySent": "인증 메일을 보냈습니다. 받은편지함을 확인해 주세요.",
+      "settings.security.activity": "계정 활동",
+      "settings.security.activityCreated": "가입일: {date}",
+      "settings.security.activityLast": "마지막 로그인: {date}",
+      "settings.security.delete": "계정 삭제",
+      "settings.security.deleteText": "계정, 프로필, 등록한 상품을 영구적으로 삭제합니다.",
+      "settings.security.deleteButton": "계정 삭제",
+      "settings.delete.title": "계정을 삭제할까요?",
+      "settings.delete.text":
+        "로그인 정보, 프로필, 등록한 상품이 삭제됩니다. 채팅 내용은 상대 학생에게 남아 있습니다. 삭제 후에는 되돌릴 수 없습니다.",
+      "settings.delete.password": "확인을 위해 비밀번호를 입력하세요",
+      "settings.delete.cancel": "취소",
+      "settings.delete.confirm": "계정 삭제하기",
+      "settings.delete.working": "삭제 중…",
+      "settings.delete.errorEmpty": "비밀번호를 입력해 주세요.",
+      "settings.delete.errorPassword": "비밀번호가 올바르지 않습니다.",
       "settings.security.logout": "로그아웃",
       "settings.security.logoutText": "이 기기에서 이화마켓 계정을 로그아웃합니다.",
       "settings.security.logoutButton": "로그아웃",

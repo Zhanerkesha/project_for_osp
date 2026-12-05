@@ -1,0 +1,481 @@
+<!-- Settings Page (moved out of profile.html so the profile stays short)
+   Owner: Safiyya -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="settings.pageTitle">Settings - Ewha Market</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="profile.css">
+    <link rel="stylesheet" href="settings.css">
+    <link rel="stylesheet" href="auth-ui.css">
+</head>
+
+<body>
+    <div class="app-layout">
+        <aside class="sidebar">
+            <a href="index.html" class="brand-logo">
+                <svg class="brand-flower" viewBox="4 4 56 56" width="44" height="44" fill="none" stroke="currentColor"
+                    stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path
+                        d="M32 32 C25 22, 23 11, 29 8 C31 7, 32 9.5, 32 9.5 C32 9.5, 33 7, 35 8 C41 11, 39 22, 32 32 Z" />
+                    <path
+                        d="M32 32 C25 22, 23 11, 29 8 C31 7, 32 9.5, 32 9.5 C32 9.5, 33 7, 35 8 C41 11, 39 22, 32 32 Z"
+                        transform="rotate(72 32 32)" />
+                    <path
+                        d="M32 32 C25 22, 23 11, 29 8 C31 7, 32 9.5, 32 9.5 C32 9.5, 33 7, 35 8 C41 11, 39 22, 32 32 Z"
+                        transform="rotate(144 32 32)" />
+                    <path
+                        d="M32 32 C25 22, 23 11, 29 8 C31 7, 32 9.5, 32 9.5 C32 9.5, 33 7, 35 8 C41 11, 39 22, 32 32 Z"
+                        transform="rotate(216 32 32)" />
+                    <path
+                        d="M32 32 C25 22, 23 11, 29 8 C31 7, 32 9.5, 32 9.5 C32 9.5, 33 7, 35 8 C41 11, 39 22, 32 32 Z"
+                        transform="rotate(288 32 32)" />
+
+                    <line x1="32" y1="32" x2="32" y2="21" stroke-width="1.8" />
+                    <line x1="32" y1="32" x2="42.5" y2="28.5" stroke-width="1.8" />
+                    <line x1="32" y1="32" x2="38.5" y2="41" stroke-width="1.8" />
+                    <line x1="32" y1="32" x2="25.5" y2="41" stroke-width="1.8" />
+                    <line x1="32" y1="32" x2="21.5" y2="28.5" stroke-width="1.8" />
+
+                    <circle cx="32" cy="32" r="3.2" fill="#f1f5f9" stroke="currentColor" stroke-width="2.2" />
+                </svg>
+                <span>Ewha<br>Market</span>
+            </a>
+            <nav class="side-nav" aria-label="Main navigation">
+                <a href="index.html" class="side-link"><span aria-hidden="true">🏠</span><span data-i18n="nav.home">Home</span></a>
+                <a href="categories.html" class="side-link"><span aria-hidden="true">🗂️</span><span data-i18n="nav.categories">Categories</span></a>
+                <a href="messages.html" class="side-link"><span aria-hidden="true">💬</span><span data-i18n="nav.chat">Chat</span></a>
+                <a href="profile.html" class="side-link active"><span aria-hidden="true">👤</span><span data-i18n="nav.profile">My Profile</span></a>
+            </nav>
+            <div class="sidebar-banner">
+                <div class="banner-emoji">🎓</div>
+                <p><strong data-i18n="sidebar.hub">Ewha Campus Hub</strong></p>
+                <small><span data-i18n="sidebar.verified">Verified students only</span><br>(@ewha.ac.kr / @ewhain.net)</small>
+            </div>
+        </aside>
+
+        <div class="main-wrapper">
+
+            <main class="page-content settings-page">
+
+                <header class="topbar">
+                    <div class="page-header">
+                        <a href="profile.html" class="settings-back">
+                            <span aria-hidden="true">←</span>
+                            <span data-i18n="nav.backToProfile">Back to Profile</span>
+                        </a>
+                        <h1 id="settingsTitle" data-i18n="settings.title">Settings</h1>
+                        <p class="text-muted" data-i18n="settings.subtitle">
+                            Manage your account, security and preferences
+                        </p>
+                    </div>
+
+                    <div class="topbar-actions">
+                        <button id="langToggle" class="lang-btn" type="button">🌐 EN ▾</button>
+                        <a href="messages.html" class="icon-btn" title="Chat">💬</a>
+                        <a href="login.html" class="login-pill" title="Profile / Log In">
+                            <span data-i18n="nav.login">Log In</span>
+                        </a>
+                    </div>
+                </header>
+
+                <section class="settings-section" id="settings" aria-labelledby="settingsTitle">
+
+                    <div class="settings-login-prompt" id="settingsLoggedOut" hidden>
+                        <p data-i18n="settings.loginPrompt">Log in to manage your settings.</p>
+                        <a href="login.html?next=settings.html" class="settings-btn settings-btn--primary"
+                            data-i18n="settings.loginButton">Log In</a>
+                    </div>
+
+                    <div class="settings-grid" id="settingsGrid" hidden>
+
+                        <!-- Two columns on wide screens, so the cards line up without gaps.
+                             On narrow screens the columns disappear and the cards stack in this order:
+                             account, edit profile, security, preferences. -->
+                        <div class="settings-col">
+                            <!-- Student account (read-only) -->
+                            <article class="settings-card settings-card--account">
+                                <div class="settings-card-head">
+                                    <span class="settings-card-icon" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round">
+                                            <rect x="3" y="5" width="18" height="14" rx="2.5" />
+                                            <circle cx="9" cy="11" r="2" />
+                                            <path d="M6 16c.6-1.7 2-2.5 3-2.5s2.4.8 3 2.5M15 10h3M15 13.5h3" />
+                                        </svg>
+                                    </span>
+                                    <div>
+                                        <h3 data-i18n="settings.account.title">Student account</h3>
+                                        <p data-i18n="settings.account.subtitle">Details from your registration</p>
+                                    </div>
+                                </div>
+
+                                <dl class="settings-rows">
+                                    <div class="settings-row">
+                                        <dt data-i18n="settings.account.email">Ewha email</dt>
+                                        <dd id="setEmail">—</dd>
+                                    </div>
+                                    <div class="settings-row">
+                                        <dt data-i18n="settings.account.type">Student type</dt>
+                                        <dd id="setType">—</dd>
+                                    </div>
+                                    <div class="settings-row">
+                                        <dt data-i18n="settings.account.studentId">Student ID</dt>
+                                        <dd>
+                                            <span class="settings-inline">
+                                                <span id="setStudentId" class="settings-mono">—</span>
+                                                <button type="button" id="setIdToggle" class="settings-link-btn" hidden
+                                                    data-i18n="settings.account.show">Show</button>
+                                            </span>
+                                        </dd>
+                                    </div>
+                                    <div class="settings-row">
+                                        <dt data-i18n="settings.account.major">Major</dt>
+                                        <dd id="setMajor">—</dd>
+                                    </div>
+                                    <div class="settings-row">
+                                        <dt data-i18n="settings.account.ewhaStatus">Ewha student</dt>
+                                        <dd><span id="setEmailStatus" class="settings-pill">—</span></dd>
+                                    </div>
+                                </dl>
+
+                                <p class="settings-note" id="setAccountNote"></p>
+                            </article>
+
+                            <!-- Preferences -->
+                            <article class="settings-card settings-card--prefs">
+                                <div class="settings-card-head">
+                                    <span class="settings-card-icon" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M4 7h9M17 7h3M4 17h3M11 17h9" />
+                                            <circle cx="15" cy="7" r="2" />
+                                            <circle cx="9" cy="17" r="2" />
+                                        </svg>
+                                    </span>
+                                    <div>
+                                        <h3 data-i18n="settings.prefs.title">Preferences</h3>
+                                        <p data-i18n="settings.prefs.subtitle">Saved on this device</p>
+                                    </div>
+                                </div>
+
+                                <div class="settings-group">
+                                    <p class="settings-group-label" data-i18n="settings.prefs.language">Language</p>
+                                    <div class="settings-segment" role="group" aria-label="Language">
+                                        <button type="button" data-set-lang="en" aria-pressed="true">English</button>
+                                        <button type="button" data-set-lang="ko" aria-pressed="false">한국어</button>
+                                    </div>
+                                </div>
+
+                                <div class="settings-group">
+                                    <p class="settings-group-label" data-i18n="settings.prefs.notifications">Notifications
+                                    </p>
+
+                                    <div class="settings-item">
+                                        <div class="settings-item-text">
+                                            <strong data-i18n="settings.prefs.notifyMessages">New messages</strong>
+                                            <span data-i18n="settings.prefs.notifyMessagesText">When a buyer or seller
+                                                writes to you</span>
+                                        </div>
+                                        <label class="settings-switch">
+                                            <input type="checkbox" role="switch" data-pref="notifyMessages"
+                                                data-i18n-aria="settings.prefs.notifyMessages">
+                                            <span class="settings-slider"></span>
+                                        </label>
+                                    </div>
+
+                                    <div class="settings-item">
+                                        <div class="settings-item-text">
+                                            <strong data-i18n="settings.prefs.notifyActivity">Listing activity</strong>
+                                            <span data-i18n="settings.prefs.notifyActivityText">When someone saves or asks
+                                                about your item</span>
+                                        </div>
+                                        <label class="settings-switch">
+                                            <input type="checkbox" role="switch" data-pref="notifyActivity"
+                                                data-i18n-aria="settings.prefs.notifyActivity">
+                                            <span class="settings-slider"></span>
+                                        </label>
+                                    </div>
+
+                                    <div class="settings-item">
+                                        <div class="settings-item-text">
+                                            <strong data-i18n="settings.prefs.notifyTips">Campus tips &amp; news</strong>
+                                            <span data-i18n="settings.prefs.notifyTipsText">Semester-start deals and Ewha
+                                                Market updates</span>
+                                        </div>
+                                        <label class="settings-switch">
+                                            <input type="checkbox" role="switch" data-pref="notifyTips"
+                                                data-i18n-aria="settings.prefs.notifyTips">
+                                            <span class="settings-slider"></span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="settings-group">
+                                    <p class="settings-group-label" data-i18n="settings.prefs.meetup">Default meet-up spot
+                                    </p>
+                                    <select id="setMeetup" class="settings-select" data-pref="meetup"
+                                        data-i18n-aria="settings.prefs.meetup">
+                                        <option value="any" data-i18n="settings.meetup.any">No preference</option>
+                                        <option value="ecc" data-i18n="settings.meetup.ecc">ECC (Ewha Campus Complex)
+                                        </option>
+                                        <option value="library" data-i18n="settings.meetup.library">Central Library
+                                        </option>
+                                        <option value="posco" data-i18n="settings.meetup.posco">Posco Hall</option>
+                                        <option value="gate" data-i18n="settings.meetup.gate">Main Gate</option>
+                                    </select>
+                                </div>
+
+                                <p class="settings-status" id="setPrefsStatus" role="status" aria-live="polite"></p>
+                            </article>
+                        </div>
+
+                        <div class="settings-col">
+                            <!-- Edit profile -->
+                            <article class="settings-card settings-card--edit">
+                                <div class="settings-card-head">
+                                    <span class="settings-card-icon" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round">
+                                            <circle cx="12" cy="8" r="3.5" />
+                                            <path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5" />
+                                        </svg>
+                                    </span>
+                                    <div>
+                                        <h3 data-i18n="settings.profile.title">Edit profile</h3>
+                                        <p data-i18n="settings.profile.subtitle">How other students see you</p>
+                                    </div>
+                                </div>
+
+                                <form id="settingsProfileForm" novalidate>
+                                    <div class="settings-profile-top">
+                                        <div class="settings-avatar" id="setAvatar" aria-hidden="true">?</div>
+                                        <div class="settings-photo">
+                                            <div class="settings-actions">
+                                                <button type="button" id="setPhotoBtn"
+                                                    class="settings-btn settings-btn--ghost settings-btn--sm"
+                                                    data-i18n="settings.photo.change">Change photo</button>
+                                                <button type="button" id="setPhotoRemove" class="settings-link-btn" hidden
+                                                    data-i18n="settings.photo.remove">Remove</button>
+                                            </div>
+                                            <p class="settings-photo-hint" data-i18n="settings.photo.hint">
+                                                JPG, PNG or WebP, up to 5 MB. Shown next to your nickname.
+                                            </p>
+                                            <input type="file" id="setPhotoInput" class="settings-file-input"
+                                                accept="image/jpeg,image/png,image/webp" tabindex="-1" aria-hidden="true">
+                                        </div>
+                                    </div>
+                                    <p class="settings-status settings-status--tight" id="setPhotoStatus" role="status" aria-live="polite"></p>
+
+                                    <div class="settings-field">
+                                        <label for="setNickname">
+                                            <span data-i18n="settings.profile.nickname">Nickname</span>
+                                            <span class="settings-counter" id="setNickCount">0/20</span>
+                                        </label>
+                                        <input type="text" id="setNickname" class="settings-input" maxlength="20"
+                                            autocomplete="nickname">
+                                        <p class="settings-field-error" id="setNickError" hidden></p>
+                                    </div>
+
+                                    <!-- College first, then that college's majors (same lists as sign-up, ewha-majors.js).
+                                         Hidden for exchange and language-institute students. -->
+                                    <div id="setMajorFields">
+                                        <div class="settings-field">
+                                            <label for="setCollegeInput">
+                                                <span data-i18n="settings.profile.college">College</span>
+                                            </label>
+                                            <select id="setCollegeInput" class="settings-select" data-ewha-college
+                                                data-major-select="setMajorInput">
+                                                <option value="" data-i18n="register.college.placeholder">Select your college</option>
+                                            </select>
+                                            <p class="settings-field-error" id="setCollegeError" hidden></p>
+                                        </div>
+
+                                        <div class="settings-field">
+                                            <label for="setMajorInput">
+                                                <span data-i18n="settings.profile.major">Major</span>
+                                            </label>
+                                            <select id="setMajorInput" class="settings-select" disabled>
+                                                <option value="" data-i18n="register.major.chooseCollege">Choose your college first</option>
+                                            </select>
+                                            <p class="settings-field-error" id="setMajorError" hidden></p>
+                                        </div>
+                                    </div>
+
+                                    <div class="settings-actions">
+                                        <button type="submit" id="setSaveBtn" class="settings-btn settings-btn--primary"
+                                            data-i18n="settings.profile.save">Save changes</button>
+                                        <a href="student.html" id="setViewPublic" class="settings-link-btn"
+                                            data-i18n="settings.profile.viewPublic">View my public profile</a>
+                                    </div>
+                                    <p class="settings-status" id="setProfileStatus" role="status" aria-live="polite"></p>
+                                </form>
+                            </article>
+
+                            <!-- Security -->
+                            <article class="settings-card settings-card--security">
+                                <div class="settings-card-head">
+                                    <span class="settings-card-icon" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z" />
+                                            <path d="M9 12l2 2 4-4" />
+                                        </svg>
+                                    </span>
+                                    <div>
+                                        <h3 data-i18n="settings.security.title">Security</h3>
+                                        <p data-i18n="settings.security.subtitle">Keep your account safe</p>
+                                    </div>
+                                </div>
+
+                                <div class="settings-item">
+                                    <div class="settings-item-text">
+                                        <strong data-i18n="settings.security.password">Change password</strong>
+                                        <span id="setPasswordText"></span>
+                                    </div>
+                                    <button type="button" id="setPasswordBtn" class="settings-btn settings-btn--ghost"
+                                        data-i18n="settings.security.passwordButton">Send reset link</button>
+                                </div>
+
+                                <div class="settings-item" id="setVerifyItem" hidden>
+                                    <div class="settings-item-text">
+                                        <strong data-i18n="settings.security.verify">Verify your email</strong>
+                                        <span data-i18n="settings.security.verifyText">
+                                            Your email isn't verified yet. Verify it to post and chat.
+                                        </span>
+                                    </div>
+                                    <button type="button" id="setVerifyBtn" class="settings-btn settings-btn--ghost"
+                                        data-i18n="settings.security.verifyButton">Send verification</button>
+                                </div>
+
+                                <div class="settings-item">
+                                    <div class="settings-item-text">
+                                        <strong data-i18n="settings.security.activity">Account activity</strong>
+                                        <span id="setActivityCreated"></span>
+                                        <span id="setActivityLast"></span>
+                                    </div>
+                                </div>
+
+                                <div class="settings-item settings-item--danger">
+                                    <div class="settings-item-text">
+                                        <strong data-i18n="settings.security.delete">Delete account</strong>
+                                        <span data-i18n="settings.security.deleteText">
+                                            Permanently remove your account, profile and listings.
+                                        </span>
+                                    </div>
+                                    <button type="button" id="setDeleteBtn" class="settings-btn settings-btn--danger"
+                                        data-i18n="settings.security.deleteButton">Delete account</button>
+                                </div>
+
+                                <p class="settings-status" id="setSecurityStatus" role="status" aria-live="polite"></p>
+                            </article>
+                        </div>
+
+                    </div>
+                </section>
+
+            </main>
+
+            <!-- footer  -->
+            <footer class="site-footer">
+                <div class="footer-grid">
+                    <div class="footer-brand">
+                        <a href="index.html" class="brand-logo footer-logo">
+                            <svg class="brand-flower" viewBox="4 4 56 56" width="44" height="44" fill="none"
+                                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true">
+                                <path
+                                    d="M32 32 C25 22, 23 11, 29 8 C31 7, 32 9.5, 32 9.5 C32 9.5, 33 7, 35 8 C41 11, 39 22, 32 32 Z" />
+                                <path
+                                    d="M32 32 C25 22, 23 11, 29 8 C31 7, 32 9.5, 32 9.5 C32 9.5, 33 7, 35 8 C41 11, 39 22, 32 32 Z"
+                                    transform="rotate(72 32 32)" />
+                                <path
+                                    d="M32 32 C25 22, 23 11, 29 8 C31 7, 32 9.5, 32 9.5 C32 9.5, 33 7, 35 8 C41 11, 39 22, 32 32 Z"
+                                    transform="rotate(144 32 32)" />
+                                <path
+                                    d="M32 32 C25 22, 23 11, 29 8 C31 7, 32 9.5, 32 9.5 C32 9.5, 33 7, 35 8 C41 11, 39 22, 32 32 Z"
+                                    transform="rotate(216 32 32)" />
+                                <path
+                                    d="M32 32 C25 22, 23 11, 29 8 C31 7, 32 9.5, 32 9.5 C32 9.5, 33 7, 35 8 C41 11, 39 22, 32 32 Z"
+                                    transform="rotate(288 32 32)" />
+
+                                <line x1="32" y1="32" x2="32" y2="21" stroke-width="1.8" />
+                                <line x1="32" y1="32" x2="42.5" y2="28.5" stroke-width="1.8" />
+                                <line x1="32" y1="32" x2="38.5" y2="41" stroke-width="1.8" />
+                                <line x1="32" y1="32" x2="25.5" y2="41" stroke-width="1.8" />
+                                <line x1="32" y1="32" x2="21.5" y2="28.5" stroke-width="1.8" />
+
+                                <circle cx="32" cy="32" r="3.2" fill="#f1f5f9" stroke="currentColor"
+                                    stroke-width="2.2" />
+                            </svg>
+                            <span>Ewha Market</span>
+                        </a>
+                        <p class="footer-desc" data-i18n="footer.desc">Campus marketplace exclusively for verified Ewha
+                            students (@ewha.ac.kr / @ewhain.net).</p>
+                    </div>
+
+                    <div class="footer-col">
+                        <h3 class="footer-heading" data-i18n="footer.marketplace">Marketplace</h3>
+                        <ul class="footer-links">
+                            <li><a href="search.html" data-i18n="footer.browse">Browse Listings</a></li>
+                            <li><a href="categories.html" data-i18n="footer.categories">Categories</a></li>
+                            <li><a href="add-item.html" data-i18n="footer.post">Post an Item</a></li>
+                            <li><a href="favorites.html" data-i18n="footer.saved">Saved Items</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-col">
+                        <h3 class="footer-heading" data-i18n="footer.safety">Safety &amp; Contact</h3>
+                        <ul class="footer-links">
+                            <li><a href="terms.html" data-i18n="footer.terms">Terms of Service</a></li>
+                            <li><a href="privacy.html" data-i18n="footer.privacy">Privacy Policy</a></li>
+                            <li><a href="mailto:ewhamarketteam@gmail.com"><span data-i18n="footer.contact">Contact
+                                        Us</span>: ewhamarketteam@gmail.com</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="footer-bottom">
+                    <p data-i18n="footer.copyright">&copy; 2026 Ewha Market &middot; Open Software Platform Project, Ewha Womans University</p>
+                </div>
+            </footer>
+        </div>
+    </div>
+    <!-- Delete account: confirm with the password (Firebase asks for a recent sign-in) -->
+    <dialog id="setDeleteDialog" class="settings-dialog" aria-labelledby="setDeleteTitle">
+        <form id="setDeleteForm" class="settings-dialog-box" novalidate>
+            <h2 id="setDeleteTitle" data-i18n="settings.delete.title">Delete your account?</h2>
+            <p data-i18n="settings.delete.text">
+                This removes your login, your profile and your listings. Your chats stay with the other
+                student. This can't be undone.
+            </p>
+
+            <label for="setDeletePassword" class="settings-dialog-label" data-i18n="settings.delete.password">
+                Enter your password to confirm
+            </label>
+            <input type="password" id="setDeletePassword" class="settings-input" autocomplete="current-password"
+                required>
+            <p class="settings-field-error" id="setDeleteError" hidden></p>
+
+            <div class="settings-dialog-actions">
+                <button type="button" id="setDeleteCancel" class="settings-btn settings-btn--ghost"
+                    data-i18n="settings.delete.cancel">Cancel</button>
+                <button type="submit" id="setDeleteConfirm" class="settings-btn settings-btn--solid-danger"
+                    data-i18n="settings.delete.confirm">Delete my account</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script src="listings-i18n.js"></script>
+    <script src="settings-i18n.js"></script>
+    <script src="ewha-majors.js"></script>
+    <script src="lang-toggle.js"></script>
+
+    <script type="module" src="settings.js"></script>
+    <script type="module" src="auth-ui.js"></script>
+</body>
+
+</html>
