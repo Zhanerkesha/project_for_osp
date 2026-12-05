@@ -1,10 +1,11 @@
-﻿"use strict";
+﻿import "./listings-data.js";
+"use strict";
 
 // =========================================
 // EWHA MARKET - DISCOVERY JAVASCRIPT
 // =========================================
 
-(function () {
+(async function () {
 
     // =====================================
     // CATEGORIES PAGE
@@ -71,8 +72,7 @@
     // =====================================
     // SAMPLE LISTINGS
     // =====================================
-
-    const listings = [
+    const demoListings = [
 
         // =================================
         // BUY & SELL - 17 LISTINGS
@@ -426,6 +426,74 @@
         )
 
     ];
+    let listings = [];
+
+    async function loadListings() {
+
+        const data =
+            await window.EwhaListings.store.getActiveListings();
+
+        listings = data.map(item => {
+
+            const categoryMap = {
+                textbooks: "books",
+                study_notes: "study",
+                clothing: "fashion",
+                dorm_essentials: "furniture",
+                study_equipment: "event-equipment",
+                language_exchange: "language",
+                study_partner: "study-groups",
+                skill_sharing: "skill-sharing"
+            };
+
+            const conditionMap = {
+                "New": "new",
+                "Like New": "like-new",
+                "Good": "good",
+                "Fair": "used"
+            };
+
+            const unitMap = {
+                per_day: "day",
+                per_week: "week",
+                per_hour: "hour"
+            };
+
+            let type = item.listingType === "service"
+                ? "services"
+                : item.listingType;
+
+            if (type === "buy" &&
+                item.category === "study_notes") {
+                type = "notes";
+            }
+
+            const price = item.isFree ||
+                item.priceUnit === "free"
+                ? 0
+                : Number(item.price || 0);
+
+            return {
+                id: item.listingId,
+                title: item.title || "Untitled",
+                type: type,
+                category: type === "buy" && price === 0
+                    ? "free-items"
+                    : categoryMap[item.category] || item.category,
+                condition: conditionMap[item.condition] || "",
+                price: price,
+                priceUnit: unitMap[item.priceUnit] || "",
+                description: item.description || "",
+                image: item.imageUrl || "images/ewha.jpg",
+                courseName: item.courseName || "",
+                courseCode: item.courseCode || "",
+                subject: item.subject || "",
+                date: item.createdAt || 0,
+                location: item.location || "",
+                seller: item.ownerNickname || ""
+            };
+        });
+    }
 
     // =====================================
     // CATEGORY OPTIONS
@@ -1752,9 +1820,26 @@
     // INITIALIZE SEARCH PAGE
     // =====================================
 
-    loadURLFilters();
+    try {
 
-    applyFilters();
+        await loadListings();
+
+        loadURLFilters();
+
+        applyFilters();
+
+    } catch (error) {
+
+        console.error("Failed to load listings:", error);
+
+        searchResults.replaceChildren();
+
+        resultCount.textContent = "Unable to load listings";
+
+        showFilterError(
+            "Could not load listings. Please refresh the page."
+        );
+    }
 
 })();
 
