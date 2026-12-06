@@ -55,9 +55,9 @@
 .clear-history-btn {
     border: .0625rem solid #e2d6e8;
     background: #ffffff;
-    color: #80518f;
+    color: #00462A;
     padding: .625rem 1rem;
-    border-radius: .5625rem;
+    border-radius: 999px;
     cursor: pointer;
     font-size: .8125rem;
     font-weight: 600;
@@ -156,7 +156,7 @@
 
 .empty-history-icon {
     font-size: 2.8125rem;
-    color: #a58bb0;
+    color: #00462A;
     margin-bottom: .9375rem;
 }
 
@@ -166,7 +166,7 @@
 }
 
 .history-empty p {
-    color: #85818b;
+    color: #00462A;
     font-size: .875rem;
     line-height: 1.6;
     max-width: 24.375rem;
@@ -175,17 +175,17 @@
 
 .browse-listings-btn {
     display: inline-block;
-    background: #80518f;
+    background: #00462A;
     color: #ffffff;
     text-decoration: none;
     padding: .6875rem 1.1875rem;
-    border-radius: .5625rem;
+    border-radius: 999px;
     font-size: .875rem;
     font-weight: 600;
 }
 
 .browse-listings-btn:hover {
-    background: #6e427c;
+    background: #00462A;
 }
 
 .history-error {
@@ -199,7 +199,7 @@
 }
 
 .history-back a {
-    color: #80518f;
+    color: #00462A;
     text-decoration: none;
     font-size: .875rem;
     font-weight: 600;

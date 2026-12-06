@@ -266,7 +266,7 @@ $("stuTabs").addEventListener("click", (event) => {
   if (!button) return;
   state.filter = button.dataset.filter;
   $("stuTabs").querySelectorAll("button").forEach((b) => {
-    b.setAttribute("aria-selected", String(b === button));
+    b.setAttribute("aria-pressed", String(b === button));
   });
   renderListings();
 });

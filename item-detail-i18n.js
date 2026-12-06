@@ -34,8 +34,17 @@
             "itemDetail.contact": "Contact Seller/Provider",
             "itemDetail.save": "♡ Save to Favorites",
             "itemDetail.saved": "♥ Saved to Favorites",
+            "itemDetail.gallery.prev": "Previous photo",
+            "itemDetail.gallery.next": "Next photo",
             "itemDetail.imageAlt": "Listing image",
             "itemDetail.untitled": "Untitled listing",
+            "itemDetail.searchAria": "Enter item title",
+            "itemDetail.filters": "Filters",
+            "itemDetail.chat": "Chat",
+            "itemDetail.profileLogin": "Profile / Log In",
+            "itemDetail.mainNavigation": "Main navigation",
+            "nav.home": "Home",
+            "nav.categories": "Categories",
 
             "itemDetail.type.buy": "Buy",
             "itemDetail.type.rent": "Rent",
@@ -55,12 +64,6 @@
             "itemDetail.error.notFound": "This listing could not be found.",
             "itemDetail.error.load": "Could not load listing. Please check your database connection.",
 
-            "sidebar.home": "🏠 Home",
-            "sidebar.categories": "🗂️ Categories",
-            "sidebar.chat": "💬 Chat",
-            "sidebar.profile": "👤 My Profile",
-            "sidebar.campusHub": "Ewha Campus Hub",
-            "sidebar.verifiedOnly": "Verified students only (@ewha.ac.kr / @ewhain.net)"
         },
 
         ko: {
@@ -84,8 +87,17 @@
             "itemDetail.contact": "판매자/제공자에게 연락하기",
             "itemDetail.save": "♡ 찜하기",
             "itemDetail.saved": "♥ 찜한 물품",
+            "itemDetail.gallery.prev": "이전 사진",
+            "itemDetail.gallery.next": "다음 사진",
             "itemDetail.imageAlt": "등록된 물품 이미지",
             "itemDetail.untitled": "제목 없는 물품",
+            "itemDetail.searchAria": "물품명 입력",
+            "itemDetail.filters": "필터",
+            "itemDetail.chat": "채팅",
+            "itemDetail.profileLogin": "프로필 / 로그인",
+            "itemDetail.mainNavigation": "메인 네비게이션",
+            "nav.home": "홈",
+            "nav.categories": "카테고리",
 
             "itemDetail.type.buy": "판매",
             "itemDetail.type.rent": "대여",
@@ -105,12 +117,6 @@
             "itemDetail.error.notFound": "물품을 찾을 수 없습니다.",
             "itemDetail.error.load": "물품을 불러오지 못했습니다. 데이터베이스 연결을 확인해 주세요.",
 
-            "sidebar.home": "🏠 홈",
-            "sidebar.categories": "🗂️ 카테고리",
-            "sidebar.chat": "💬 채팅",
-            "sidebar.profile": "👤 내 프로필",
-            "sidebar.campusHub": "이화 캠퍼스 허브",
-            "sidebar.verifiedOnly": "인증된 학생 전용 (@ewha.ac.kr / @ewhain.net)"
         }
     };
 

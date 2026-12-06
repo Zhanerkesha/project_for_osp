@@ -69,11 +69,13 @@
       "field.location.select": "Select a campus spot (optional)",
 
       // add-item: photo
-      "additem.step4": "4. Photo",
-      "field.photo.cta": "Click to upload a photo",
-      "field.photo.help": "JPG or PNG, up to 5 MB",
-      "field.photo.remove": "Remove photo",
+      "additem.step4": "4. Photos",
+      "field.photo.cta": "Click to upload photos",
+      "field.photo.help": "JPG or PNG, up to 5 MB each · max 5 photos · the first one is the cover",
       "field.photo.preview": "Selected photo preview",
+      "field.photo.cover": "Cover",
+      "field.photo.removeOne": "Remove this photo",
+      "msg.photoTooMany": "You can add up to 5 photos.",
 
       // add-item: policy & actions
       "policy.title": "📌 Ewha Market content policy",
@@ -85,6 +87,7 @@
         "Do not post private contact details. Use Ewha Market chat instead.",
       "policy.agree": "I confirm this listing follows the content policy.",
       "btn.cancel": "Cancel",
+      "btn.addItem": "Add item",
       "btn.post": "Post Listing",
       "btn.save": "Save Changes",
       "btn.saving": "Saving…",
@@ -263,7 +266,13 @@
       "register.error.profile":
         "Could not save your profile. Please try again.",
       "nav.login": "👤 Log In",
+      "nav.home": "Home",
+      "nav.categories": "Categories",
+      "nav.chat": "Chat",
+      "nav.profile": "My Profile",
       "nav.backToProfile": "Back to Profile",
+      "sidebar.hub": "Ewha Campus Hub",
+      "sidebar.verified": "Verified students only",
       "search.placeholder": "Enter item title, course code, or keyword...",
       "legal.backToRegister": "Back to Registration",
       "legal.backToSettings": "Back to Settings",
@@ -329,6 +338,51 @@
       "logout.text": "Logging you out…",
       "register.success":
         "Account created! We sent a verification email. Please verify it, then log in.",
+
+      // history page
+      "history.pageTitle": "Recently Viewed - Ewha Market",
+      "history.title": "Recently Viewed",
+      "history.subtitle": "Listings you have recently explored",
+      "history.heading": "Your viewing history",
+      "history.loading": "Loading your history...",
+      "history.clear": "Clear History",
+      "history.empty.title": "No recently viewed listings",
+      "history.empty.text": "Listings you open will appear here so you can easily find them again.",
+      "history.browse": "Browse Listings",
+      "history.error": "Could not load your viewing history. Please refresh the page and try again.",
+      "history.back": "Back to My Profile",
+      "history.count.one": "{n} listing viewed",
+      "history.count.other": "{n} listings viewed",
+      "history.count.none": "No listings viewed yet",
+      "history.count.error": "Unable to load history",
+      "history.confirmClear": "Are you sure you want to clear your viewing history?",
+      "history.type.buy": "Buy & Sell",
+      "history.type.rent": "Rent & Borrow",
+      "history.type.service": "Student Service",
+      "history.type.other": "Listing",
+      "history.price.free": "Free",
+      "history.price.perDay": "/ day",
+      "history.price.perWeek": "/ week",
+      "history.price.perHour": "/ hour",
+      "history.date.recent": "Recently viewed",
+      "history.date.viewed": "Viewed {date}",
+      "history.untitled": "Untitled listing",
+      "history.unknownSeller": "Unknown seller",
+      "history.imageAlt": "Listing image",
+      // footer
+      "footer.desc":
+        "Campus marketplace exclusively for verified Ewha students (@ewha.ac.kr / @ewhain.net).",
+      "footer.marketplace": "Marketplace",
+      "footer.browse": "Browse Listings",
+      "footer.categories": "Categories",
+      "footer.post": "Post an Item",
+      "footer.saved": "Saved Items",
+      "footer.safety": "Safety & Contact",
+      "footer.terms": "Terms of Service",
+      "footer.privacy": "Privacy Policy",
+      "footer.contact": "Contact Us",
+      "footer.copyright":
+        "© 2026 Ewha Market · Open Software Platform Project, Ewha Womans University",
     },
 
     ko: {
@@ -380,10 +434,12 @@
       "field.location.select": "캠퍼스 장소 선택 (선택 사항)",
 
       "additem.step4": "4. 사진",
-      "field.photo.cta": "클릭하여 사진 업로드",
-      "field.photo.help": "JPG 또는 PNG, 최대 5MB",
-      "field.photo.remove": "사진 삭제",
+      "field.photo.cta": "클릭하여 사진 업로드 (여러 장 가능)",
+      "field.photo.help": "JPG 또는 PNG, 장당 최대 5MB · 최대 5장 · 첫 번째 사진이 대표 사진",
       "field.photo.preview": "선택한 사진 미리보기",
+      "field.photo.cover": "대표",
+      "field.photo.removeOne": "이 사진 삭제",
+      "msg.photoTooMany": "사진은 최대 5장까지 추가할 수 있어요.",
 
       "policy.title": "📌 이화마켓 게시 규칙",
       "policy.own": "본인이 소유하고 공유할 수 있는 물품과 자료만 올려주세요.",
@@ -392,6 +448,7 @@
       "policy.contact": "개인 연락처는 올리지 말고 이화마켓 채팅을 이용하세요.",
       "policy.agree": "이 게시물이 게시 규칙을 준수함을 확인합니다.",
       "btn.cancel": "취소",
+      "btn.addItem": "물품 등록하기",
       "btn.post": "등록하기",
       "btn.save": "변경사항 저장",
       "btn.saving": "저장 중…",
@@ -563,7 +620,13 @@
       "register.error.profile":
         "프로필을 저장할 수 없습니다. 다시 시도해 주세요.",
       "nav.login": "👤 로그인",
+      "nav.home": "홈",
+      "nav.categories": "카테고리",
+      "nav.chat": "채팅",
+      "nav.profile": "마이페이지",
       "nav.backToProfile": "프로필로 돌아가기",
+      "sidebar.hub": "이화 캠퍼스 허브",
+      "sidebar.verified": "이화인 인증 학생 전용",
       "search.placeholder": "물품명, 학수번호 또는 키워드를 입력하세요...",
       "legal.backToRegister": "회원가입으로 돌아가기",
       "legal.backToSettings": "설정으로 돌아가기",
@@ -630,6 +693,51 @@
       "logout.text": "로그아웃하는 중…",
       "register.success":
         "계정이 만들어졌습니다! 인증 이메일을 보냈으니 인증 후 로그인해 주세요.",
+
+      // history page
+      "history.pageTitle": "최근 본 게시물 - 이화마켓",
+      "history.title": "최근 본 게시물",
+      "history.subtitle": "최근에 확인한 게시물입니다",
+      "history.heading": "열람 기록",
+      "history.loading": "열람 기록을 불러오는 중...",
+      "history.clear": "기록 삭제",
+      "history.empty.title": "최근 본 게시물이 없습니다",
+      "history.empty.text": "확인한 게시물이 여기에 표시되어 다시 쉽게 찾을 수 있습니다.",
+      "history.browse": "게시물 둘러보기",
+      "history.error": "열람 기록을 불러오지 못했습니다. 페이지를 새로고침한 후 다시 시도해 주세요.",
+      "history.back": "내 프로필로 돌아가기",
+      "history.count.one": "{n}개 게시물을 확인했습니다",
+      "history.count.other": "{n}개 게시물을 확인했습니다",
+      "history.count.none": "아직 확인한 게시물이 없습니다",
+      "history.count.error": "열람 기록을 불러올 수 없습니다",
+      "history.confirmClear": "열람 기록을 모두 삭제할까요?",
+      "history.type.buy": "판매",
+      "history.type.rent": "대여",
+      "history.type.service": "학생 서비스",
+      "history.type.other": "게시물",
+      "history.price.free": "무료",
+      "history.price.perDay": "/ 일",
+      "history.price.perWeek": "/ 주",
+      "history.price.perHour": "/ 시간",
+      "history.date.recent": "최근 확인",
+      "history.date.viewed": "{date}에 확인",
+      "history.untitled": "제목 없는 게시물",
+      "history.unknownSeller": "알 수 없는 판매자",
+      "history.imageAlt": "게시물 이미지",
+      // footer
+      "footer.desc":
+        "이화여대 인증 학생(@ewha.ac.kr / @ewhain.net) 전용 캠퍼스 마켓플레이스입니다.",
+      "footer.marketplace": "마켓플레이스",
+      "footer.browse": "전체 게시글 보기",
+      "footer.categories": "카테고리",
+      "footer.post": "물품 등록하기",
+      "footer.saved": "찜한 목록",
+      "footer.safety": "안전 및 문의",
+      "footer.terms": "이용약관",
+      "footer.privacy": "개인정보 처리방침",
+      "footer.contact": "문의하기",
+      "footer.copyright":
+        "© 2026 Ewha Market · 이화여자대학교 오픈소스소프트웨어플랫폼 프로젝트",
     },
   };
 
@@ -678,6 +786,9 @@
     });
     scope.querySelectorAll("[data-i18n-aria]").forEach(function (el) {
       el.setAttribute("aria-label", t(el.getAttribute("data-i18n-aria")));
+    });
+    scope.querySelectorAll("[data-i18n-title]").forEach(function (el) {
+      el.setAttribute("title", t(el.getAttribute("data-i18n-title")));
     });
   }
 

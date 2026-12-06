@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#00462A" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#00462A">
     <title data-i18n="login.pageTitle">Log In - Ewha Market</title>
 
-    <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="login.css" />
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="login.css">
   </head>
 
   <body class="auth-body">
@@ -28,7 +28,7 @@
             <line x1="32" y1="32" x2="21.5" y2="28.5" stroke-width="1.8" />
             <circle cx="32" cy="32" r="3.2" fill="#f1f5f9" stroke="currentColor" stroke-width="2.2" />
           </svg>
-          <span>Ewha<br />Market</span>
+          <span>Ewha<br>Market</span>
         </a>
 
         <div class="auth-hero-content">
@@ -58,9 +58,9 @@
       </section>
 
       <!-- RIGHT: Login -->
-      <section class="auth-main">
+      <div class="auth-main">
         <div class="auth-language">
-          <button id="langToggle" class="lang-btn" type="button">🌐 EN ▾</button>
+          <button id="langToggle" class="lang-btn" type="button">🌐 EN</button>
         </div>
 
         <div class="auth-main-content">
@@ -74,7 +74,7 @@
               <div class="login-field">
                 <label for="email" class="visually-hidden" data-i18n="login.email">Ewha email address</label>
                 <input type="email" id="email" class="form-control" placeholder="Ewha email address"
-                  data-i18n-placeholder="login.email" autocomplete="email" required />
+                  data-i18n-placeholder="login.email" autocomplete="email" required>
                 <small class="login-hint" data-i18n="login.emailHint">
                   Use your university email (@ewha.ac.kr or @ewhain.net)
                 </small>
@@ -84,7 +84,7 @@
                 <label for="password" class="visually-hidden" data-i18n="login.password">Password</label>
                 <div class="login-password">
                   <input type="password" id="password" class="form-control" placeholder="Password"
-                    data-i18n-placeholder="login.password" autocomplete="current-password" required />
+                    data-i18n-placeholder="login.password" autocomplete="current-password" required>
                   <button type="button" id="togglePassword" class="login-toggle" aria-pressed="false"
                     data-i18n="login.show">Show</button>
                 </div>
@@ -92,7 +92,7 @@
 
               <div class="login-links">
                 <label class="login-remember">
-                  <input type="checkbox" id="remember" checked />
+                  <input type="checkbox" id="remember" checked>
                   <span data-i18n="login.remember">Remember me</span>
                 </label>
                 <a href="#" id="forgotLink" data-i18n="login.forgot">Forgot password?</a>
@@ -118,7 +118,7 @@
             <span data-i18n="login.back">Back to Marketplace</span>
           </a>
         </div>
-      </section>
+      </div>
     </main>
 
     <script src="listings-i18n.js"></script>

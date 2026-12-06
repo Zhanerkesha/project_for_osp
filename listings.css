@@ -433,3 +433,44 @@
         width: auto;
     }
 }
+
+/* Multiple photos (up to 5): thumbnails with a remove button; the first is the cover */
+.additem-preview-grid {
+    flex-wrap: wrap;
+}
+
+.additem-thumb {
+    position: relative;
+}
+
+.additem-thumb-cover {
+    position: absolute;
+    left: 6px;
+    bottom: 6px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background-color: var(--ewha-green);
+    color: #ffffff;
+    font-size: 0.7rem;
+    font-weight: 700;
+}
+
+.additem-thumb-remove {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 26px;
+    height: 26px;
+    border: none;
+    border-radius: 50%;
+    background-color: rgba(0, 0, 0, 0.6);
+    color: #ffffff;
+    font-size: 1rem;
+    line-height: 26px;
+    cursor: pointer;
+}
+
+.additem-thumb-remove:hover,
+.additem-thumb-remove:focus-visible {
+    background-color: rgba(0, 0, 0, 0.85);
+}

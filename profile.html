@@ -1,5 +1,5 @@
 <!-- Profile Page
-   Owner: Sara + Safiyya: settings -->
+   Owner: Sara -->
 <!DOCTYPE html>
 <html lang="en">
 
@@ -45,38 +45,37 @@
                 <span>Ewha<br>Market</span>
             </a>
             <nav class="side-nav" aria-label="Main navigation">
-                <a data-i18n="sidebar.home" href="index.html" class="side-link">🏠 Home</a>
-                <a data-i18n="sidebar.categories" href="categories.html" class="side-link">🗂️ Categories</a>
-                <a data-i18n="sidebar.chat" href="messages.html" class="side-link">💬 Chat</a>
-                <a data-i18n="sidebar.profile" href="profile.html" class="side-link active">👤 My Profile</a>
+                <a href="index.html" class="side-link"><span aria-hidden="true">🏠</span><span data-i18n="nav.home">Home</span></a>
+                <a href="categories.html" class="side-link"><span aria-hidden="true">🗂️</span><span data-i18n="nav.categories">Categories</span></a>
+                <a href="messages.html" class="side-link"><span aria-hidden="true">💬</span><span data-i18n="nav.chat">Chat</span></a>
+                <a href="profile.html" class="side-link active"><span aria-hidden="true">👤</span><span data-i18n="nav.profile">My Profile</span></a>
             </nav>
             <div class="sidebar-banner">
                 <div class="banner-emoji">🎓</div>
-                <p><strong data-i18n="sidebar.campusHub">Ewha Campus Hub</strong></p>
-                <small data-i18n="sidebar.verifiedOnly">Verified students only<br>(@ewha.ac.kr / @ewhain.net)</small>
+                <p><strong data-i18n="sidebar.hub">Ewha Campus Hub</strong></p>
+                <small><span data-i18n="sidebar.verified">Verified students only</span><br>(@ewha.ac.kr / @ewhain.net)</small>
             </div>
         </aside>
 
         <div class="main-wrapper">
 
-            <main class="page-content profile-page">
-
-                <header class="topbar">
-                    <div class="page-header">
-                        <h1 data-i18n="profile.title">My Profile</h1>
-                        <p class="text-muted" data-i18n="profile.subtitle">
-                            View your verified student badge, active listings, and saved favorites
-                        </p>
-                    </div>
-
-                    <div class="topbar-actions">
-                        <button id="langToggle" class="lang-btn" type="button">🌐 EN ▾</button>
+            <header class="topbar">
+                <div class="topbar-actions">
+                        <button id="langToggle" class="lang-btn" type="button">🌐 EN</button>
                         <a href="messages.html" class="icon-btn" title="Chat">💬</a>
                         <a href="login.html" class="login-pill" title="Profile / Log In">
-                            <span data-i18n="nav.login">Log In</span>
+                            <span data-i18n="nav.login">👤 Log In</span>
                         </a>
                     </div>
-                </header>
+            </header>
+
+            <main class="page-content profile-page">
+                <div class="page-header">
+                    <h1 data-i18n="profile.title">My Profile</h1>
+                    <p class="text-muted" data-i18n="profile.subtitle">
+                        View your verified student badge, active listings, and saved favorites
+                    </p>
+                </div>
 
                 <!-- Profile card -->
                 <section class="profile-card">
@@ -261,7 +260,7 @@
                                             JPG, PNG or WebP, up to 5 MB. Shown next to your nickname.
                                         </p>
                                         <input type="file" id="setPhotoInput" class="settings-file-input"
-                                            accept="image/jpeg,image/png,image/webp" tabindex="-1" aria-hidden="true" />
+                                            accept="image/jpeg,image/png,image/webp" tabindex="-1" aria-hidden="true">
                                     </div>
                                 </div>
                                 <p class="settings-status settings-status--tight" id="setPhotoStatus" role="status" aria-live="polite"></p>
@@ -272,7 +271,7 @@
                                         <span class="settings-counter" id="setNickCount">0/20</span>
                                     </label>
                                     <input type="text" id="setNickname" class="settings-input" maxlength="20"
-                                        autocomplete="nickname" />
+                                        autocomplete="nickname">
                                     <p class="settings-field-error" id="setNickError" hidden></p>
                                 </div>
 
@@ -282,7 +281,7 @@
                                     </label>
                                     <input type="text" id="setMajorInput" class="settings-input" maxlength="40"
                                         data-i18n-placeholder="settings.profile.majorPlaceholder"
-                                        placeholder="e.g. Computer Science" />
+                                        placeholder="e.g. Computer Science">
                                     <p class="settings-field-error" id="setMajorError" hidden></p>
                                 </div>
 
@@ -383,7 +382,7 @@
                                     </div>
                                     <label class="settings-switch">
                                         <input type="checkbox" role="switch" data-pref="notifyMessages"
-                                            data-i18n-aria="settings.prefs.notifyMessages" />
+                                            data-i18n-aria="settings.prefs.notifyMessages">
                                         <span class="settings-slider"></span>
                                     </label>
                                 </div>
@@ -396,7 +395,7 @@
                                     </div>
                                     <label class="settings-switch">
                                         <input type="checkbox" role="switch" data-pref="notifyActivity"
-                                            data-i18n-aria="settings.prefs.notifyActivity" />
+                                            data-i18n-aria="settings.prefs.notifyActivity">
                                         <span class="settings-slider"></span>
                                     </label>
                                 </div>
@@ -409,7 +408,7 @@
                                     </div>
                                     <label class="settings-switch">
                                         <input type="checkbox" role="switch" data-pref="notifyTips"
-                                            data-i18n-aria="settings.prefs.notifyTips" />
+                                            data-i18n-aria="settings.prefs.notifyTips">
                                         <span class="settings-slider"></span>
                                     </label>
                                 </div>
@@ -473,6 +472,69 @@
 
             </main>
 
+            <!-- footer  -->
+            <footer class="site-footer">
+                <div class="footer-grid">
+                    <div class="footer-brand">
+                        <a href="index.html" class="brand-logo footer-logo">
+                            <svg class="brand-flower" viewBox="4 4 56 56" width="44" height="44" fill="none"
+                                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true">
+                                <path
+                                    d="M32 32 C25 22, 23 11, 29 8 C31 7, 32 9.5, 32 9.5 C32 9.5, 33 7, 35 8 C41 11, 39 22, 32 32 Z" />
+                                <path
+                                    d="M32 32 C25 22, 23 11, 29 8 C31 7, 32 9.5, 32 9.5 C32 9.5, 33 7, 35 8 C41 11, 39 22, 32 32 Z"
+                                    transform="rotate(72 32 32)" />
+                                <path
+                                    d="M32 32 C25 22, 23 11, 29 8 C31 7, 32 9.5, 32 9.5 C32 9.5, 33 7, 35 8 C41 11, 39 22, 32 32 Z"
+                                    transform="rotate(144 32 32)" />
+                                <path
+                                    d="M32 32 C25 22, 23 11, 29 8 C31 7, 32 9.5, 32 9.5 C32 9.5, 33 7, 35 8 C41 11, 39 22, 32 32 Z"
+                                    transform="rotate(216 32 32)" />
+                                <path
+                                    d="M32 32 C25 22, 23 11, 29 8 C31 7, 32 9.5, 32 9.5 C32 9.5, 33 7, 35 8 C41 11, 39 22, 32 32 Z"
+                                    transform="rotate(288 32 32)" />
+
+                                <line x1="32" y1="32" x2="32" y2="21" stroke-width="1.8" />
+                                <line x1="32" y1="32" x2="42.5" y2="28.5" stroke-width="1.8" />
+                                <line x1="32" y1="32" x2="38.5" y2="41" stroke-width="1.8" />
+                                <line x1="32" y1="32" x2="25.5" y2="41" stroke-width="1.8" />
+                                <line x1="32" y1="32" x2="21.5" y2="28.5" stroke-width="1.8" />
+
+                                <circle cx="32" cy="32" r="3.2" fill="#f1f5f9" stroke="currentColor"
+                                    stroke-width="2.2" />
+                            </svg>
+                            <span>Ewha Market</span>
+                        </a>
+                        <p class="footer-desc" data-i18n="footer.desc">Campus marketplace exclusively for verified Ewha
+                            students (@ewha.ac.kr / @ewhain.net).</p>
+                    </div>
+
+                    <div class="footer-col">
+                        <h3 class="footer-heading" data-i18n="footer.marketplace">Marketplace</h3>
+                        <ul class="footer-links">
+                            <li><a href="search.html" data-i18n="footer.browse">Browse Listings</a></li>
+                            <li><a href="categories.html" data-i18n="footer.categories">Categories</a></li>
+                            <li><a href="add-item.html" data-i18n="footer.post">Post an Item</a></li>
+                            <li><a href="favorites.html" data-i18n="footer.saved">Saved Items</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-col">
+                        <h3 class="footer-heading" data-i18n="footer.safety">Safety &amp; Contact</h3>
+                        <ul class="footer-links">
+                            <li><a href="terms.html" data-i18n="footer.terms">Terms of Service</a></li>
+                            <li><a href="privacy.html" data-i18n="footer.privacy">Privacy Policy</a></li>
+                            <li><a href="mailto:ewhamarketteam@gmail.com"><span data-i18n="footer.contact">Contact
+                                        Us</span>: ewhamarketteam@gmail.com</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="footer-bottom">
+                    <p data-i18n="footer.copyright">&copy; 2026 Ewha Market &middot; Open Software Platform Project, Ewha Womans University</p>
+                </div>
+            </footer>
         </div>
     </div>
     <script src="listings-i18n.js"></script>
