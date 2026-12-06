@@ -311,6 +311,16 @@
     flex-direction: column;
     /* header / messages / input stacked */
     min-height: 0;
+    /* Faded Ewha campus photo: a light layer (82%) on top of the picture.
+       Here and not on .chat-messages: this box is the same size for every chat,
+       so the photo never shifts. */
+    background-color: var(--bg-page);
+    background-image:
+        linear-gradient(rgba(248, 250, 252, 0.82), rgba(248, 250, 252, 0.82)),
+        url('images/chat-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
 }
 
 .chat-header {
@@ -321,6 +331,7 @@
     /* space between the name and the item photos */
     padding: 0.75rem 1rem;
     border-bottom: 1px solid var(--border);
+    background-color: var(--card-bg);
 }
 
 .chat-user {
@@ -452,16 +463,9 @@
     flex-direction: column;
     gap: 0.625rem;
     padding: 1rem;
-    /* Faded Ewha campus photo: a light layer (82%) on top of the picture */
-    background-color: var(--bg-page);
-    background-image:
-        linear-gradient(rgba(248, 250, 252, 0.82), rgba(248, 250, 252, 0.82)),
-        url('images/chat-bg.jpg');
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    /* "scroll" = stays still while the messages scroll over it (also works on iPhone) */
-    background-attachment: scroll;
+    /* the campus photo is on .chat-active now, so it doesn't move
+       when the header gets taller (items, meeting point, file preview) */
+    background: transparent;
 }
 
 .chat-form {
@@ -469,6 +473,8 @@
     gap: 0.625rem;
     padding: 0.75rem 1rem;
     border-top: 1px solid var(--border);
+    background-color: var(--card-bg);
+    /* NEW */
 }
 
 .chat-form input {
@@ -759,6 +765,7 @@
     gap: 8px;
     padding: 10px 16px 0;
     border-top: 1px solid var(--border);
+    background-color: var(--card-bg);
 }
 
 .chat-attach-preview[hidden] {
