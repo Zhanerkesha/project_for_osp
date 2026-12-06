@@ -529,7 +529,8 @@
             ["language", "Language Exchange"],
             ["translation", "Translation"],
             ["career", "Career & Portfolio Help"],
-            ["study-groups", "Study Groups"]
+            ["study-groups", "Study Groups"],
+            ["skill-sharing", "Skill Sharing"]
         ],
 
         notes: [
