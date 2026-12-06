@@ -14,15 +14,15 @@
   const STRINGS = {
     en: {
       // add-item: page
-      "additem.title": "➕ Create New Listing",
-      "additem.titleEdit": "✏️ Edit Listing",
+      "additem.title": "Create Listing",
+      "additem.titleEdit": "Edit Listing",
       "additem.subtitle":
-        "Post an item for Buy, Rent, Study Notes, or Student Services",
+        "Post an item for sale, rent, study materials, or student services.",
       "additem.subtitleEdit":
-        "Update your listing details and save your changes",
+        "Update your listing details and save your changes.",
 
       // add-item: type
-      "additem.step1": "1. What are you posting?",
+      "additem.step1": "Listing type",
       "additem.typeGroup": "Listing type",
       "type.buy": "Buy & Sell",
       "type.rent": "Rent & Borrow",
@@ -36,7 +36,7 @@
       "badge.service": "Service",
 
       // add-item: basic info
-      "additem.step2": "2. Basic information",
+      "additem.step2": "Basic information",
       "field.title": "Title",
       "field.title.ph": "e.g. Calculus 9th Edition Textbook",
       "field.category": "Category",
@@ -56,7 +56,7 @@
       "field.required": "required",
 
       // add-item: price
-      "additem.step3": "3. Price & availability",
+      "additem.step3": "Price and availability",
       "field.price": "Price",
       "field.priceUnit": "Price unit",
       "field.free.buy": "This item is free (giveaway)",
@@ -69,7 +69,7 @@
       "field.location.select": "Select a campus spot (optional)",
 
       // add-item: photo
-      "additem.step4": "4. Photos",
+      "additem.step4": "Photos",
       "field.photo.cta": "Click to upload photos",
       "field.photo.help": "JPG or PNG, up to 5 MB each · max 5 photos · the first one is the cover",
       "field.photo.preview": "Selected photo preview",
@@ -78,7 +78,7 @@
       "msg.photoTooMany": "You can add up to 5 photos.",
 
       // add-item: policy & actions
-      "policy.title": "📌 Ewha Market content policy",
+      "policy.title": "Ewha Market content policy",
       "policy.own":
         "Only post items and study materials you own and are allowed to share.",
       "policy.copyright":
@@ -142,16 +142,16 @@
       "cond.Fair": "Fair",
 
       // my-listings
-      "mylist.title": "📋 My Listings",
+      "mylist.title": "My Listings",
       "mylist.subtitle":
-        "Edit, delete, or mark your Buy, Rent, and Service posts as completed",
-      "mylist.new": "➕ New Listing",
+        "Manage your listings, including editing, deleting, and completing them.",
+      "mylist.new": "New Listing",
       "mylist.filterType": "Filter by listing type",
       "mylist.filterStatus": "Filter by status",
       "mylist.tab.all": "All",
-      "mylist.tab.buy": "🛍️ Buy",
-      "mylist.tab.rent": "🔄 Rent",
-      "mylist.tab.service": "🤝 Services",
+      "mylist.tab.buy": "Buy",
+      "mylist.tab.rent": "Rent",
+      "mylist.tab.service": "Services",
       "mylist.status.all": "All statuses",
       "mylist.status.active": "Active",
       "mylist.status.completed": "Completed",
@@ -166,8 +166,8 @@
       "mylist.action.delete": "Delete listing",
       "mylist.empty.title": "No listings here yet",
       "mylist.empty.text":
-        "Sell a textbook, lend a calculator, or offer a language exchange.",
-      "mylist.empty.cta": "➕ Create your first listing",
+        "Create a listing to sell a textbook, lend a calculator, or offer a service.",
+      "mylist.empty.cta": "Create your first listing",
       "mylist.loading": "Loading your listings…",
       "mylist.delete.title": "Delete this listing?",
       "mylist.delete.text":
@@ -182,7 +182,7 @@
       "time.weeks": "{n}w ago",
 
       // Login page
-      "login.eyebrow": "YOUR CAMPUS. YOUR COMMUNITY.",
+      "login.eyebrow": "Your campus. Your community.",
       "login.heroTitle": "Your Trusted Ewha Campus Marketplace",
       "login.heroDescription":
         "Buy, sell, rent, and share course materials with verified Ewha students.",
@@ -405,12 +405,12 @@
     },
 
     ko: {
-      "additem.title": "➕ 새 게시물 등록",
-      "additem.titleEdit": "✏️ 게시물 수정",
+      "additem.title": "게시물 등록",
+      "additem.titleEdit": "게시물 수정",
       "additem.subtitle": "판매, 대여, 학습 자료, 학생 서비스를 등록하세요",
-      "additem.subtitleEdit": "게시물 정보를 수정하고 저장하세요",
+      "additem.subtitleEdit": "게시물 정보를 수정한 뒤 저장하세요.",
 
-      "additem.step1": "1. 어떤 게시물을 올리나요?",
+      "additem.step1": "게시물 유형",
       "additem.typeGroup": "게시물 유형",
       "type.buy": "판매",
       "type.rent": "대여",
@@ -423,7 +423,7 @@
       "badge.rent": "대여",
       "badge.service": "서비스",
 
-      "additem.step2": "2. 기본 정보",
+      "additem.step2": "기본 정보",
       "field.title": "제목",
       "field.title.ph": "예: 미적분학 9판 교재",
       "field.category": "카테고리",
@@ -441,7 +441,7 @@
       "field.course.help": "선택 사항이지만, 과목으로 검색할 때 도움이 됩니다.",
       "field.required": "필수",
 
-      "additem.step3": "3. 가격 및 일정",
+      "additem.step3": "가격 및 이용 가능 여부",
       "field.price": "가격",
       "field.priceUnit": "가격 단위",
       "field.free.buy": "무료 나눔",
@@ -452,7 +452,7 @@
       "field.location": "거래 장소",
       "field.location.select": "캠퍼스 장소 선택 (선택 사항)",
 
-      "additem.step4": "4. 사진",
+      "additem.step4": "사진",
       "field.photo.cta": "클릭하여 사진 업로드 (여러 장 가능)",
       "field.photo.help": "JPG 또는 PNG, 장당 최대 5MB · 최대 5장 · 첫 번째 사진이 대표 사진",
       "field.photo.preview": "선택한 사진 미리보기",
@@ -460,7 +460,7 @@
       "field.photo.removeOne": "이 사진 삭제",
       "msg.photoTooMany": "사진은 최대 5장까지 추가할 수 있어요.",
 
-      "policy.title": "📌 이화마켓 게시 규칙",
+      "policy.title": "이화마켓 게시 규칙",
       "policy.own": "본인이 소유하고 공유할 수 있는 물품과 자료만 올려주세요.",
       "policy.copyright":
         "저작권이 있는 교재 복사본, 강의 슬라이드, 시험지는 금지됩니다.",
@@ -516,10 +516,10 @@
       "cond.Good": "좋음",
       "cond.Fair": "사용감 있음",
 
-      "mylist.title": "📋 내 게시물",
+      "mylist.title": "내 게시물",
       "mylist.subtitle":
-        "판매, 대여, 서비스 게시물을 수정, 삭제하거나 거래 완료로 표시하세요",
-      "mylist.new": "➕ 새 게시물",
+        "게시물을 수정, 삭제하거나 완료 상태로 변경할 수 있습니다.",
+      "mylist.new": "새 게시물",
       "mylist.filterType": "게시물 유형별 보기",
       "mylist.filterStatus": "상태별 보기",
       "mylist.tab.all": "전체",
@@ -540,8 +540,8 @@
       "mylist.action.delete": "게시물 삭제",
       "mylist.empty.title": "아직 게시물이 없습니다",
       "mylist.empty.text":
-        "교재를 판매하거나, 계산기를 빌려주거나, 언어 교환을 시작해보세요.",
-      "mylist.empty.cta": "➕ 첫 게시물 등록하기",
+        "교재 판매, 계산기 대여 또는 학생 서비스 제안을 위한 게시물을 등록해 보세요.",
+      "mylist.empty.cta": "첫 게시물 등록하기",
       "mylist.loading": "게시물을 불러오는 중…",
       "mylist.delete.title": "이 게시물을 삭제할까요?",
       "mylist.delete.text":

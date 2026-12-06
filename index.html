@@ -39,7 +39,7 @@
                 <a href="messages.html" class="side-link">💬 <span data-i18n="nav.chat">Chat</span></a>
                 <a href="profile.html" class="side-link">👤 <span data-i18n="nav.profile">My Profile</span></a>
             </nav>
-            
+
             <div class="sidebar-banner">
                 <div class="banner-emoji">🎓</div>
                 <p><strong data-i18n="sidebar.hub">Ewha Campus Hub</strong></p>
@@ -53,7 +53,7 @@
             <header class="topbar">
                     <form action="search.html" method="GET" class="search-bar">
                         <span class="search-icon">🔍</span>
-                        <input type="text" name="q" data-i18n-placeholder="search.placeholder" 
+                        <input type="text" name="q" data-i18n-placeholder="search.placeholder"
                         placeholder="Enter item title, course code, or keyword..." aria-label="Enter item title">
                         <a href="search.html" class="filter-btn" title="Filters">🎛️</a>
                     </form>
@@ -68,14 +68,14 @@
                 <!-- Home Page Content Grid -->
                 <div class="home-grid">
                     <!-- Central Column -->
-                    <main class="center-content"> 
+                    <main class="center-content">
                         <!-- Main banner -->
                         <section class="hero-banner">
                             <span class="hero-badge" data-i18n="hero.badge">✨ Exclusive for Ewha Students</span>
                             <h1 data-i18n="hero.title">Welcome to Ewha Market</h1>
                             <p data-i18n="hero.subtitle">Buy secondhand essentials, rent calculators, share lecture notes, and connect with Ewha students.</p>
                         </section>
-                        
+
                         <!-- Categories section -->
                         <section class="section-block">
                             <div class="section-header">
@@ -110,10 +110,10 @@
                             </div>
                         </section>
 
-                        <!-- Latest Items Section -->
+                        <!-- Latest Listings Section -->
                         <section class="section-block">
                             <div class="section-header">
-                                <h2 data-i18n="section.latest">Latest Items</h2>
+                                <h2 data-i18n="section.latest">Latest Listings</h2>
                                 <a href="search.html" class="see-all" data-i18n="section.seeAll">See all &gt;</a>
                             </div>
                             <div id="LatestItemsGrid" class="items-grid">
@@ -149,8 +149,8 @@
                                             <span>5h ago</span>
                                         </div>
                                     </div>
-                                </a> 
-                                
+                                </a>
+
                                  <!-- Example card 3 -->
                                 <a href="item-detail.html?id=3" class="item-card">
                                     <div class="item-img-wrap">
@@ -176,9 +176,9 @@
                                 <line x1="12" y1="5" x2="12" y2="19"/>
                                 <line x1="5" y1="12" x2="19" y2="12"/>
                             </svg>
-                        </a> 
-                    </main>  
-                    
+                        </a>
+                    </main>
+
                     <!-- Right panel -->
                     <aside class="right-panel">
                         <div class="widget-box promo-box">
@@ -202,7 +202,7 @@
                             </ul>
                         </div>
                     </aside>
-                </div>    
+                </div>
 
                 <!-- footer  -->
                 <footer class="site-footer">
@@ -258,8 +258,9 @@
                             Ewha Womans University</p>
                     </div>
                 </footer>
-            </div> 
+            </div>
         </div>
+        
         <script>
             (function () {
                 const HOME_STRINGS = {
@@ -276,7 +277,7 @@
                         'hero.title': 'Welcome to Ewha Market',
                         'hero.subtitle': 'Buy secondhand essentials, rent calculators, share lecture notes, and connect with Ewha students.',
                         'section.categories': 'Categories',
-                        'section.latest': 'Latest Items',
+                        'section.latest': 'Latest Listings',
                         'section.seeAll': 'See all >',
                         'cat.books': 'Textbooks',
                         'cat.electronics': 'Electronics',
@@ -405,7 +406,7 @@
                         pill.classList.toggle('active', pill.dataset.lang === normalized);
                     });
                 }
-                
+
                 document.addEventListener('DOMContentLoaded', () => {
                     let saved = 'en';
                     try {

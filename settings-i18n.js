@@ -15,7 +15,7 @@
     en: {
       "settings.pageTitle": "Settings - Ewha Market",
       "settings.title": "Settings",
-      "settings.subtitle": "Manage your account, security and preferences",
+      "settings.subtitle": "Manage your account, security, and preferences.",
       "settings.loginPrompt": "Log in to manage your settings.",
       "settings.loginButton": "Log In",
 
@@ -138,7 +138,7 @@
     ko: {
       "settings.pageTitle": "설정 - 이화마켓",
       "settings.title": "설정",
-      "settings.subtitle": "계정, 보안 및 환경설정을 관리하세요",
+      "settings.subtitle": "계정, 보안 및 환경설정을 관리하세요.",
       "settings.loginPrompt": "설정을 관리하려면 로그인해 주세요.",
       "settings.loginButton": "로그인",
 
