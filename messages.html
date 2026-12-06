@@ -69,12 +69,6 @@
 
             <main class="page-content">
 
-                <div class="chat-tabs">
-                    <button type="button" class="chat-tab is-active" data-role="buyer"
-                        data-i18n="chat.tab.buying">Buying</button>
-                    <button type="button" class="chat-tab" data-role="seller"
-                        data-i18n="chat.tab.selling">Selling</button>
-                </div>
                 <div id="chatStatus" class="chat-status" role="status" hidden></div>
                 <div id="chatLayout" class="chat-layout">
                     <!-- LEFT: conversation list -->
@@ -110,6 +104,14 @@
 
                         <p id="chatListEmpty" class="chat-empty" hidden data-i18n="chat.list.empty">No conversations yet
                         </p>
+
+                        <!-- Buying / Selling: floating switch at the bottom of the list -->
+                        <div class="chat-tabs">
+                            <button type="button" class="chat-tab is-active" data-role="buyer"
+                                data-i18n="chat.tab.buying">Buying</button>
+                            <button type="button" class="chat-tab" data-role="seller"
+                                data-i18n="chat.tab.selling">Selling</button>
+                        </div>
                     </aside>
                     <!-- RIGHT: chat window -->
                     <section class="chat-window">
@@ -191,7 +193,8 @@
             <!-- footer  -->
             <footer class="site-footer">
                 <div class="footer-bottom">
-                    <p data-i18n="footer.copyright">&copy; 2026 Ewha Market &middot; Open Software Platform Project, Ewha Womans University</p>
+                    <p data-i18n="footer.copyright">&copy; 2026 Ewha Market &middot; Open Software Platform Project,
+                        Ewha Womans University</p>
                 </div>
             </footer>
         </div>

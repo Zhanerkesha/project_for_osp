@@ -62,30 +62,51 @@
     padding-top: 0.625rem;
 }
 
-/*--------Tabs-------------*/
+/*--------Buying / Selling: floating switch at the bottom of the list-------------*/
 .chat-tabs {
+    position: absolute;
+    left: 50%;
+    bottom: 0.875rem;
+    transform: translateX(-50%);
+    /* centered at the bottom of .chat-sidebar */
+    z-index: 2;
     display: flex;
-    gap: 0.5rem;
-    margin-bottom: 0.875rem;
+    gap: 0.25rem;
+    padding: 0.3rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background-color: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    /* frosted glass: the list stays visible behind it */
+    box-shadow: var(--shadow-md);
 }
 
 .chat-tab {
-    flex: 1;
-    padding: 0.5rem 1.625rem;
-    border: 1px solid var(--border);
-    /* thin light-grey line (color from style.css) */
+    padding: 0.5rem 1.25rem;
+    border: none;
     border-radius: 999px;
-    background-color: var(--bg-sidebar);
-    color: var(--text-main);
+    background: transparent;
+    color: var(--text-muted);
+    font: inherit;
     font-weight: 600;
-    /*bold*/
+    white-space: nowrap;
     cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.chat-tab:hover {
+    color: var(--ewha-green);
 }
 
 .chat-tab.is-active {
     background-color: var(--ewha-green);
-    border-color: var(--ewha-green);
     color: #fff;
+}
+
+.chat-tab:focus-visible {
+    outline: 2px solid var(--ewha-green);
+    outline-offset: 2px;
 }
 
 /* -------- Layout: phone first (1 column) --------- */
@@ -105,6 +126,7 @@
 }
 
 .chat-sidebar {
+    position: relative;
     display: flex;
     flex-direction: column;
     min-height: 0;
@@ -144,6 +166,8 @@
     overflow-y: auto;
     /*only the list scrolls*/
     flex: 1;
+    padding-bottom: 4.5rem;
+    /* room under the last chat, so the floating switch never covers it */
 }
 
 .chat-list-item {
@@ -1085,11 +1109,6 @@
 
     .chat-bubble {
         max-width: 65%;
-    }
-
-    .chat-tab {
-        flex: none;
-        /* tablet+: normal button size */
     }
 
     #campus-map {
