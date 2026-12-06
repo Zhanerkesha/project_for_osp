@@ -61,6 +61,8 @@
             "chat.attach": "Attach file",
             "chat.attach.tooMany": "You can attach up to {max} files.",
             "chat.attach.tooBig": "{name} is larger than {max} MB.",
+            "chat.preview.photo": "Photo",
+            "chat.preview.video": "Video",
 
             // sample messages ({name} = the other person's nickname)
             "chat.sampleNote": "Sample chat · messages are not saved",
@@ -139,6 +141,8 @@
             "chat.attach": "파일 첨부",
             "chat.attach.tooMany": "파일은 최대 {max}개까지 첨부할 수 있어요.",
             "chat.attach.tooBig": "{name} 파일이 {max}MB를 넘어요.",
+            "chat.preview.photo": "사진",
+            "chat.preview.video": "동영상",
 
             "chat.sampleNote": "샘플 채팅 · 메시지는 저장되지 않아요",
 

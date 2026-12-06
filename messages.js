@@ -252,7 +252,7 @@ function buildChatItem(conversation) {
         el("span", "chat-list-time", formatListTime(conversation.time))
     );
     const subtitle = el("p", "chat-list-listing", conversation.subtitle);
-    const preview = el("p", "chat-list-preview", lastMessage(conversation).text);
+    const preview = el("p", "chat-list-preview", previewText(lastMessage(conversation)));
     body.append(top, subtitle, preview);
 
     button.append(avatar, body);
@@ -403,27 +403,20 @@ fileInput.addEventListener("change", () => {
 
     for (const file of fileInput.files) {
         if (pendingFiles.length >= MAX_FILES) {
-            if (pendingFiles.length >= MAX_FILES) {
-                error = EwhaI18n.t("chat.attach.tooMany").replace("{max}", MAX_FILES);
-                break;
-            }
-            if (file.size > MAX_SIZE_MB * 1024 * 1024) {
-                error = EwhaI18n.t("chat.attach.tooBig")
-                    .replace("{name}", file.name)
-                    .replace("{max}", MAX_SIZE_MB);
-                continue;
-            }
+            error = t("chat.attach.tooMany").replace("{max}", MAX_FILES);
             break;
         }
         if (file.size > MAX_SIZE_MB * 1024 * 1024) {
-            error = file.name + " is larger than " + MAX_SIZE_MB + " MB.";
+            error = t("chat.attach.tooBig")
+                .replace("{name}", file.name)
+                .replace("{max}", MAX_SIZE_MB);
             continue;
         }
         pendingFiles.push({
             kind: fileKind(file),
             name: file.name,
             size: file.size,
-            url: URL.createObjectURL(file)   // temporary local link to the file
+            url: URL.createObjectURL(file)
         });
     }
 
@@ -515,7 +508,9 @@ function previewText(msg) {
     if (msg.text) return msg.text;
     const att = (msg.attachments || [])[0];
     if (!att) return "";
-    return att.kind === "image" ? "📷 Photo" : att.kind === "video" ? "🎬 Video" : "📄 " + att.name;
+    if (att.kind === "image") return "📷 " + t("chat.preview.photo");
+    if (att.kind === "video") return "🎬 " + t("chat.preview.video");
+    return "📄 " + att.name;
 }
 
 // ---------- 11. Sending (sample: only on this page) ----------
