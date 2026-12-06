@@ -171,6 +171,17 @@ function renderStats() {
   });
 }
 
+// Badge colour + label, same as the "Featured Listings" cards on categories.html
+function badgeFor(listing) {
+  const notes = ["study_notes", "notes", "lecture_notes", "past_papers", "study_guides"];
+  if (notes.includes(listing.category)) return { cls: "badge-notes", key: "student.chip.notes" };
+  if (listing.listingType === "rent") return { cls: "badge-rent", key: "student.chip.rent" };
+  if (listing.listingType === "service") return { cls: "badge-service", key: "student.chip.service" };
+  if (listing.listingType === "buy") return { cls: "badge-buy", key: "student.chip.buy" };
+  return null;
+}
+
+// Same layout as categories.html: image (fixed height) + badge, price, title, meta line
 function createCard(listing) {
   const card = document.createElement("a");
   card.className = "student-card";
@@ -190,28 +201,31 @@ function createCard(listing) {
   }, { once: true });
   imageBox.appendChild(image);
 
-  if (["buy", "rent", "service"].includes(listing.listingType)) {
+  const badge = badgeFor(listing);
+  if (badge) {
     const chip = document.createElement("span");
-    chip.className = "student-card-type";
-    chip.textContent = t("student.chip." + listing.listingType);
+    chip.className = "student-card-type item-badge " + badge.cls;
+    chip.textContent = t(badge.key);
     imageBox.appendChild(chip);
   }
 
   const body = document.createElement("div");
   body.className = "student-card-body";
 
-  const title = document.createElement("h3");
-  title.textContent = listing.title || "Untitled listing";
-
-  const price = document.createElement("span");
+  const price = document.createElement("div");
   price.className = "student-card-price";
   price.textContent = formatPrice(listing);
 
-  const meta = document.createElement("span");
-  meta.className = "student-card-meta";
-  meta.textContent = formatText(listing.category);
+  const title = document.createElement("h3");
+  title.textContent = listing.title || "Untitled listing";
 
-  body.append(title, price, meta);
+  const meta = document.createElement("div");
+  meta.className = "student-card-meta";
+  meta.textContent = [formatText(listing.category), formatText(listing.condition)]
+    .filter(Boolean)
+    .join(" • ");
+
+  body.append(price, title, meta);
   card.append(imageBox, body);
   return card;
 }

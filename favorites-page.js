@@ -190,17 +190,52 @@ function makeEl(tag, className, text) {
   return el;
 }
 
+// "good" / "like-new" (saved from older cards) and "Good" / "Like New" (real listings)
+// all show as the same translated label
+const CONDITION_KEYS = { new: "New", "like-new": "Like New", "like new": "Like New", good: "Good", fair: "Fair", used: "Fair" };
+
+function conditionLabel(value) {
+  const key = CONDITION_KEYS[String(value).toLowerCase()] || value;
+  const label = t("cond." + key);
+  return label === "cond." + key ? value : label;
+}
+
+// Category chips follow the same order as the categories on the "Add item" form,
+// with "Other" always last. Unknown categories go just before "Other".
+const CATEGORY_ORDER = [
+  "textbooks",
+  "study_notes",
+  "electronics",
+  "calculators",
+  "cameras",
+  "clothing",
+  "dorm_essentials",
+  "stationery",
+  "study_equipment",
+  "language_exchange",
+  "tutoring",
+  "study_partner",
+  "skill_sharing",
+];
+
+function categoryRank(value) {
+  if (value === "other") return Infinity;
+  const index = CATEGORY_ORDER.indexOf(value);
+  return index === -1 ? CATEGORY_ORDER.length : index;
+}
+
 function renderChips(items) {
   if (!chipsEl) return;
-  const present = Array.from(
-    new Set(
-      items
-        .map(function (i) {
-          return i.category;
-        })
-        .filter(Boolean),
-    ),
-  ).sort();
+
+  // How many favorites are in each category
+  const counts = new Map();
+  items.forEach(function (i) {
+    if (i.category) counts.set(i.category, (counts.get(i.category) || 0) + 1);
+  });
+
+  const present = Array.from(counts.keys()).sort(function (a, b) {
+    return categoryRank(a) - categoryRank(b) || categoryLabel(a).localeCompare(categoryLabel(b));
+  });
   if (category !== "all" && present.indexOf(category) === -1) category = "all";
 
   const values = ["all"].concat(present);
@@ -210,6 +245,7 @@ function renderChips(items) {
       chip.type = "button";
       chip.dataset.category = value;
       chip.setAttribute("aria-pressed", value === category ? "true" : "false");
+      chip.appendChild(makeEl("span", "fav-chip-count", String(value === "all" ? items.length : counts.get(value))));
       return chip;
     }),
   );
@@ -297,8 +333,7 @@ function buildCard(item) {
   const meta = makeEl("div", "fav-meta");
   if (item.location) meta.appendChild(makeEl("span", "fav-location", "📍 " + item.location));
   if (item.condition) {
-    const cond = t("cond." + item.condition);
-    meta.appendChild(makeEl("span", "fav-condition", cond === "cond." + item.condition ? item.condition : cond));
+    meta.appendChild(makeEl("span", "fav-condition", conditionLabel(item.condition)));
   }
   if (meta.childNodes.length) info.appendChild(meta);
 
