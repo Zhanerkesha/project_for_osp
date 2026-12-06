@@ -12,30 +12,125 @@
     display: block;
 }
 
-/*--------Tabs-------------*/
-.chat-tabs {
+/*---------Top-bar without search---------*/
+/* Layout, gap and position come from .topbar-actions in style.css (same as the home page) */
+.messages-topbar-actions {
+    margin-left: auto;
+    /* tablet+: push to the right, since there is no search bar on the left */
+}
+
+/* phone: the top-bar buttons are fixed in the sticky header, so the empty bar needs no gap */
+.messages-topbar {
+    margin-bottom: 0;
+}
+
+/*---------Full-height page: the chat box fills all the free space---------*/
+.messages-page .app-layout {
+    height: 100vh;
+    height: 100dvh;
+    /* dvh = real visible height on phones (ignores the URL bar) */
+    min-height: 0;
+}
+
+.messages-page .main-wrapper {
     display: flex;
-    gap: 0.5rem;
-    margin-bottom: 0.875rem;
+    flex-direction: column;
+    min-height: 0;
+    max-width: none;
+    /* no 1400px limit -> the box reaches the right edge */
+    overflow-y: auto;
+    /* very short screens: scroll instead of cutting the chat */
+}
+
+.messages-page .page-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    max-width: none;
+    /* no 1100px limit either */
+}
+
+/* footer: only the copyright line on this page (its top line comes from .footer-bottom) */
+.messages-page .site-footer {
+    margin-top: 0.75rem;
+    padding-top: 0;
+    border-top: none;
+}
+
+.messages-page .footer-bottom {
+    padding-top: 0.625rem;
+}
+
+/*--------Buying / Selling: floating switch at the bottom of the list-------------*/
+.chat-tabs {
+    position: absolute;
+    left: 50%;
+    bottom: 0.875rem;
+    transform: translateX(-50%);
+    /* centered at the bottom of .chat-sidebar */
+    z-index: 2;
+    display: flex;
+    gap: 0.25rem;
+    padding: 0.3rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background-color: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    /* frosted glass: the list stays visible behind it */
+    box-shadow: var(--shadow-md);
 }
 
 .chat-tab {
-    flex: 1;
-    padding: 0.5rem 1.625rem;
-    border: 1px solid var(--border);
-    /* thin light-grey line (color from style.css) */
+    position: relative;
+    /*badge sits on the corner */
+    padding: 0.5rem 1.25rem;
+    border: none;
     border-radius: 999px;
-    background-color: var(--bg-sidebar);
-    color: var(--text-main);
+    background: transparent;
+    color: var(--text-muted);
+    font: inherit;
     font-weight: 600;
-    /*bold*/
+    white-space: nowrap;
     cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.chat-tab:hover {
+    color: var(--ewha-green);
 }
 
 .chat-tab.is-active {
     background-color: var(--ewha-green);
-    border-color: var(--ewha-green);
     color: #fff;
+}
+
+.chat-tab:focus-visible {
+    outline: 2px solid var(--ewha-green);
+    outline-offset: 2px;
+}
+
+/* red unread number in the upper-right corner of the tab */
+.chat-tab-badge {
+    position: absolute;
+    top: -0.4rem;
+    right: -0.25rem;
+    min-width: 1.25rem;
+    height: 1.25rem;
+    padding: 0 0.3rem;
+    border: 2px solid #fff;
+    /* white ring separates it from the green active tab */
+    border-radius: 999px;
+    background-color: #e5484d;
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 700;
+    line-height: calc(1.25rem - 4px);
+    text-align: center;
+    box-sizing: border-box;
+    pointer-events: none;
+    /* clicks go to the tab underneath */
 }
 
 /* -------- Layout: phone first (1 column) --------- */
@@ -45,8 +140,8 @@
     /* phone: one column, list on top, chat below */
     grid-template-rows: minmax(0, 1fr);
     /*visible side fills the screen*/
-    height: 75vh;
-    /*75% of the screen*/
+    flex: 1;
+    min-height: 22rem;
     background-color: var(--card-bg);
     border: 1px solid var(--border);
     border-radius: 16px;
@@ -55,6 +150,7 @@
 }
 
 .chat-sidebar {
+    position: relative;
     display: flex;
     flex-direction: column;
     min-height: 0;
@@ -94,6 +190,8 @@
     overflow-y: auto;
     /*only the list scrolls*/
     flex: 1;
+    padding-bottom: 4.5rem;
+    /* room under the last chat, so the floating switch never covers it */
 }
 
 .chat-list-item {
@@ -136,6 +234,15 @@
     background-color: var(--ewha-green);
     color: #fff;
     font-weight: 700;
+    overflow: hidden;
+}
+
+/* profile photo (from publicProfiles) instead of the letter */
+.chat-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
 }
 
 .chat-list-body {
@@ -204,26 +311,50 @@
     flex-direction: column;
     /* header / messages / input stacked */
     min-height: 0;
+    /* Faded Ewha campus photo: a light layer (82%) on top of the picture.
+       Here and not on .chat-messages: this box is the same size for every chat,
+       so the photo never shifts. */
+    background-color: var(--bg-page);
+    background-image:
+        linear-gradient(rgba(248, 250, 252, 0.82), rgba(248, 250, 252, 0.82)),
+        url('images/chat-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
 }
 
 .chat-header {
     display: flex;
-    flex-direction: column;
+    justify-content: space-between;
     align-items: center;
-    gap: 0.75rem;
+    gap: 1.5rem;
+    /* space between the name and the item photos */
     padding: 0.75rem 1rem;
     border-bottom: 1px solid var(--border);
+    background-color: var(--card-bg);
 }
 
 .chat-user {
     display: flex;
     align-items: center;
     gap: 0.625rem;
+    flex-shrink: 0;
+    max-width: 60%;
+    /* the name keeps its width; only very long names get "..." */
 }
 
 .chat-user-name {
     font-weight: 700;
     font-size: 1.05rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    /* very long names get "..." */
+}
+
+/* the name + role block can shrink, so the name gets "..." instead of overflowing */
+.chat-user-link>div {
+    min-width: 0;
 }
 
 .chat-user-role {
@@ -231,37 +362,97 @@
     color: var(--text-muted);
 }
 
-.chat-item {
+/* Avatar + name = link to the public profile; looks the same as before */
+.chat-user-link {
     display: flex;
     align-items: center;
     gap: 0.625rem;
-    max-width: 100%;
-    /*full width*/
-    padding: 0.5rem 0.75rem;
-    border-radius: 12px;
+    /* same as .chat-user */
+    min-width: 0;
+    color: inherit;
+    text-decoration: none;
+    border-radius: 10px;
+}
+
+.chat-user-link[href]:hover .chat-user-name {
+    color: var(--ewha-green);
+    text-decoration: underline;
+}
+
+.chat-user-link:focus-visible {
+    outline: 2px solid var(--ewha-green);
+    outline-offset: 2px;
+}
+
+/* items I'm talking about with this person: scrolls sideways when there are many */
+.chat-items {
+    display: flex;
+    gap: 0.5rem;
+    flex: 1 1 auto;
+    /* takes the free space right of the name */
+    min-width: 0;
+    overflow-x: auto;
+    /* too many items -> scroll sideways */
+    scrollbar-width: thin;
+    padding-bottom: 2px;
+    /* room for the thin scrollbar */
+}
+
+.chat-item {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    height: 2.75rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
     background-color: var(--bg-sidebar);
     color: var(--text-main);
     text-decoration: none;
 }
 
+.chat-item:first-child {
+    margin-left: auto;
+    /* pushes the items to the right edge (and still scrolls when they don't fit) */
+}
+
+.chat-item:hover {
+    border-color: var(--ewha-green);
+}
+
+/* item with a photo: just the photo */
 .chat-item-img {
-    width: 3rem;
-    height: 3rem;
-    border-radius: 8px;
+    width: 2.75rem;
+    height: 100%;
     object-fit: cover;
     /* fills the square without stretching */
 }
 
+/* item without a photo: its name + price instead */
+.chat-item.is-text {
+    max-width: 10rem;
+    padding: 0 0.625rem;
+}
+
+.chat-item-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    /* lets the name get "..." */
+}
+
 .chat-item-title {
-    font-size: 0.85rem;
+    font-size: 0.78rem;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
 }
 
 .chat-item-price {
+    font-size: 0.72rem;
     font-weight: 800;
     color: var(--ewha-green);
+    white-space: nowrap;
 }
 
 .chat-messages {
@@ -272,7 +463,9 @@
     flex-direction: column;
     gap: 0.625rem;
     padding: 1rem;
-    background-color: var(--bg-page);
+    /* the campus photo is on .chat-active now, so it doesn't move
+       when the header gets taller (items, meeting point, file preview) */
+    background: transparent;
 }
 
 .chat-form {
@@ -280,6 +473,8 @@
     gap: 0.625rem;
     padding: 0.75rem 1rem;
     border-top: 1px solid var(--border);
+    background-color: var(--card-bg);
+    /* NEW */
 }
 
 .chat-form input {
@@ -321,7 +516,9 @@
 .chat-bubble.is-theirs {
     align-self: flex-start;
     /* left */
-    background-color: #e9ecef;
+    background-color: var(--card-bg);
+    /* white, so it stands out from the photo */
+    box-shadow: var(--shadow-sm);
     border-bottom-left-radius: 4px;
     /* small "tail" corner */
 }
@@ -501,10 +698,10 @@
     font-size: 0.75rem;
 }
 
-/* "hidden" must win over display: flex */
+/* "hidden" must win over display: flex / block */
 .chat-add-form[hidden],
 .chat-add-message[hidden],
-.chat-item[hidden] {
+.chat-items[hidden] {
     display: none;
 }
 
@@ -514,9 +711,8 @@
     display: none;
 }
 
-/* a chat is open -> also hide the Buying / Selling tabs and header */
-.page-content:has(.chat-layout.is-chat-open) .chat-tabs,
-.page-content:has(.chat-layout.is-chat-open) .page-header {
+/* a chat is open -> hide the footer too, so the chat gets the whole screen */
+.main-wrapper:has(.chat-layout.is-chat-open) .site-footer {
     display: none;
 }
 
@@ -569,6 +765,7 @@
     gap: 8px;
     padding: 10px 16px 0;
     border-top: 1px solid var(--border);
+    background-color: var(--card-bg);
 }
 
 .chat-attach-preview[hidden] {
@@ -943,10 +1140,15 @@
    Responsive: tablet and up
    ===================================================== */
 @media (min-width: 768px) {
+
+    /* same height as the home page top bar, which gets it from the search bar (45px) */
+    .messages-topbar {
+        min-height: 2.8125rem;
+    }
+
     .chat-layout {
         grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
         /* 2 columns */
-        height: 70vh;
     }
 
     .chat-sidebar {
@@ -960,13 +1162,13 @@
         display: flex;
     }
 
-    /* tablet+: tabs, header always visible */
-    .page-content:has(.chat-layout.is-chat-open) .chat-tabs {
-        display: flex;
+    /* tablet+: footer always visible */
+    .main-wrapper:has(.chat-layout.is-chat-open) .site-footer {
+        display: block;
     }
 
-    .page-content:has(.chat-layout.is-chat-open) .page-header {
-        display: block;
+    .messages-topbar {
+        margin-bottom: 1rem;
     }
 
     /* the back button is only for phones */
@@ -974,24 +1176,21 @@
         display: none;
     }
 
-    .chat-header {
-        flex-direction: row;
-        justify-content: space-between;
-        align-items: center;
+    /* tablet+: bigger item boxes */
+    .chat-item {
+        height: 3.25rem;
     }
 
-    .chat-item {
-        max-width: 16.25rem;
-        /* = 260px, like before */
+    .chat-item-img {
+        width: 3.25rem;
+    }
+
+    .chat-item.is-text {
+        max-width: 12rem;
     }
 
     .chat-bubble {
         max-width: 65%;
-    }
-
-    .chat-tab {
-        flex: none;
-        /* tablet+: normal button size */
     }
 
     #campus-map {
@@ -1012,14 +1211,13 @@
     .chat-layout {
         grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
         /* list 1/3, chat 2/3 (your original) */
-        height: 37.5rem;
-        /* = 600px, like before */
     }
 }
 
 /* ---------- iOS: stop auto-zoom when focusing inputs ---------- */
 /* Safari zooms in on any input under 16px; touch devices only, so desktop keeps the smaller look */
 @media (hover: none) and (pointer: coarse) {
+
     .chat-search input,
     .chat-add-row input {
         font-size: 16px;

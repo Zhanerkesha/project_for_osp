@@ -32,6 +32,7 @@
             "chat.subtitle": "Communicate with Ewha students about listings and study resources.",
             "chat.tab.buying": "Buying",
             "chat.tab.selling": "Selling",
+            "chat.tab.unread": "{count} unread",
 
             // left: list + add by email
             "chat.search.placeholder": "Search conversations...",
@@ -56,6 +57,7 @@
             "chat.send": "Send",
             "chat.role.seller": "Seller",
             "chat.role.buyer": "Buyer",
+            "chat.profile.aria": "View {name}'s profile",
             "chat.free": "Free",
             "chat.yesterday": "Yesterday",
             "chat.attach": "Attach file",
@@ -114,6 +116,7 @@
             "chat.subtitle": "이화 학생과 게시물 및 학습 자료에 대해 대화하세요.",
             "chat.tab.buying": "구매",
             "chat.tab.selling": "판매",
+            "chat.tab.unread": "읽지 않은 메시지 {count}개",
 
             "chat.search.placeholder": "대화 검색...",
             "chat.search.aria": "대화 검색",
@@ -136,6 +139,7 @@
             "chat.send": "보내기",
             "chat.role.seller": "판매자",
             "chat.role.buyer": "구매자",
+            "chat.profile.aria": "{name}님의 프로필 보기",
             "chat.free": "무료",
             "chat.yesterday": "어제",
             "chat.attach": "파일 첨부",
