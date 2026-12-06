@@ -362,7 +362,10 @@ const dictionary = {
     "footer.copyright": [
         "© 2026 Ewha Market · Open Software Platform Project, Ewha Womans University",
         "© 2026 Ewha Market · 이화여자대학교 오픈소스소프트웨어플랫폼 프로젝트"
-    ]
+    ],
+
+    // FLOATING BUTTON
+    "btn.addItem": ["Add item", "물품 등록하기"]
 };
 
 
@@ -701,6 +704,24 @@ function translateStaticElements() {
 
             if (selected[key] !== undefined) {
                 element.label = selected[key];
+            }
+        });
+    
+    document.querySelectorAll("[data-i18n-aria]")
+        .forEach(element => {
+            const key = element.dataset.i18nAria;
+
+            if (selected[key] !== undefined) {
+                element.setAttribute("aria-label", selected[key]);
+            }
+        });
+
+    document.querySelectorAll("[data-i18n-title]")
+        .forEach(element => {
+            const key = element.dataset.i18nTitle;
+
+            if (selected[key] !== undefined) {
+                element.title = selected[key];
             }
         });
 }
