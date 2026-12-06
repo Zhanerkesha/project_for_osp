@@ -500,12 +500,6 @@ import { paintButton } from "./favorites.js";
             listing.title
         );
 
-        const description = createElement(
-            "p",
-            "item-description",
-            listing.description
-        );
-
         // LISTING TITLE AND ACTION BUTTONS
 
         const titleRow = createElement(
@@ -636,7 +630,7 @@ import { paintButton } from "./favorites.js";
 
         titleRow.append(titleLink, actions);
 
-        info.append(price, titleRow, description);
+        info.append(price, titleRow);
 
         // COURSE INFORMATION
 
