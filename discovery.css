@@ -904,13 +904,15 @@
 
 /* ACTIVE WISHLIST BUTTON */
 
-.discovery-page .wishlist-btn.active {
+.discovery-page .wishlist-btn.active,
+.discovery-page .wishlist-btn.is-favorite {
     color: #e54865;
     background: #fff0f3;
     border-color: #f4b6c2;
 }
 
-.discovery-page .wishlist-btn.active svg {
+.discovery-page .wishlist-btn.active svg,
+.discovery-page .wishlist-btn.is-favorite svg {
     fill: #e54865;
     stroke: #e54865;
 }
