@@ -2,6 +2,7 @@
 
 // ==========================================
 // EWHA MARKET - LANGUAGE TRANSLATION
+// OWNER - ADRIANA 
 // ==========================================
 
 const dictionary = {
@@ -299,6 +300,19 @@ const dictionary = {
 
     // SEARCH PAGE
 
+    searchListings: ["Search Listings", "게시글 검색"],
+    apply: ["Apply", "적용"],
+    allConditions: ["All Conditions", "전체 상태"],
+    priceRangeWon: ["Price Range (₩)", "가격 범위 (₩)"],
+    courseNameCode: ["Course Name / Code", "과목명 / 과목 코드"],
+    courseSearchPlaceholder: ["e.g. Python, 38403", "예: 파이썬, 38403"],
+    moreFiltersLabel: ["More Filters", "추가 필터"],
+    loadingListings: ["Loading listings...", "게시글 불러오는 중..."],
+    emptySearchDescription: [
+        "Try a different keyword, change your filters, or broaden your search.",
+        "다른 검색어를 입력하거나 필터를 변경해 보세요."
+    ],
+
     searchDiscovery: ["Search & Discovery", "검색 및 탐색"],
 
     searchIntro: [
@@ -399,6 +413,20 @@ const dictionary = {
 // ==========================================
 
 const listingTranslations = {
+
+    "Calculator": "계산기",
+    "Piano": "피아노",
+    "Ribbon Pouch": "리본 파우치",
+    "Snoopy T-shirt": "스누피 티셔츠",
+    "Pencil Case": "필통",
+    "English Service": "영어 서비스",
+    "Math for AI Notes": "인공지능 수학 필기",
+    "Korean Language Mentor": "한국어 멘토",
+    "Arabic-Russian Language Exchange": "아랍어-러시아어 언어 교환",
+    "math for AI notes": "인공지능 수학 필기",
+    "english service": "영어 서비스",
+    "Korean learning book level 3, without a workbook":
+        "한국어 학습 교재 3급 (워크북 제외)",
 
     // BUY & SELL
 
@@ -628,7 +656,18 @@ const extraLabels = {
     "hour": "시간",
     "week": "주",
     "month": "개월",
-    "session": "회"
+    "session": "회",
+
+    "FREE": "무료",
+    "Skill Sharing": "재능 나눔",
+    "Loading listings...": "게시글 불러오는 중...",
+    "Unable to load listings": "게시글을 불러올 수 없습니다",
+    "Please enter a valid price.": "올바른 가격을 입력해 주세요.",
+    "Price cannot be negative.": "가격은 음수일 수 없습니다.",
+    "Minimum price cannot be greater than maximum price.":
+        "최소 가격은 최대 가격보다 클 수 없습니다.",
+    "Could not load listings. Please refresh the page.":
+        "게시글을 불러올 수 없습니다. 페이지를 새로고침해 주세요.",
 };
 
 
@@ -731,7 +770,7 @@ function translateStaticElements() {
                 element.label = selected[key];
             }
         });
-    
+
     document.querySelectorAll("[data-i18n-aria]")
         .forEach(element => {
             const key = element.dataset.i18nAria;
@@ -893,8 +932,8 @@ function applyLanguage(language) {
     if (languageButton) {
         languageButton.textContent =
             currentLanguage === "en"
-                ? "🌐 EN"
-                : "🌐 한국어";
+                ? "🌐 한국어"
+                : "🌐 EN";
 
         languageButton.title =
             currentLanguage === "en"

@@ -92,7 +92,7 @@ import { paintButton } from "./favorites.js";
 
             return {
                 id: item.listingId,
-                title: item.title || "Untitled",
+                title: formatListingTitle(item.title),
                 type: type,
                 category: type === "buy" && price === 0
                     ? "free-items"
@@ -245,7 +245,20 @@ import { paintButton } from "./favorites.js";
     // =====================================
     // HELPER FUNCTIONS
     // =====================================
+    function formatListingTitle(value) {
+        const title = String(value || "Untitled").trim();
 
+        const correctedTitles = {
+            "ribbon pouch": "Ribbon Pouch",
+            "snoopy tshirt": "Snoopy T-shirt",
+            "pencilcase": "Pencil Case",
+            "english service": "English Service",
+            "math for ai notes": "Math for AI Notes",
+            "korean language mentor": "Korean Language Mentor"
+        };
+
+        return correctedTitles[title.toLowerCase()] || title;
+    }
     function normalize(value) {
 
         return String(value || "")
