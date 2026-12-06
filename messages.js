@@ -321,7 +321,9 @@ function openChat(id) {
     renderChatList();          // move the green highlight
     renderMessages();
     watchMeetingPoint(id, conversation.type === "listing");
-    input.focus();
+    if (window.matchMedia("(pointer: fine)").matches) {
+        input.focus();
+    }
 }
 
 function closeChat() {

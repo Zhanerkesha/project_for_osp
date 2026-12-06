@@ -1,83 +1,83 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Ewha Market - Campus Marketplace</title>
-        <link rel="stylesheet" href="style.css">
-        <link rel="stylesheet" href="auth-ui.css">
-    </head>
-    <body>
-        <div class="app-layout">
-            <!-- 1. Left Side Menu (sidebar - same for all 10 pages) -->
-             <aside class="sidebar">
-                <a href="index.html" class="brand-logo">
-                    <svg class="brand-flower" viewBox="4 4 56 56" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M32 32 C25 22, 23 11, 29 8 C31 7, 32 9.5, 32 9.5 C32 9.5, 33 7, 35 8 C41 11, 39 22, 32 32 Z"/>
-                        <path d="M32 32 C25 22, 23 11, 29 8 C31 7, 32 9.5, 32 9.5 C32 9.5, 33 7, 35 8 C41 11, 39 22, 32 32 Z" transform="rotate(72 32 32)"/>
-                        <path d="M32 32 C25 22, 23 11, 29 8 C31 7, 32 9.5, 32 9.5 C32 9.5, 33 7, 35 8 C41 11, 39 22, 32 32 Z" transform="rotate(144 32 32)"/>
-                        <path d="M32 32 C25 22, 23 11, 29 8 C31 7, 32 9.5, 32 9.5 C32 9.5, 33 7, 35 8 C41 11, 39 22, 32 32 Z" transform="rotate(216 32 32)"/>
-                        <path d="M32 32 C25 22, 23 11, 29 8 C31 7, 32 9.5, 32 9.5 C32 9.5, 33 7, 35 8 C41 11, 39 22, 32 32 Z" transform="rotate(288 32 32)"/>
 
-                        <line x1="32" y1="32" x2="32" y2="21" stroke-width="1.8"/>
-                        <line x1="32" y1="32" x2="42.5" y2="28.5" stroke-width="1.8"/>
-                        <line x1="32" y1="32" x2="38.5" y2="41" stroke-width="1.8"/>
-                        <line x1="32" y1="32" x2="25.5" y2="41" stroke-width="1.8"/>
-                        <line x1="32" y1="32" x2="21.5" y2="28.5" stroke-width="1.8"/>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ewha Market - Campus Marketplace</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="auth-ui.css">
+</head>
 
-                        <circle cx="32" cy="32" r="3.2" fill="#f1f5f9" stroke="currentColor" stroke-width="2.2"/>
-                    </svg>
-                    <span>Ewha<br>Market</span>
-                </a>
+<body>
+    <div class="app-layout">
+        <!-- 1. Left Side Menu (sidebar - same for all 10 pages) -->
+        <aside class="sidebar">
+            <a href="index.html" class="brand-logo">
+                <svg class="brand-flower" viewBox="4 4 56 56" width="44" height="44" fill="none" stroke="currentColor"
+                    stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M32 32 C25 22, 23 11, 29 8 C31 7, 32 9.5, 32 9.5 C32 9.5, 33 7, 35 8 C41 11, 39 22, 32 32 Z" />
+                    <path d="M32 32 C25 22, 23 11, 29 8 C31 7, 32 9.5, 32 9.5 C32 9.5, 33 7, 35 8 C41 11, 39 22, 32 32 Z" transform="rotate(72 32 32)" />
+                    <path d="M32 32 C25 22, 23 11, 29 8 C31 7, 32 9.5, 32 9.5 C32 9.5, 33 7, 35 8 C41 11, 39 22, 32 32 Z" transform="rotate(144 32 32)" />
+                    <path d="M32 32 C25 22, 23 11, 29 8 C31 7, 32 9.5, 32 9.5 C32 9.5, 33 7, 35 8 C41 11, 39 22, 32 32 Z" transform="rotate(216 32 32)" />
+                    <path d="M32 32 C25 22, 23 11, 29 8 C31 7, 32 9.5, 32 9.5 C32 9.5, 33 7, 35 8 C41 11, 39 22, 32 32 Z" transform="rotate(288 32 32)" />
 
-                <nav class="side-nav" aria-label="Main navigation">
-                    <a href="index.html" class="side-link active">🏠 <span data-i18n="nav.home">Home</span></a>
-                    <a href="categories.html" class="side-link">🗂️ <span data-i18n="nav.categories">Categories</span></a>
-                    <a href="messages.html" class="side-link">💬 <span data-i18n="nav.chat">Chat</span></a>
-                    <a href="profile.html" class="side-link">👤 <span data-i18n="nav.profile">My Profile</span></a>
-                </nav>
+                    <line x1="32" y1="32" x2="32" y2="21" stroke-width="1.8" />
+                    <line x1="32" y1="32" x2="42.5" y2="28.5" stroke-width="1.8" />
+                    <line x1="32" y1="32" x2="38.5" y2="41" stroke-width="1.8" />
+                    <line x1="32" y1="32" x2="25.5" y2="41" stroke-width="1.8" />
+                    <line x1="32" y1="32" x2="21.5" y2="28.5" stroke-width="1.8" />
 
-                <!-- Bottom vertical block from the wireframe -->
-                <div class="sidebar-banner">
-                    <div class="banner-emoji">🎓</div>
-                    <p><strong data-i18n="sidebar.hub">Ewha Campus Hub</strong></p>
-                    <small data-i18n="sidebar.verified">Verified students only<br>(@ewha.ac.kr / @ewhain.net)</small>
-                </div>
-             </aside>
+                    <circle cx="32" cy="32" r="3.2" fill="#f1f5f9" stroke="currentColor" stroke-width="2.2" />
+                </svg>
+                <span>Ewha<br>Market</span>
+            </a>
 
-             <!-- 2. Right Side Main part (Top bar + Content) -->
-              <div class="main-wrapper">
+            <nav class="side-nav" aria-label="Main navigation">
+                <a href="index.html" class="side-link active">🏠 <span data-i18n="nav.home">Home</span></a>
+                <a href="categories.html" class="side-link">🗂️ <span data-i18n="nav.categories">Categories</span></a>
+                <a href="messages.html" class="side-link">💬 <span data-i18n="nav.chat">Chat</span></a>
+                <a href="profile.html" class="side-link">👤 <span data-i18n="nav.profile">My Profile</span></a>
+            </nav>
+            
+            <div class="sidebar-banner">
+                <div class="banner-emoji">🎓</div>
+                <p><strong data-i18n="sidebar.hub">Ewha Campus Hub</strong></p>
+                <small data-i18n="sidebar.verified">Verified students only<br>(@ewha.ac.kr / @ewhain.net)</small>
+            </div>
+        </aside>
 
-                <!-- Top search and icon bar -->
-                 <header class="topbar">
+        <!-- Right Side Main part (Top bar + Content) -->
+        <div class="main-wrapper">
+            <!-- Top search and icon bar -->
+            <header class="topbar">
                     <form action="search.html" method="GET" class="search-bar">
                         <span class="search-icon">🔍</span>
-                        <input type="text" name="q" data-i18n-placeholder="search.placeholder" placeholder="Enter item title, course code, or keyword..." aria-label="Enter item title">
+                        <input type="text" name="q" data-i18n-placeholder="search.placeholder" 
+                        placeholder="Enter item title, course code, or keyword..." aria-label="Enter item title">
                         <a href="search.html" class="filter-btn" title="Filters">🎛️</a>
                     </form>
 
                     <div class="topbar-actions">
-                        <button id="langToggle" class="lang-btn" type="button">🌐 EN ▾</button>
+                        <button id="langToggle" class="lang-btn" type="button">🌐 EN</button>
                         <a href="messages.html" class="icon-btn" title="Chat">💬</a>
                         <a href="login.html" class="login-pill" title="Profile / Log In">👤 <span data-i18n="nav.login">Log In</span></a>
                     </div>
-                 </header>
+                </header>
 
-                 <!-- Home Page Content Grid -->
-                  <div class="home-grid">
-
+                <!-- Home Page Content Grid -->
+                <div class="home-grid">
                     <!-- Central Column -->
-                     <main class="center-content">
-
+                    <main class="center-content"> 
                         <!-- Main banner -->
                         <section class="hero-banner">
                             <span class="hero-badge" data-i18n="hero.badge">✨ Exclusive for Ewha Students</span>
                             <h1 data-i18n="hero.title">Welcome to Ewha Market</h1>
                             <p data-i18n="hero.subtitle">Buy secondhand essentials, rent calculators, share lecture notes, and connect with Ewha students.</p>
                         </section>
-
+                        
                         <!-- Categories section -->
-                         <section class="section-block">
+                        <section class="section-block">
                             <div class="section-header">
                                 <h2 data-i18n="section.categories">Categories</h2>
                                 <a href="categories.html" class="see-all" data-i18n="section.seeAll">See all &gt;</a>
@@ -108,9 +108,9 @@
                                     <span class="cat-name" data-i18n="cat.more">More</span>
                                 </a>
                             </div>
-                         </section>
+                        </section>
 
-                         <!-- Latest Items Section -->
+                        <!-- Latest Items Section -->
                         <section class="section-block">
                             <div class="section-header">
                                 <h2 data-i18n="section.latest">Latest Items</h2>
@@ -134,7 +134,7 @@
                                     </div>
                                 </a>
 
-                                 <!-- Example card 2 -->
+                                <!-- Example card 2 -->
                                 <a href="item-detail.html?id=2" class="item-card">
                                     <div class="item-img-wrap">
                                         <span class="item-badge badge-rent" data-i18n="badge.rent">Rent</span>
@@ -149,8 +149,8 @@
                                             <span>5h ago</span>
                                         </div>
                                     </div>
-                                </a>
-
+                                </a> 
+                                
                                  <!-- Example card 3 -->
                                 <a href="item-detail.html?id=3" class="item-card">
                                     <div class="item-img-wrap">
@@ -170,10 +170,15 @@
                             </div>
                         </section>
 
-                          <!-- + Add item button -->
-                        <a href="add-item.html" class="add-item-bar" data-i18n="btn.addItem">➕ Add item</a>
-                    </main>
-
+                        <!-- + Add item button -->
+                        <a href="add-item.html" class="add-item-bar" data-i18n-aria="btn.addItem" data-i18n-title="btn.addItem" aria-label="Add item" title="Add item">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
+                                <line x1="12" y1="5" x2="12" y2="19"/>
+                                <line x1="5" y1="12" x2="19" y2="12"/>
+                            </svg>
+                        </a> 
+                    </main>  
+                    
                     <!-- Right panel -->
                     <aside class="right-panel">
                         <div class="widget-box promo-box">
@@ -181,7 +186,6 @@
                             <h3 data-i18n="widget.exchangeTitle">Campus Exchange</h3>
                             <p data-i18n="widget.exchangeDesc">Safe meetups inside Ewha campus territory.</p>
                         </div>
-
                         <div class="widget-box">
                             <p class="widget-title" data-i18n="widget.language">🌐 Language</p>
                             <div class="lang-pills">
@@ -189,7 +193,6 @@
                                 <button type="button" class="pill" data-lang="ko">한국어</button>
                             </div>
                         </div>
-
                         <div class="widget-box links-box">
                             <p class="widget-title" data-i18n="widget.quickLinks">📌 Quick Links</p>
                             <ul>
@@ -199,8 +202,63 @@
                             </ul>
                         </div>
                     </aside>
-                </div>
-            </div>
+                </div>    
+
+                <!-- footer  -->
+                <footer class="site-footer">
+                    <div class="footer-grid">
+                        <div class="footer-brand">
+                            <a href="index.html" class="brand-logo footer-logo">
+                                <svg class="brand-flower" viewBox="4 4 56 56" width="44" height="44" fill="none"
+                                    stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                                    aria-hidden="true">
+                                    <path d="M32 32 C25 22, 23 11, 29 8 C31 7, 32 9.5, 32 9.5 C32 9.5, 33 7, 35 8 C41 11, 39 22, 32 32 Z" />
+                                    <path d="M32 32 C25 22, 23 11, 29 8 C31 7, 32 9.5, 32 9.5 C32 9.5, 33 7, 35 8 C41 11, 39 22, 32 32 Z" transform="rotate(72 32 32)" />
+                                    <path d="M32 32 C25 22, 23 11, 29 8 C31 7, 32 9.5, 32 9.5 C32 9.5, 33 7, 35 8 C41 11, 39 22, 32 32 Z" transform="rotate(144 32 32)" />
+                                    <path d="M32 32 C25 22, 23 11, 29 8 C31 7, 32 9.5, 32 9.5 C32 9.5, 33 7, 35 8 C41 11, 39 22, 32 32 Z" transform="rotate(216 32 32)" />
+                                    <path d="M32 32 C25 22, 23 11, 29 8 C31 7, 32 9.5, 32 9.5 C32 9.5, 33 7, 35 8 C41 11, 39 22, 32 32 Z" transform="rotate(288 32 32)" />
+
+                                    <line x1="32" y1="32" x2="32" y2="21" stroke-width="1.8" />
+                                    <line x1="32" y1="32" x2="42.5" y2="28.5" stroke-width="1.8" />
+                                    <line x1="32" y1="32" x2="38.5" y2="41" stroke-width="1.8" />
+                                    <line x1="32" y1="32" x2="25.5" y2="41" stroke-width="1.8" />
+                                    <line x1="32" y1="32" x2="21.5" y2="28.5" stroke-width="1.8" />
+
+                                    <circle cx="32" cy="32" r="3.2" fill="#f1f5f9" stroke="currentColor" stroke-width="2.2" />
+                                </svg>
+                                <span>Ewha Market</span>
+                            </a>
+                            <p class="footer-desc" data-i18n="footer.desc">Campus marketplace exclusively for verified Ewha
+                                students (@ewha.ac.kr / @ewhain.net).</p>
+                        </div>
+
+                        <div class="footer-col">
+                            <h3 class="footer-heading" data-i18n="footer.marketplace">Marketplace</h3>
+                            <ul class="footer-links">
+                                <li><a href="search.html" data-i18n="footer.browse">Browse Listings</a></li>
+                                <li><a href="categories.html" data-i18n="footer.categories">Categories</a></li>
+                                <li><a href="add-item.html" data-i18n="footer.post">Post an Item</a></li>
+                                <li><a href="favorites.html" data-i18n="footer.saved">Saved Items</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="footer-col">
+                            <h3 class="footer-heading" data-i18n="footer.safety">Safety &amp; Contact</h3>
+                            <ul class="footer-links">
+                                <li><a href="terms.html" data-i18n="footer.terms">Terms of Service</a></li>
+                                <li><a href="privacy.html" data-i18n="footer.privacy">Privacy Policy</a></li>
+                                <li><a href="mailto:ewhamarketteam@gmail.com"><span data-i18n="footer.contact">Contact
+                                            Us</span>: ewhamarketteam@gmail.com</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="footer-bottom">
+                        <p data-i18n="footer.copyright">&copy; 2026 Ewha Market &middot; Open Software Platform Project,
+                            Ewha Womans University</p>
+                    </div>
+                </footer>
+            </div> 
         </div>
         <script>
             (function () {
@@ -230,14 +288,25 @@
                         'badge.rent': 'Rent',
                         'badge.notes': 'Notes',
                         'price.free': 'Free',
-                        'btn.addItem': '➕ Add item',
+                        'btn.addItem': 'Add item',
                         'widget.exchangeTitle': 'Campus Exchange',
                         'widget.exchangeDesc': 'Safe meetups inside Ewha campus territory.',
                         'widget.language': '🌐 Language',
                         'widget.quickLinks': '📌 Quick Links',
                         'link.notes': '📖 Course Study Notes',
                         'link.calc': '🧮 Exam Calculator Rent',
-                        'link.lang': '💬 Language Exchange'
+                        'link.lang': '💬 Language Exchange',
+                        'footer.desc': 'Campus marketplace exclusively for verified Ewha students (@ewha.ac.kr / @ewhain.net).',
+                        'footer.marketplace': 'Marketplace',
+                        'footer.browse': 'Browse Listings',
+                        'footer.categories': 'Categories',
+                        'footer.post': 'Post an Item',
+                        'footer.saved': 'Saved Items',
+                        'footer.safety': 'Safety & Contact',
+                        'footer.terms': 'Terms of Service',
+                        'footer.privacy': 'Privacy Policy',
+                        'footer.contact': 'Contact Us',
+                        'footer.copyright': '© 2026 Ewha Market · Open Software Platform Project, Ewha Womans University'
                     },
                     ko: {
                         'nav.home': '홈',
@@ -264,14 +333,25 @@
                         'badge.rent': '대여',
                         'badge.notes': '노트',
                         'price.free': '무료',
-                        'btn.addItem': '➕ 물품 등록하기',
+                        'btn.addItem': '물품 등록하기',
                         'widget.exchangeTitle': '캠퍼스 직거래',
                         'widget.exchangeDesc': '이화 캠퍼스 내에서 안전하게 만나 거래하세요.',
                         'widget.language': '🌐 언어 설정',
                         'widget.quickLinks': '📌 바로가기',
                         'link.notes': '📖 과목별 필기 노트',
                         'link.calc': '🧮 시험용 계산기 대여',
-                        'link.lang': '💬 언어 교환 찾기'
+                        'link.lang': '💬 언어 교환 찾기',
+                        'footer.desc': '이화여대 인증 학생(@ewha.ac.kr / @ewhain.net) 전용 캠퍼스 마켓플레이스입니다.',
+                        'footer.marketplace': '마켓플레이스',
+                        'footer.browse': '전체 게시글 보기',
+                        'footer.categories': '카테고리',
+                        'footer.post': '물품 등록하기',
+                        'footer.saved': '찜한 목록',
+                        'footer.safety': '안전 및 문의',
+                        'footer.terms': '이용약관',
+                        'footer.privacy': '개인정보 처리방침',
+                        'footer.contact': '문의하기',
+                        'footer.copyright': '© 2026 Ewha Market · 이화여자대학교 오픈소스소프트웨어플랫폼 프로젝트'
                     }
                 };
 
@@ -280,9 +360,9 @@
                     const dict = HOME_STRINGS[normalized];
 
                     document.documentElement.setAttribute('lang', normalized);
-                    try  {
+                    try {
                         localStorage.setItem('lang', normalized);
-                    } catch (e) {}
+                    } catch (e) { }
 
                     document.querySelectorAll('[data-i18n]').forEach(el => {
                         const key = el.getAttribute('data-i18n');
@@ -302,21 +382,35 @@
                         }
                     });
 
+                    document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+                        const key = el.getAttribute('data-i18n-aria');
+                        if (dict[key] !== undefined) {
+                            el.setAttribute('aria-label', dict[key]);
+                        }
+                    });
+
+                    document.querySelectorAll('[data-i18n-title]').forEach(el => {
+                        const key = el.getAttribute('data-i18n-title');
+                        if (dict[key] !== undefined) {
+                            el.setAttribute('title', dict[key]);
+                        }
+                    });
+
                     const topToggle = document.getElementById('langToggle');
                     if (topToggle) {
-                        topToggle.textContent = normalized === 'ko' ? '🌐 KO ▾' : '🌐 EN ▾';
+                        topToggle.textContent = normalized === 'ko' ? '🌐 KO' : '🌐 EN';
                     }
 
                     document.querySelectorAll('.lang-pills .pill').forEach(pill => {
                         pill.classList.toggle('active', pill.dataset.lang === normalized);
                     });
                 }
-
+                
                 document.addEventListener('DOMContentLoaded', () => {
                     let saved = 'en';
-                    try { 
-                        saved = localStorage.getItem('lang') || 'en'; 
-                    } catch (e) {}
+                    try {
+                        saved = localStorage.getItem('lang') || 'en';
+                    } catch (e) { }
                     setLanguage(saved);
 
                     const topToggle = document.getElementById('langToggle');
@@ -331,10 +425,10 @@
                         pill.addEventListener('click', () => setLanguage(pill.dataset.lang));
                     });
                 });
-            }) ();
+            })();
         </script>
         <script type="module" src="auth-ui.js"></script>
         <script type="module" src="favorites.js"></script>
         <script type="module" src="home.js"></script>
-    </body>
+</body>
 </html>
