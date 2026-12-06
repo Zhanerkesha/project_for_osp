@@ -414,6 +414,15 @@ const dictionary = {
 
 const listingTranslations = {
 
+    "iPad A16 Protective Case": "아이패드 A16 보호 케이스",
+    "Korean Language and Culture": "한국어와 한국 문화",
+    "Korean language and Culture": "한국어와 한국 문화",
+    "Korean Language": "한국어",
+    "Korean language": "한국어",
+    "Korea Language": "한국어",
+    "Korean Language Mentor": "한국어 멘토",
+    "Embedded Systems": "임베디드 시스템",
+
     "Calculator": "계산기",
     "Piano": "피아노",
     "Ribbon Pouch": "리본 파우치",
