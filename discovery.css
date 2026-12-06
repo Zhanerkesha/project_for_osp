@@ -904,13 +904,15 @@
 
 /* ACTIVE WISHLIST BUTTON */
 
-.discovery-page .wishlist-btn.active {
+.discovery-page .wishlist-btn.active,
+.discovery-page .wishlist-btn.is-favorite {
     color: #e54865;
     background: #fff0f3;
     border-color: #f4b6c2;
 }
 
-.discovery-page .wishlist-btn.active svg {
+.discovery-page .wishlist-btn.active svg,
+.discovery-page .wishlist-btn.is-favorite svg {
     fill: #e54865;
     stroke: #e54865;
 }
@@ -935,7 +937,7 @@
 .c2-label { font-size: .78rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--text-muted); margin: 0 0 .6rem; }
 .c2-label-gap { margin-top: 1rem; }
 .c2-star { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
-.c2-big { position: relative; display: flex; align-items: flex-end; height: 120px; border-radius: 14px; overflow: hidden; text-decoration: none; color: #fff; background: var(--ewha-green); }
+.c2-big { position: relative; display: flex; align-items: flex-end; aspect-ratio: 5 / 2; border-radius: 14px; overflow: hidden; text-decoration: none; color: #fff; background: var(--ewha-green); }
 .c2-big img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .c2-big::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0) 30%, rgba(0, 40, 24, .85)); }
 .c2-big div { position: relative; z-index: 1; padding: .8rem 1rem; }
@@ -961,7 +963,7 @@
     .c2-seg { width: 100%; }
     .c2-seg button { flex: 1; justify-content: center; padding: .5rem .4rem; }
     .c2-star { gap: .5rem; }
-    .c2-big { height: 96px; }
+    .c2-big { aspect-ratio: 4 / 3; }
     .c2-big small { display: none; }
     .c2-grid { grid-template-columns: repeat(3, 1fr); gap: .45rem; }
     .c2-strip { grid-template-columns: repeat(4, 72%); overflow-x: auto; scroll-snap-type: x mandatory; }
