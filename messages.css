@@ -83,6 +83,8 @@
 }
 
 .chat-tab {
+    position: relative;
+    /*badge sits on the corner */
     padding: 0.5rem 1.25rem;
     border: none;
     border-radius: 999px;
@@ -107,6 +109,28 @@
 .chat-tab:focus-visible {
     outline: 2px solid var(--ewha-green);
     outline-offset: 2px;
+}
+
+/* red unread number in the upper-right corner of the tab */
+.chat-tab-badge {
+    position: absolute;
+    top: -0.4rem;
+    right: -0.25rem;
+    min-width: 1.25rem;
+    height: 1.25rem;
+    padding: 0 0.3rem;
+    border: 2px solid #fff;
+    /* white ring separates it from the green active tab */
+    border-radius: 999px;
+    background-color: #e5484d;
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 700;
+    line-height: calc(1.25rem - 4px);
+    text-align: center;
+    box-sizing: border-box;
+    pointer-events: none;
+    /* clicks go to the tab underneath */
 }
 
 /* -------- Layout: phone first (1 column) --------- */
@@ -318,7 +342,7 @@
 }
 
 /* the name + role block can shrink, so the name gets "..." instead of overflowing */
-.chat-user-link > div {
+.chat-user-link>div {
     min-width: 0;
 }
 

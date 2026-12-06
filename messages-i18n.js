@@ -32,6 +32,7 @@
             "chat.subtitle": "Communicate with Ewha students about listings and study resources.",
             "chat.tab.buying": "Buying",
             "chat.tab.selling": "Selling",
+            "chat.tab.unread": "{count} unread",
 
             // left: list + add by email
             "chat.search.placeholder": "Search conversations...",
@@ -115,6 +116,7 @@
             "chat.subtitle": "이화 학생과 게시물 및 학습 자료에 대해 대화하세요.",
             "chat.tab.buying": "구매",
             "chat.tab.selling": "판매",
+            "chat.tab.unread": "읽지 않은 메시지 {count}개",
 
             "chat.search.placeholder": "대화 검색...",
             "chat.search.aria": "대화 검색",

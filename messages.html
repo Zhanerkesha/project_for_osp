@@ -107,10 +107,14 @@
 
                         <!-- Buying / Selling: floating switch at the bottom of the list -->
                         <div class="chat-tabs">
-                            <button type="button" class="chat-tab is-active" data-role="buyer"
-                                data-i18n="chat.tab.buying">Buying</button>
-                            <button type="button" class="chat-tab" data-role="seller"
-                                data-i18n="chat.tab.selling">Selling</button>
+                            <button type="button" class="chat-tab is-active" data-role="buyer">
+                                <span data-i18n="chat.tab.buying">Buying</span>
+                                <span class="chat-tab-badge" aria-hidden="true" hidden></span>
+                            </button>
+                            <button type="button" class="chat-tab" data-role="seller">
+                                <span data-i18n="chat.tab.selling">Selling</span>
+                                <span class="chat-tab-badge" aria-hidden="true" hidden></span>
+                            </button>
                         </div>
                     </aside>
                     <!-- RIGHT: chat window -->

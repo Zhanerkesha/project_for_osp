@@ -62,6 +62,9 @@ let openId = null;           // the conversation shown on the right
 let pendingOpenId = null;    // open this one as soon as it appears in the list
 let stopChats = null;        // stops the listing chats listener
 let stopContacts = null;     // stops the contacts listener
+// Unread messages per tab -> the red number on Buying / Selling.
+// SAMPLE: messages aren't saved yet, so this is a made-up number (1 on Selling).
+const unreadCounts = { buyer: 0, seller: 1 };
 
 // Items in chats: is each listing still available? (live, from listings/)
 const listingInfo = {};      // listingId -> { exists, status, imageUrl }
@@ -416,6 +419,27 @@ tabs.forEach((tab) => {
     });
 });
 
+// Red number on each tab (hidden when 0)
+function renderTabBadges() {
+    tabs.forEach((tab) => {
+        const badge = tab.querySelector(".chat-tab-badge");
+        const count = unreadCounts[tab.dataset.role] || 0;
+
+        badge.hidden = count === 0;
+        badge.textContent = count > 99 ? "99+" : String(count);
+
+        // screen readers: "Selling, 1 unread" (the badge itself is aria-hidden)
+        const label = t(tab.dataset.role === "seller" ? "chat.tab.selling" : "chat.tab.buying");
+        if (count) {
+            tab.setAttribute("aria-label", label + ", " + t("chat.tab.unread", { count }));
+        } else {
+            tab.removeAttribute("aria-label");
+        }
+    });
+}
+
+renderTabBadges();
+
 searchInput.addEventListener("input", renderChatList);
 
 // Phone: "←" goes back to the conversation list
@@ -434,6 +458,11 @@ function openChat(id) {
     fillHeader(conversation);
     renderChatList();          // move the green highlight
     renderMessages();
+    // Opening a chat = I read this tab's new messages (sample)
+    if (unreadCounts[currentRole]) {
+        unreadCounts[currentRole] = 0;
+        renderTabBadges();
+    }
     watchMeetingPoint(conversation.meetChatId || conversation.id, !!conversation.meetChatId);
     if (window.matchMedia("(pointer: fine)").matches) {
         input.focus();
@@ -797,6 +826,7 @@ document.addEventListener("ewha:langchange", () => {
     document.title = t("chat.pageTitle");
     showStatus(statusKey);                         // same message, new language
     showAddMessage(addMessageKey, addMessageType);
+    renderTabBadges();
     if (me) {
         rebuildConversations();                    // list: roles, "Free", times, previews
         renderMessages();                          // bubbles: sample text, times
