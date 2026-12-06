@@ -44,7 +44,9 @@ export function makeChatId(listingId, buyerId) {
 // user = { uid, nickname, email }  or  null when nobody is logged in.
 export function onUserChanged(callback) {
     return onAuthStateChanged(auth, (firebaseUser) => {
-        if (!firebaseUser) {
+        // Not logged in, OR signed up but never clicked the verification link
+        // -> treat as logged out (same rule as auth-ui.js and favorites.js)
+        if (!firebaseUser || !firebaseUser.emailVerified) {
             callback(null);
             return;
         }
