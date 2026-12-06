@@ -65,6 +65,35 @@ export async function getListing(listingId) {
     return { listingId: snap.id, ...snap.data() };
 }
 
+// ---------- Watch one listing (live) ----------
+// The chat page uses it to drop items that were sold or deleted from the chat header.
+// onChange({ exists, status, imageUrl }). Returns a "stop" function.
+export function watchListing(listingId, onChange) {
+    return onSnapshot(doc(db, "listings", listingId), (snap) => {
+        if (!snap.exists()) {
+            onChange({ exists: false });
+            return;
+        }
+        const data = snap.data();
+        onChange({
+            exists: true,
+            status: data.status || "active",
+            imageUrl: data.imageUrl || ""
+        });
+    }, (err) => {
+        // can't read it -> just keep showing the item
+        console.warn("Could not watch listing " + listingId + ":", err);
+    });
+}
+
+// ---------- Profile photo of another student ----------
+// Same place student.html and item-detail.html read it from: publicProfiles/{uid}.photoURL
+// Returns the URL, or "" if they have no photo.
+export async function getProfilePhoto(uid) {
+    const snap = await getDoc(doc(db, "publicProfiles", uid));
+    return snap.exists() ? (snap.data().photoURL || "") : "";
+}
+
 // ---------- Get or create a listing chat ----------
 // buyer = { uid, nickname }. Returns the chatId.
 export async function getOrCreateChat(listing, buyer) {

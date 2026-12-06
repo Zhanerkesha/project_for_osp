@@ -18,6 +18,8 @@ import {
     findUserByEmail,
     addContact,
     watchMyContacts,
+    watchListing,
+    getProfilePhoto,
     saveMyLookup
 } from "./messages-data.js";
 
@@ -37,10 +39,7 @@ const userAvatar = document.getElementById("chatUserAvatar");
 const userName = document.getElementById("chatUserName");
 const userLink = document.getElementById("chatUserLink");
 const userRole = document.getElementById("chatUserRole");
-const itemLink = document.getElementById("chatItem");
-const itemImg = document.getElementById("chatItemImg");
-const itemTitle = document.getElementById("chatItemTitle");
-const itemPrice = document.getElementById("chatItemPrice");
+const itemsBox = document.getElementById("chatItems");
 const messagesEl = document.getElementById("chatMessages");
 const form = document.getElementById("chatForm");
 const input = document.getElementById("chatInput");
@@ -63,6 +62,14 @@ let openId = null;           // the conversation shown on the right
 let pendingOpenId = null;    // open this one as soon as it appears in the list
 let stopChats = null;        // stops the listing chats listener
 let stopContacts = null;     // stops the contacts listener
+
+// Items in chats: is each listing still available? (live, from listings/)
+const listingInfo = {};      // listingId -> { exists, status, imageUrl }
+const listingWatchers = {};  // listingId -> stop function
+
+// Profile photos (publicProfiles/{uid}.photoURL), loaded once per person
+const photos = {};           // uid -> photo URL ("" = no photo)
+const photoRequests = {};    // uid -> true once we asked
 
 // The status box and the add-form message remember their KEY (not the text),
 // so they can be re-translated when the language changes.
@@ -95,8 +102,19 @@ function showStatus(key) {
     statusBox.hidden = !statusKey;
 }
 
+// id = a conversation id ("person_...") OR one of its listing chat ids (from Contact Seller)
 function findConversation(id) {
-    return conversations.find((c) => c.id === id);
+    if (!id) return undefined;
+    return conversations.find((c) => c.id === id || c.chatIds.includes(id));
+}
+
+// Sold / rented ("completed" from My Listings) or deleted -> the item leaves the chat header.
+const DONE_STATUSES = ["completed", "sold", "rented"];
+
+function isListingGone(listingId) {
+    const info = listingInfo[listingId];
+    if (!info) return false;          // not loaded yet -> keep showing it
+    return !info.exists || DONE_STATUSES.includes(info.status);
 }
 
 // In a listing chat: the person I'm talking to (not me).
@@ -152,45 +170,75 @@ function el(tag, className, text) {
     return node;
 }
 
-// ---------- 4. One shape for both kinds of conversations ----------
-function fromListingChat(chat) {
-    const person = otherPerson(chat);
+// ---------- 4. One conversation per PERSON ----------
+// All listing chats with the same person (+ that person, if I added them by email)
+// are shown as ONE conversation. Its items = the listings that are still available.
+function toItem(chat) {
+    const live = listingInfo[chat.listingId];
     return {
-        id: chat.chatId,
-        type: "listing",
-        uid: person.uid,
-        name: person.name,
-        subtitle: chat.listingTitle + " · " + formatPrice(chat),
-        headerInfo: t(person.roleKey),
-        time: chat.lastMessageAt,
-        listing: {
-            listingId: chat.listingId,
-            title: chat.listingTitle,
-            price: formatPrice(chat),
-            imageUrl: chat.listingImageUrl
-        }
+        chatId: chat.chatId,
+        listingId: chat.listingId,
+        title: chat.listingTitle,
+        price: formatPrice(chat),
+        imageUrl: chat.listingImageUrl || (live && live.imageUrl) || ""
     };
 }
 
-function fromContact(contact) {
+function buildConversations() {
+    const byPerson = {};   // uid -> { uid, name, roleKey, chats: [], contact }
+
+    function person(uid, name) {
+        if (!byPerson[uid]) byPerson[uid] = { uid, name, roleKey: "", chats: [], contact: null };
+        return byPerson[uid];
+    }
+
+    // listingChats are newest first (Firestore orderBy), so items keep that order
+    listingChats.forEach((chat) => {
+        const other = otherPerson(chat);
+        const p = person(other.uid, other.name);
+        p.chats.push(chat);
+        p.roleKey = other.roleKey;
+    });
+    contacts.forEach((contact) => {
+        person(contact.uid, contact.nickname).contact = contact;
+    });
+
+    return Object.values(byPerson).map(toConversation);
+}
+
+function toConversation(p) {
+    const hasListing = p.chats.length > 0;
+    const items = p.chats.filter((chat) => !isListingGone(chat.listingId)).map(toItem);
+    const info = hasListing ? t(p.roleKey) : p.contact.email;
+
+    // newest activity = newest chat message or when I added them
+    const times = p.chats.map((chat) => toDate(chat.lastMessageAt).getTime());
+    if (p.contact) times.push(toDate(p.contact.addedAt).getTime());
+
     return {
-        id: "direct_" + contact.uid,
-        type: "direct",
-        uid: contact.uid,
-        name: contact.nickname,
-        subtitle: contact.email,
-        headerInfo: contact.email,
-        time: contact.addedAt,
-        listing: null
+        id: "person_" + p.uid,
+        type: hasListing ? "listing" : "direct",
+        uid: p.uid,
+        name: p.name,
+        chatIds: p.chats.map((chat) => chat.chatId),
+        // the meeting point is saved on the newest listing chat (direct-only: memory only)
+        meetChatId: hasListing ? p.chats[0].chatId : null,
+        isContact: !!p.contact,
+        items: items,
+        // list preview: names of ALL items ("..." in CSS when too long)
+        subtitle: items.length ? items.map((item) => item.title).join(", ") : info,
+        headerInfo: info,
+        time: new Date(Math.max(...times))
     };
 }
 
-// Called whenever listingChats or contacts change (and when the language changes).
+// Called whenever listingChats, contacts, listings or the language change.
 function rebuildConversations() {
-    conversations = listingChats.map(fromListingChat)
-        .concat(contacts.map(fromContact))
-        .sort((a, b) => toDate(b.time).getTime() - toDate(a.time).getTime());
+    conversations = buildConversations()
+        .sort((a, b) => b.time.getTime() - a.time.getTime());
 
+    syncListingWatchers();
+    loadPhotos();
     renderChatList();
 
     // Open a conversation we were waiting for (new contact / Contact Seller)
@@ -199,9 +247,75 @@ function rebuildConversations() {
         pendingOpenId = null;
     }
 
-    // Keep the header up to date (e.g. a nickname changed)
+    // Keep the header up to date (nickname changed, item sold, ...)
     const open = findConversation(openId);
-    if (open) fillHeader(open);
+    if (open) {
+        fillHeader(open);
+    } else if (openId) {
+        closeChat();               // this person has no chats here any more
+    }
+}
+
+// One live listener per listing in my chats; stop the ones not needed any more.
+function syncListingWatchers() {
+    const needed = new Set(listingChats.map((chat) => chat.listingId));
+
+    needed.forEach((listingId) => {
+        if (listingWatchers[listingId]) return;
+        listingWatchers[listingId] = watchListing(listingId, (info) => {
+            listingInfo[listingId] = info;
+            rebuildConversations();
+        });
+    });
+
+    Object.keys(listingWatchers).forEach((listingId) => {
+        if (needed.has(listingId)) return;
+        listingWatchers[listingId]();
+        delete listingWatchers[listingId];
+    });
+}
+
+function stopAllListingWatchers() {
+    Object.keys(listingWatchers).forEach((listingId) => {
+        listingWatchers[listingId]();
+        delete listingWatchers[listingId];
+    });
+}
+
+// ---------- 4b. Profile photos ----------
+function loadPhotos() {
+    conversations.forEach((c) => {
+        if (!c.uid || photoRequests[c.uid]) return;
+        photoRequests[c.uid] = true;
+
+        getProfilePhoto(c.uid)
+            .then((url) => { photos[c.uid] = url; })
+            .catch((err) => {
+                console.warn("Could not load profile photo:", err);
+                photos[c.uid] = "";
+            })
+            .finally(() => {
+                if (!photos[c.uid]) return;          // no photo -> the letter stays
+                renderChatList();
+                const open = findConversation(openId);
+                if (open) fillHeader(open);
+            });
+    });
+}
+
+// Photo if there is one, otherwise the first letter (same as student.html)
+function paintAvatar(avatarEl, conversation) {
+    const letter = firstLetter(conversation.name);
+    avatarEl.className = conversation.type === "direct" ? "chat-avatar is-direct" : "chat-avatar";
+    avatarEl.textContent = letter;
+
+    const url = photos[conversation.uid];
+    if (!url) return;
+    const image = el("img");
+    image.src = url;
+    image.alt = "";
+    image.addEventListener("error", () => { avatarEl.textContent = letter; }, { once: true });
+    avatarEl.replaceChildren(image);
 }
 
 // ---------- 5. Sample messages ----------
@@ -244,9 +358,9 @@ function buildChatItem(conversation) {
     button.type = "button";
     if (conversation.id === openId) button.classList.add("is-active");
 
-    // Direct chats get a light avatar, so they're easy to tell apart
-    const avatarClass = conversation.type === "direct" ? "chat-avatar is-direct" : "chat-avatar";
-    const avatar = el("div", avatarClass, firstLetter(conversation.name));
+    // Photo or first letter. Direct-only chats get a light avatar, so they're easy to tell apart
+    const avatar = el("div");
+    paintAvatar(avatar, conversation);
 
     const body = el("div", "chat-list-body");
     const top = el("div", "chat-list-top");
@@ -294,9 +408,9 @@ tabs.forEach((tab) => {
         currentRole = tab.dataset.role;
         tabs.forEach((t) => t.classList.toggle("is-active", t === tab));
 
-        // A listing chat belongs to one tab -> close it. A direct chat is in both tabs -> keep it open.
+        // Listing chats belong to one tab -> close. Someone I added by email is in both tabs -> keep open.
         const open = findConversation(openId);
-        if (open && open.type === "listing") closeChat();
+        if (open && !open.isContact) closeChat();
 
         startWatchingChats();
     });
@@ -313,14 +427,14 @@ function openChat(id) {
     const conversation = findConversation(id);
     if (!conversation) return;
 
-    openId = id;
+    openId = conversation.id;        // id may have been a listing chat id
     placeholder.hidden = true;
     activeBox.hidden = false;
     layout.classList.add("is-chat-open");      // phone: show only the chat
     fillHeader(conversation);
     renderChatList();          // move the green highlight
     renderMessages();
-    watchMeetingPoint(id, conversation.type === "listing");
+    watchMeetingPoint(conversation.meetChatId || conversation.id, !!conversation.meetChatId);
     if (window.matchMedia("(pointer: fine)").matches) {
         input.focus();
     }
@@ -335,8 +449,7 @@ function closeChat() {
 }
 
 function fillHeader(conversation) {
-    userAvatar.textContent = firstLetter(conversation.name);
-    userAvatar.className = conversation.type === "direct" ? "chat-avatar is-direct" : "chat-avatar";
+    paintAvatar(userAvatar, conversation);
     userName.textContent = conversation.name;
     userRole.textContent = conversation.headerInfo;
     // Avatar + name -> the person's public profile
@@ -348,16 +461,45 @@ function fillHeader(conversation) {
         userLink.removeAttribute("aria-label");
     }
 
-    // Item card only for listing chats
-    itemLink.hidden = !conversation.listing;
-    if (!conversation.listing) return;
+    renderHeaderItems(conversation.items);
+}
 
-    itemTitle.textContent = conversation.listing.title;
-    itemPrice.textContent = conversation.listing.price;
-    itemImg.hidden = !conversation.listing.imageUrl;
-    if (conversation.listing.imageUrl) itemImg.src = conversation.listing.imageUrl;
-    // TODO: ask Sara which URL item-detail.html expects. "?id=" is a guess.
-    itemLink.href = "item-detail.html?id=" + encodeURIComponent(conversation.listing.listingId);
+// Top of the chat: every item I'm talking about with this person (sold ones are already gone).
+// Photo if the item has one, otherwise its name + price. Scrolls sideways when there are many.
+function renderHeaderItems(items) {
+    itemsBox.replaceChildren();
+    itemsBox.hidden = items.length === 0;
+
+    items.forEach((item) => {
+        const link = el("a", "chat-item");
+        link.href = "item-detail.html?id=" + encodeURIComponent(item.listingId);
+        link.title = item.title + " · " + item.price;      // full name on hover
+
+        if (item.imageUrl) {
+            const image = el("img", "chat-item-img");
+            image.src = item.imageUrl;
+            image.alt = item.title;
+            // broken photo -> show the text instead
+            image.addEventListener("error", () => {
+                link.classList.add("is-text");
+                link.replaceChildren(itemText(item));
+            }, { once: true });
+            link.appendChild(image);
+        } else {
+            link.classList.add("is-text");
+            link.appendChild(itemText(item));
+        }
+        itemsBox.appendChild(link);
+    });
+}
+
+function itemText(item) {
+    const box = el("span", "chat-item-info");
+    box.append(
+        el("span", "chat-item-title", item.title),
+        el("span", "chat-item-price", item.price)
+    );
+    return box;
 }
 
 // ---------- 10. Message bubbles ----------
@@ -610,7 +752,7 @@ addForm.addEventListener("submit", async (event) => {
         await addContact(me.uid, person);
 
         // The contacts listener will add them to the list -> open the chat when they appear
-        pendingOpenId = "direct_" + person.uid;
+        pendingOpenId = "person_" + person.uid;
         if (findConversation(pendingOpenId)) {
             openChat(pendingOpenId);
             pendingOpenId = null;
@@ -673,6 +815,7 @@ onUserChanged((user) => {
         if (stopContacts) stopContacts();
         stopChats = null;
         stopContacts = null;
+        stopAllListingWatchers();
         closeChat();
         layout.hidden = true;
         showStatus("chat.status.login");

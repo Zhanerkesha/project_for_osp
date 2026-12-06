@@ -210,6 +210,15 @@
     background-color: var(--ewha-green);
     color: #fff;
     font-weight: 700;
+    overflow: hidden;
+}
+
+/* profile photo (from publicProfiles) instead of the letter */
+.chat-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
 }
 
 .chat-list-body {
@@ -284,7 +293,8 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 0.75rem;
+    gap: 1.5rem;
+    /* space between the name and the item photos */
     padding: 0.75rem 1rem;
     border-bottom: 1px solid var(--border);
 }
@@ -293,13 +303,23 @@
     display: flex;
     align-items: center;
     gap: 0.625rem;
-    min-width: 0;
-    /* long names shrink instead of pushing the item out */
+    flex-shrink: 0;
+    max-width: 60%;
+    /* the name keeps its width; only very long names get "..." */
 }
 
 .chat-user-name {
     font-weight: 700;
     font-size: 1.05rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    /* very long names get "..." */
+}
+
+/* the name + role block can shrink, so the name gets "..." instead of overflowing */
+.chat-user-link > div {
+    min-width: 0;
 }
 
 .chat-user-role {
@@ -329,50 +349,72 @@
     outline-offset: 2px;
 }
 
+/* items I'm talking about with this person: scrolls sideways when there are many */
+.chat-items {
+    display: flex;
+    gap: 0.5rem;
+    flex: 1 1 auto;
+    /* takes the free space right of the name */
+    min-width: 0;
+    overflow-x: auto;
+    /* too many items -> scroll sideways */
+    scrollbar-width: thin;
+    padding-bottom: 2px;
+    /* room for the thin scrollbar */
+}
+
 .chat-item {
     flex-shrink: 0;
     display: flex;
     align-items: center;
-    gap: 0.625rem;
-    padding: 0.25rem;
-    border-radius: 12px;
+    height: 2.75rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
     background-color: var(--bg-sidebar);
     color: var(--text-main);
     text-decoration: none;
 }
 
-/* phone: picture only, no title / price */
-.chat-item-info {
-    display: none;
+.chat-item:first-child {
+    margin-left: auto;
+    /* pushes the items to the right edge (and still scrolls when they don't fit) */
 }
 
+.chat-item:hover {
+    border-color: var(--ewha-green);
+}
+
+/* item with a photo: just the photo */
 .chat-item-img {
-    flex-shrink: 0;
     width: 2.75rem;
-    height: 2.75rem;
-    border-radius: 8px;
+    height: 100%;
     object-fit: cover;
     /* fills the square without stretching */
 }
 
-/* listing without a photo: show a tag icon so the link is still there */
-.chat-item:has(.chat-item-img[hidden])::before {
-    content: "🏷️";
-    display: grid;
-    place-items: center;
-    width: 2.75rem;
-    height: 2.75rem;
-    font-size: 1.25rem;
+/* item without a photo: its name + price instead */
+.chat-item.is-text {
+    max-width: 10rem;
+    padding: 0 0.625rem;
+}
+
+.chat-item-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    /* lets the name get "..." */
 }
 
 .chat-item-title {
-    font-size: 0.85rem;
+    font-size: 0.78rem;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
 }
 
 .chat-item-price {
+    font-size: 0.72rem;
     font-weight: 800;
     color: var(--ewha-green);
     white-space: nowrap;
@@ -629,8 +671,7 @@
 /* "hidden" must win over display: flex / block */
 .chat-add-form[hidden],
 .chat-add-message[hidden],
-.chat-item[hidden],
-.chat-item-img[hidden] {
+.chat-items[hidden] {
     display: none;
 }
 
@@ -1092,19 +1133,17 @@
         display: none;
     }
 
+    /* tablet+: bigger item boxes */
     .chat-item {
-        flex-shrink: 1;
-        min-width: 0;
-        max-width: 16.25rem;
-        /* = 260px, like before */
-        padding: 0.5rem 0.75rem;
+        height: 3.25rem;
     }
 
-    /* tablet+: title and price come back */
-    .chat-item-info {
-        display: block;
-        min-width: 0;
-        /* without this the title never gets "..." and runs out of the box */
+    .chat-item-img {
+        width: 3.25rem;
+    }
+
+    .chat-item.is-text {
+        max-width: 12rem;
     }
 
     .chat-bubble {
