@@ -356,7 +356,7 @@
         title.setAttribute('data-i18n', editId ? 'additem.titleEdit' : 'additem.title');
         subtitle.setAttribute('data-i18n', editId ? 'additem.subtitleEdit' : 'additem.subtitle');
         submitBtn.setAttribute('data-i18n', editId ? 'btn.save' : 'btn.post');
-        document.title = (editId ? 'Edit Listing' : 'Post New Listing') + ' - Ewha Market';
+        document.title = (editId ? 'Edit Listing' : 'Create Listing') + ' - Ewha Market';
         window.EwhaI18n.translate(document.querySelector('main'));
     }
 

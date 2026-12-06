@@ -73,10 +73,18 @@
             <form id="loginForm" novalidate>
               <div class="login-field">
                 <label for="email" class="visually-hidden" data-i18n="login.email">Ewha email address</label>
-                <input type="email" id="email" class="form-control" placeholder="Ewha email address"
-                  data-i18n-placeholder="login.email" autocomplete="email" required>
+                <div class="email-group">
+                  <input type="text" id="email" class="form-control email-local" placeholder="Email ID"
+                    data-i18n-placeholder="login.emailLocal" autocomplete="username" inputmode="email"
+                    autocapitalize="none" spellcheck="false" maxlength="64" required>
+                  <label for="emailDomain" class="visually-hidden" data-i18n="login.emailDomain">Email domain</label>
+                  <select id="emailDomain" class="email-domain">
+                    <option value="@ewhain.net">@ewhain.net</option>
+                    <option value="@ewha.ac.kr">@ewha.ac.kr</option>
+                  </select>
+                </div>
                 <small class="login-hint" data-i18n="login.emailHint">
-                  Use your university email (@ewha.ac.kr or @ewhain.net)
+                  Type the part before @, then choose your Ewha domain.
                 </small>
               </div>
 

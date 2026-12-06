@@ -64,3 +64,8 @@
     font-size: 0.88rem;
   }
 }
+/* Hide "Log In" once the student is logged in (auth-ui.js sets [hidden];
+   .login-pill's display: inline-flex in style.css would otherwise keep it visible) */
+.login-pill[hidden] {
+  display: none;
+}

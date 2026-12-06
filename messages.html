@@ -68,12 +68,6 @@
             </header>
 
             <main class="page-content">
-                <div class="page-header">
-                    <h1 data-i18n="chat.title">💬 Campus Messages</h1>
-                    <p class="text-muted" data-i18n="chat.subtitle">Chat directly with Ewha buyers, sellers, and study
-                        partners</p>
-                </div>
-
                 <div class="chat-tabs">
                     <button type="button" class="chat-tab is-active" data-role="buyer"
                         data-i18n="chat.tab.buying">Buying</button>
@@ -117,7 +111,8 @@
                         </p>
                     </aside>
                     <!-- RIGHT: chat window -->
-                    <section class="chat-window">
+                    <section class="chat-window" aria-labelledby="chatWindowTitle">
+                        <h2 id="chatWindowTitle" class="visually-hidden">Conversation</h2>
                         <!-- Shown when no chat is selected -->
                         <div id="chatPlaceholder" class="chat-placeholder">
                             <span class="chat-placeholder-icon">💬</span>
@@ -137,7 +132,7 @@
                                     </div>
                                 </div>
                                 <a id="chatItem" class="chat-item" href="#">
-                                    <img id="chatItemImg" class="chat-item-img" alt="">
+                                    <img id="chatItemImg" class="chat-item-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" hidden>
                                     <div>
                                         <p id="chatItemTitle" class="chat-item-title"></p>
                                         <p id="chatItemPrice" class="chat-item-price"></p>
@@ -259,7 +254,7 @@
     <div id="map-modal" class="map-modal hidden" role="dialog" aria-modal="true" aria-labelledby="map-modal-title">
         <div class="map-modal-content">
             <div class="map-modal-header">
-                <h3 id="map-modal-title" data-i18n="chat.meet.title">Choose a meeting spot</h3>
+                <h2 id="map-modal-title" data-i18n="chat.meet.title">Choose a meeting spot</h2>
                 <button id="map-close-btn" type="button" class="icon-btn" aria-label="Close"
                     data-i18n-aria="chat.meet.close">✕</button>
             </div>
