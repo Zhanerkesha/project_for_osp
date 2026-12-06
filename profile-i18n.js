@@ -19,6 +19,7 @@
             "profile.title": "My Profile",
             "profile.subtitle": "View your verified student badge, active listings, and saved favorites",
             "profile.post": "Post a Listing",
+            "profile.settings": "Settings",
 
             // profile shortcuts
             "profile.myListings": "My Listings",
@@ -68,6 +69,7 @@
             "profile.title": "내 프로필",
             "profile.subtitle": "학생 인증 배지, 판매 중인 상품 및 저장한 즐겨찾기를 확인하세요",
             "profile.post": "게시물 등록",
+            "profile.settings": "설정",
 
             // profile shortcuts
             "profile.myListings": "내 등록 상품",
