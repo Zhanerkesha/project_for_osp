@@ -220,11 +220,9 @@ input, select, textarea {
     display: flex;
     align-items: center;
     gap: 0.4rem;
-    flex-shrink: 0; /* the page title wraps instead of squeezing the buttons */
 }
 
 .lang-btn {
-    white-space: nowrap; /* "🌐 EN ▾" always stays on one line */
     background: #ffffff;
     border: 1px solid var(--border);
     border-radius: 999px;
