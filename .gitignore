@@ -1,0 +1,2 @@
+# Local App Check debug token (see app-check.js) - never commit it
+app-check-debug.local.js
