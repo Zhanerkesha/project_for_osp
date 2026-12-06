@@ -13,7 +13,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 
 import {
-  isEwhaEmail,
+  setupEmailPicker,
   messenger,
   setFieldError,
   setupPasswordToggle,
@@ -26,7 +26,9 @@ import {
 const $ = (id) => document.getElementById(id);
 
 const loginForm = $("loginForm");
-const emailInput = $("email");
+const emailInput = $("email"); // part before @
+const domainInput = $("emailDomain");
+const emailPicker = setupEmailPicker(emailInput, domainInput);
 const passwordInput = $("password");
 const rememberInput = $("remember");
 const forgotLink = $("forgotLink");
@@ -52,12 +54,13 @@ onAuthStateChanged(auth, (user) => {
 [emailInput, passwordInput].forEach((input) =>
   input.addEventListener("input", () => setFieldError(input, null)),
 );
+domainInput.addEventListener("change", () => setFieldError(emailInput, null));
 
 // Log in
 loginForm.addEventListener("submit", async (event) => {
   event.preventDefault();
 
-  const email = emailInput.value.trim().toLowerCase();
+  const email = emailPicker.value();
   const password = passwordInput.value;
 
   message.clear();
@@ -71,8 +74,8 @@ loginForm.addEventListener("submit", async (event) => {
   if (!email) {
     setFieldError(emailInput, "login.error.emailRequired");
     firstInvalid = emailInput;
-  } else if (!isEwhaEmail(email)) {
-    setFieldError(emailInput, "login.error.email");
+  } else if (!emailPicker.isValid()) {
+    setFieldError(emailInput, "login.error.emailFormat");
     firstInvalid = emailInput;
   }
 
@@ -163,7 +166,7 @@ resendBtn.addEventListener("click", async () => {
 forgotLink.addEventListener("click", async (event) => {
   event.preventDefault();
 
-  const email = emailInput.value.trim().toLowerCase();
+  const email = emailPicker.value();
 
   message.clear();
   setFieldError(emailInput, null);
@@ -174,8 +177,8 @@ forgotLink.addEventListener("click", async (event) => {
     return;
   }
 
-  if (!isEwhaEmail(email)) {
-    setFieldError(emailInput, "login.error.email");
+  if (!emailPicker.isValid()) {
+    setFieldError(emailInput, "login.error.emailFormat");
     emailInput.focus();
     return;
   }
