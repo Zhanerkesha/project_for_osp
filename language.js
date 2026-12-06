@@ -18,6 +18,31 @@ const dictionary = {
     browseSubcategories: ["Browse Subcategories", "세부 카테고리"],
     featuredListings: ["Featured Listings", "추천 게시글"],
 
+    // ---------- Categories page (Option 2) ----------
+    c2Intro: ["Pick what you need and go straight to the listings.", "필요한 것을 고르고 바로 게시글을 확인하세요."],
+    c2Trust: ["Only verified Ewha students can post", "인증된 이화인만 게시글을 올릴 수 있어요"],
+    c2WhatNeed: ["What do you need?", "무엇이 필요하신가요?"],
+    c2SearchBuy: ["Search in Buy, e.g. calculus", "중고거래에서 검색 (예: 미적분)"],
+    c2SearchRent: ["Search in Rent, e.g. calculator", "대여에서 검색 (예: 계산기)"],
+    c2SearchServices: ["Search in Services, e.g. tutoring", "서비스에서 검색 (예: 과외)"],
+    c2MostWanted: ["Most wanted at Ewha", "이화인이 많이 찾는"],
+    c2AllCategories: ["All categories", "전체 카테고리"],
+    c2Popular: ["Popular", "인기"],
+    c2Textbooks: ["Textbooks", "교재"],
+    c2TextbooksDesc: ["Course books from past semesters", "지난 학기 전공·교양 교재"],
+    c2StudyNotes: ["Study notes", "학습 노트"],
+    c2StudyNotesDesc: ["Lecture notes and summaries", "강의 필기와 요약 자료"],
+    c2Dorm: ["Dorm essentials", "기숙사 필수품"],
+    c2CalculatorsDesc: ["Borrow one for exam week", "시험 기간에 빌려 쓰세요"],
+    c2RentBooksDesc: ["Rent for one semester", "한 학기 동안 대여"],
+    c2Cameras: ["Cameras", "카메라"],
+    c2StudyEquipment: ["Study equipment", "학습 장비"],
+    c2TutoringDesc: ["Learn from Ewha students", "이화인에게 배워요"],
+    c2LanguageDesc: ["Practice Korean and English", "한국어·영어 회화 연습"],
+    c2StudyPartner: ["Study partner", "스터디 메이트"],
+    c2SkillSharing: ["Skill sharing", "재능 나눔"],
+    c2JustPosted: ["Just posted", "방금 올라온 게시글"],
+
     categoryIntro: [
         "Explore secondhand items, rentals, study materials, and student services within the Ewha community.",
         "이화 커뮤니티에서 중고거래, 물품 대여, 학습 자료 및 다양한 학생 서비스를 이용해 보세요."
