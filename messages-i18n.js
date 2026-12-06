@@ -28,8 +28,8 @@
 
             // page
             "chat.pageTitle": "Messages - Ewha Market",
-            "chat.title": "💬 Campus Messages",
-            "chat.subtitle": "Chat directly with Ewha buyers, sellers, and study partners",
+            "chat.title": "Campus Messages",
+            "chat.subtitle": "Communicate with Ewha students about listings and study resources.",
             "chat.tab.buying": "Buying",
             "chat.tab.selling": "Selling",
 
@@ -62,6 +62,8 @@
             "chat.attach": "Attach file",
             "chat.attach.tooMany": "You can attach up to {max} files.",
             "chat.attach.tooBig": "{name} is larger than {max} MB.",
+            "chat.preview.photo": "Photo",
+            "chat.preview.video": "Video",
 
             // sample messages ({name} = the other person's nickname)
             "chat.sampleNote": "Sample chat · messages are not saved",
@@ -109,8 +111,8 @@
             "chat.sidebar.verified": "이화인 인증 학생 전용",
 
             "chat.pageTitle": "메시지 - 이화마켓",
-            "chat.title": "💬 캠퍼스 메시지",
-            "chat.subtitle": "이화인 구매자, 판매자, 스터디 파트너와 바로 대화하세요",
+            "chat.title": "캠퍼스 메시지",
+            "chat.subtitle": "이화 학생과 게시물 및 학습 자료에 대해 대화하세요.",
             "chat.tab.buying": "구매",
             "chat.tab.selling": "판매",
 
@@ -141,6 +143,8 @@
             "chat.attach": "파일 첨부",
             "chat.attach.tooMany": "파일은 최대 {max}개까지 첨부할 수 있어요.",
             "chat.attach.tooBig": "{name} 파일이 {max}MB를 넘어요.",
+            "chat.preview.photo": "사진",
+            "chat.preview.video": "동영상",
 
             "chat.sampleNote": "샘플 채팅 · 메시지는 저장되지 않아요",
 

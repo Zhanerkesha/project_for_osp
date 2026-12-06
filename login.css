@@ -808,3 +808,264 @@
     padding: 1.8125rem 2rem;
   }
 }
+
+/* =========================================
+   EMAIL: "name" box + "@domain" drop-down in one field
+   ========================================= */
+
+.email-group {
+  display: flex;
+  align-items: stretch;
+  height: var(--control-height);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--card-bg);
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.email-group:focus-within {
+  border-color: var(--ewha-green);
+  box-shadow: 0 0 0 3px var(--ewha-green-light);
+}
+
+.email-group:has([aria-invalid="true"]) {
+  border-color: var(--error);
+}
+
+/* The inner controls have no border of their own: the group draws it */
+.login-field .email-group .email-local {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: none;
+  border-radius: var(--radius-pill) 0 0 var(--radius-pill);
+  background: transparent;
+  box-shadow: none;
+}
+
+.email-domain {
+  flex-shrink: 0;
+  height: 100%;
+  padding: 0 2.25rem 0 0.875rem;
+  border: none;
+  border-left: 1px solid var(--border);
+  border-radius: 0 var(--radius-pill) var(--radius-pill) 0;
+  background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 14 9' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 1rem center;
+  appearance: none;
+  -webkit-appearance: none;
+  color: var(--text-main);
+  font-size: 1rem; /* 16px: no iOS zoom */
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.email-domain:focus {
+  outline: none;
+}
+
+.email-domain:focus-visible {
+  outline: 2px solid var(--ewha-green);
+  outline-offset: -4px;
+}
+
+/* College / Major drop-downs: long names end with "…" instead of overflowing */
+.login-field select#college,
+.login-field select#major {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* Major list waits until a college is chosen */
+.login-field select:disabled {
+  background-color: var(--bg-sidebar);
+  color: var(--text-muted);
+  cursor: not-allowed;
+}
+
+@media (min-width: 481px) {
+  .email-domain {
+    padding: 0 2.5rem 0 1rem;
+    background-position: right 1.25rem center;
+  }
+}
+
+/* =========================================
+   TERMS / PRIVACY POP-UP (register page)
+   ========================================= */
+
+html.legal-dialog-open {
+  overflow: hidden; /* the form behind does not scroll */
+}
+
+.legal-dialog {
+  width: 100%;
+  max-width: 100%;
+  max-height: 88dvh;
+  margin: auto 0 0; /* phone: slides up from the bottom */
+  padding: 0;
+  border: none;
+  border-radius: 20px 20px 0 0;
+  background: var(--card-bg);
+  color: var(--text-main);
+  box-shadow: 0 -10px 40px rgba(15, 23, 42, 0.25);
+}
+
+.legal-dialog::backdrop {
+  background: rgba(15, 23, 42, 0.55);
+}
+
+.legal-dialog-box {
+  display: flex;
+  flex-direction: column;
+  max-height: 88dvh;
+}
+
+.legal-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.legal-dialog-head h2 {
+  margin: 0;
+  color: var(--ewha-green);
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.legal-dialog-x {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.legal-dialog-x:hover {
+  background: var(--bg-sidebar);
+  color: var(--text-main);
+}
+
+.legal-dialog-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0.25rem 1.25rem 1rem;
+  line-height: 1.65;
+}
+
+.legal-dialog-body:focus {
+  outline: none;
+}
+
+.legal-dialog-body:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--ewha-green-light);
+}
+
+.legal-dialog-body .legal-updated {
+  margin: 0.75rem 0 0.5rem;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.legal-dialog-body h2 {
+  margin: 1.25rem 0 0.375rem;
+  font-size: 1.02rem;
+  font-weight: 700;
+}
+
+.legal-dialog-body p,
+.legal-dialog-body li {
+  font-size: 0.93rem;
+}
+
+.legal-dialog-body ul {
+  margin: 0.375rem 0 0.375rem 1.25rem;
+}
+
+.legal-dialog-body li {
+  margin-bottom: 0.25rem;
+}
+
+.legal-dialog-body a {
+  color: var(--ewha-green);
+  font-weight: 600;
+}
+
+.legal-dialog-foot {
+  padding: 0.75rem 1.25rem calc(0.75rem + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--border);
+}
+
+.legal-dialog-foot .login-submit {
+  margin-top: 0;
+}
+
+/* Show only the chosen language (same rule as legal.css) */
+html[lang="ko"] .legal-dialog [data-lang="en"],
+html:not([lang="ko"]) .legal-dialog [data-lang="ko"] {
+  display: none;
+}
+
+html[lang="ko"] .legal-dialog-body {
+  word-break: keep-all;
+}
+
+/* Tablet and up: a centred box */
+@media (min-width: 768px) {
+  .legal-dialog {
+    width: calc(100% - 3rem);
+    max-width: 44rem;
+    max-height: min(85dvh, 50rem);
+    margin: auto;
+    border-radius: 20px;
+    box-shadow: 0 25px 60px rgba(15, 23, 42, 0.3);
+  }
+
+  .legal-dialog-box {
+    max-height: min(85dvh, 50rem);
+  }
+
+  .legal-dialog-head {
+    padding: 1.125rem 1.5rem;
+  }
+
+  .legal-dialog-body {
+    padding: 0.25rem 1.5rem 1.25rem;
+  }
+
+  .legal-dialog-foot {
+    display: flex;
+    justify-content: flex-end;
+    padding: 0.875rem 1.5rem;
+  }
+
+  .legal-dialog-foot .login-submit {
+    width: auto;
+    padding: 0 1.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .legal-dialog[open] {
+    animation: legal-in 0.2s ease-out;
+  }
+
+  @keyframes legal-in {
+    from {
+      opacity: 0;
+      transform: translateY(1rem);
+    }
+  }
+}

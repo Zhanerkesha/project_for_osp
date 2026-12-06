@@ -14,8 +14,8 @@
 
     const ITEM_DETAIL_STRINGS = {
         en: {
-            "itemDetail.pageTitle": "Item Details - Ewha Market",
-            "itemDetail.heading": "Item Details",
+            "itemDetail.pageTitle": "Listing Details - Ewha Market",
+            "itemDetail.heading": "Listing Details",
             "itemDetail.home": "Home",
             "itemDetail.loading": "Loading item details...",
             "itemDetail.notSpecified": "Not specified",

@@ -105,18 +105,41 @@
                   </small>
                 </div>
 
-                <div class="login-field">
-                  <label for="major" class="visually-hidden" data-i18n="register.major">Major / department (optional)</label>
-                  <input type="text" id="major" class="form-control" placeholder="Major / department (optional)"
-                    data-i18n-placeholder="register.major" maxlength="40" autocomplete="off">
+                <!-- College first, then only that college's majors (ewha-majors.js).
+                     Hidden for exchange and language-institute students. -->
+                <div id="majorFields">
+                  <div class="login-field">
+                    <label for="college" class="visually-hidden" data-i18n="register.college">College</label>
+                    <select id="college" class="form-control" data-ewha-college data-major-select="major">
+                      <option value="" data-i18n="register.college.placeholder">Select your college</option>
+                    </select>
+                  </div>
+
+                  <div class="login-field">
+                    <label for="major" class="visually-hidden" data-i18n="register.major">Major / department</label>
+                    <select id="major" class="form-control" disabled>
+                      <option value="" data-i18n="register.major.chooseCollege">Choose your college first</option>
+                    </select>
+                    <small class="login-hint" data-i18n="register.major.hint">
+                      Graduate students: choose your department, or your graduate school under “Graduate Schools”.
+                    </small>
+                  </div>
                 </div>
 
                 <div class="login-field">
                   <label for="email" class="visually-hidden" data-i18n="register.email">Ewha email address</label>
-                  <input type="email" id="email" class="form-control" placeholder="Ewha email address"
-                    data-i18n-placeholder="register.email" autocomplete="email" required>
+                  <div class="email-group">
+                    <input type="text" id="email" class="form-control email-local" placeholder="Email ID"
+                      data-i18n-placeholder="register.emailLocal" autocomplete="username" inputmode="email"
+                      autocapitalize="none" spellcheck="false" maxlength="64" required>
+                    <label for="emailDomain" class="visually-hidden" data-i18n="register.emailDomain">Email domain</label>
+                    <select id="emailDomain" class="email-domain">
+                      <option value="@ewhain.net">@ewhain.net</option>
+                      <option value="@ewha.ac.kr">@ewha.ac.kr</option>
+                    </select>
+                  </div>
                   <small class="login-hint" data-i18n="login.emailHint">
-                    Use your university email (@ewha.ac.kr or @ewhain.net)
+                    Type the part before @, then choose your Ewha domain.
                   </small>
                 </div>
 
@@ -146,7 +169,7 @@
                 <label class="register-terms">
                   <input type="checkbox" id="terms" required>
                   <span>
-                    <span data-i18n="register.termsPre">I agree to the </span><a href="terms.html" target="_blank" rel="noopener" data-i18n="register.termsLink">Terms of Use</a><span data-i18n="register.termsAnd"> and </span><a href="privacy.html" target="_blank" rel="noopener" data-i18n="register.privacyLink">Privacy Policy</a><span data-i18n="register.termsPost">, and I will only post items I own.</span>
+                    <span data-i18n="register.termsPre">I agree to the </span><a href="terms.html" class="legal-open" data-i18n="register.termsLink">Terms of Use</a><span data-i18n="register.termsAnd"> and </span><a href="privacy.html" class="legal-open" data-i18n="register.privacyLink">Privacy Policy</a><span data-i18n="register.termsPost">, and I will only post items I own.</span>
                   </span>
                 </label>
 
@@ -190,7 +213,25 @@
       </div>
     </main>
 
+    <!-- Terms of Use / Privacy Policy, shown on top of the form (no new tab, form stays filled in) -->
+    <dialog id="legalDialog" class="legal-dialog" aria-labelledby="legalDialogTitle">
+      <div class="legal-dialog-box">
+        <header class="legal-dialog-head">
+          <h2 id="legalDialogTitle"></h2>
+          <button type="button" class="legal-dialog-x" id="legalDialogX" aria-label="Close"
+            data-i18n-aria="legal.close">✕</button>
+        </header>
+        <div class="legal-dialog-body" id="legalDialogBody" tabindex="0"></div>
+        <footer class="legal-dialog-foot">
+          <button type="button" class="login-submit" id="legalDialogClose" data-i18n="legal.backToForm">
+            Back to sign-up
+          </button>
+        </footer>
+      </div>
+    </dialog>
+
     <script src="listings-i18n.js"></script>
+    <script src="ewha-majors.js"></script>
     <script src="lang-toggle.js"></script>
     <script type="module" src="register.js"></script>
   </body>

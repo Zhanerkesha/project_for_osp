@@ -13,6 +13,74 @@ export function isEwhaEmail(email) {
   return ALLOWED_DOMAINS.some((domain) => email.endsWith(domain));
 }
 
+/* ---------- email = "name" typed by the student + "@domain" chosen from a list ---------- */
+
+// Letters, numbers and . _ % + - (the part before @)
+const EMAIL_LOCAL_PATTERN = /^[a-z0-9._%+-]{1,64}$/;
+
+// Connects the text box (part before @) and the domain drop-down.
+// If someone types or pastes a full address ("minji@ewha.ac.kr"), it is split for them:
+// the name stays in the box and the matching domain is selected.
+// The last chosen domain is remembered on this device, so login pre-selects it.
+const DOMAIN_KEY = "emailDomain";
+
+export function setupEmailPicker(localInput, domainSelect) {
+  function remember() {
+    try {
+      localStorage.setItem(DOMAIN_KEY, domainSelect.value);
+    } catch (error) {
+      /* private window: nothing is remembered */
+    }
+  }
+
+  try {
+    const saved = localStorage.getItem(DOMAIN_KEY);
+    if (ALLOWED_DOMAINS.includes(saved)) domainSelect.value = saved;
+  } catch (error) {
+    /* ignore */
+  }
+
+  domainSelect.addEventListener("change", remember);
+
+  // whenComplete: while typing, only split once a whole Ewha domain is there
+  // (so "minji@ew..." is not cut in the middle); on leaving the box, always split.
+  function split(whenComplete) {
+    const value = localInput.value;
+    const at = value.indexOf("@");
+    if (at === -1) return;
+
+    const domain = "@" + value.slice(at + 1).trim().toLowerCase();
+    const match = ALLOWED_DOMAINS.find((allowed) => allowed === domain);
+    if (whenComplete && !match) return;
+
+    if (match) {
+      domainSelect.value = match;
+      remember();
+    }
+    localInput.value = value.slice(0, at).trim();
+  }
+
+  localInput.addEventListener("input", () => split(true)); // typing, paste, autofill
+  localInput.addEventListener("change", () => split(false)); // leaving the box
+
+  return {
+    // Full address, lower case ("" when the name part is empty)
+    value() {
+      split(false);
+      const local = localInput.value.trim().toLowerCase();
+      return local ? local + domainSelect.value : "";
+    },
+    // true when the name part is filled in and has no spaces or odd characters
+    isValid() {
+      split(false);
+      return (
+        EMAIL_LOCAL_PATTERN.test(localInput.value.trim().toLowerCase()) &&
+        ALLOWED_DOMAINS.includes(domainSelect.value)
+      );
+    },
+  };
+}
+
 // At least 8 characters, one letter and one number
 export function meetsPasswordRules(password) {
   return (

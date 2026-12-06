@@ -1,10 +1,30 @@
-/* Ewha Market - Settings section on profile.html
+/* Ewha Market - Settings page (settings.html)
    Works on top of style.css + profile.css (no edits to either).
    Every class starts with "settings-" so nothing else on the site is affected. */
 
 .settings-section {
-    margin-top: 2.5rem;
+    margin-top: 0;
     scroll-margin-top: 1.25rem;
+}
+
+.settings-page {
+    padding-bottom: 2.5rem;
+}
+
+/* "← Back to Profile" above the page title */
+.settings-back {
+    display: inline-flex;
+    align-items: center;
+    gap: .375rem;
+    margin-bottom: .5rem;
+    color: var(--ewha-green);
+    font-size: .875rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.settings-back:hover {
+    text-decoration: underline;
 }
 
 /* My display rules below would otherwise override the HTML "hidden" attribute */
@@ -33,6 +53,15 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.125rem;
     align-items: start;
+}
+
+/* Wide screens: two columns of cards (account + preferences | edit profile + security).
+   Each card keeps its own height, so there are no gaps between cards in a column. */
+.settings-col {
+    display: flex;
+    flex-direction: column;
+    gap: 1.125rem;
+    min-width: 0;
 }
 
 .settings-card {
@@ -276,7 +305,7 @@
     background: #ffffff;
     color: var(--text-main);
     font: inherit;
-    font-size: .9rem;
+    font-size: 1rem; /* 16px: phones do not zoom in when the field is tapped */
     transition: border-color .2s, box-shadow .2s;
 }
 
@@ -287,7 +316,15 @@
     box-shadow: 0 0 0 .1875rem rgba(0, 70, 42, .12);
 }
 
-.settings-input[aria-invalid="true"] {
+.settings-input[aria-invalid="true"],
+/* Major list waits until a college is chosen */
+.settings-select:disabled {
+    background-color: var(--bg-sidebar, #f1f5f9);
+    color: var(--text-muted, #64748b);
+    cursor: not-allowed;
+}
+
+.settings-select[aria-invalid="true"] {
     border-color: #c0392b;
 }
 
@@ -393,6 +430,11 @@
 .settings-item:last-of-type {
     border-bottom: none;
     padding-bottom: 0;
+}
+
+.settings-item .settings-btn {
+    flex-shrink: 0;
+    white-space: nowrap;
 }
 
 .settings-item-text {
@@ -510,45 +552,84 @@
     outline-offset: .125rem;
 }
 
-/* ---------- Help & legal ---------- */
+/* ---------- Delete account ---------- */
 
-.settings-links {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: .75rem;
+.settings-item--danger .settings-item-text strong {
+    color: #b42318;
 }
 
-.settings-link {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: .75rem;
-    padding: .875rem 1rem;
-    border: .0625rem solid #e8e8e8;
-    border-radius: .875rem;
+.settings-btn--solid-danger {
+    background: #b42318;
+    border-color: #b42318;
+    color: #ffffff;
+}
+
+.settings-btn--solid-danger:hover:not(:disabled) {
+    background: #912018;
+    border-color: #912018;
+}
+
+.settings-dialog {
+    width: calc(100% - 2rem);
+    max-width: 26rem;
+    margin: auto; /* centred (the site's reset removes the browser's default) */
+    padding: 0;
+    border: none;
+    border-radius: 1.125rem;
+    background: #ffffff;
     color: var(--text-main);
+    box-shadow: 0 1.5rem 3.5rem rgba(15, 23, 42, .3);
+}
+
+.settings-dialog::backdrop {
+    background: rgba(15, 23, 42, .55);
+}
+
+.settings-dialog [hidden] {
+    display: none !important;
+}
+
+.settings-dialog-box {
+    display: flex;
+    flex-direction: column;
+    gap: .625rem;
+    padding: 1.5rem;
+}
+
+.settings-dialog-box h2 {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: #b42318;
+}
+
+.settings-dialog-box p {
+    margin: 0 0 .375rem;
     font-size: .9rem;
-    font-weight: 600;
-    text-decoration: none;
-    transition: border-color .2s, background .2s, transform .2s;
-}
-
-.settings-link:hover {
-    border-color: #b7c8bc;
-    background: #f8faf8;
-    transform: translateY(-.125rem);
-}
-
-.settings-link span:last-child {
-    color: #999999;
-    font-size: 1.25rem;
-}
-
-.settings-footer {
-    margin: 1.25rem 0 0;
-    text-align: center;
-    font-size: .78rem;
+    line-height: 1.55;
     color: var(--text-muted);
+}
+
+.settings-dialog-label {
+    font-size: .85rem;
+    font-weight: 600;
+}
+
+.settings-dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: .625rem;
+    margin-top: .5rem;
+}
+
+@media (max-width: 480px) {
+    .settings-dialog-actions {
+        flex-direction: column-reverse;
+    }
+
+    .settings-dialog-actions .settings-btn {
+        width: 100%;
+    }
 }
 
 /* ---------- Logged-out message ---------- */
@@ -576,9 +657,15 @@
         grid-template-columns: minmax(0, 1fr);
     }
 
-    .settings-links {
-        grid-template-columns: minmax(0, 1fr);
+    /* One column: the two column boxes disappear and the cards stack in a logical order */
+    .settings-col {
+        display: contents;
     }
+
+    .settings-card--account { order: 1; }
+    .settings-card--edit { order: 2; }
+    .settings-card--security { order: 3; }
+    .settings-card--prefs { order: 4; }
 }
 
 @media (max-width: 600px) {
@@ -606,6 +693,30 @@
         flex: 1 1 100%;
     }
 
+    /* Photo row: small "Change photo" button with "Remove" right next to it,
+       so they stay in proportion with the round avatar */
+    .settings-photo .settings-actions {
+        flex-wrap: nowrap;
+        align-items: center;
+        gap: .875rem;
+    }
+
+    .settings-photo .settings-btn {
+        flex: 0 0 auto;
+    }
+
+    /* Security rows: text on top, full-width button underneath */
+    .settings-card--security .settings-item {
+        flex-direction: column;
+        align-items: stretch;
+        gap: .625rem;
+    }
+
+    .settings-card--security .settings-item .settings-btn {
+        flex: none;
+        width: 100%;
+    }
+
     .settings-segment {
         width: 100%;
     }
@@ -617,7 +728,6 @@
 
 @media (prefers-reduced-motion: reduce) {
     .settings-btn,
-    .settings-link,
     .settings-slider,
     .settings-slider::before,
     .settings-segment button {
@@ -625,7 +735,3 @@
     }
 }
 
-.settings-item .settings-btn {
-    flex-shrink: 0;
-    white-space: nowrap;
-}
