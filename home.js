@@ -1,7 +1,8 @@
 // Home page: "Latest Listings" with real listings from Firestore
-// Synced with Discovery card template (badge, price, title + wishlist/share row, description, category • condition)
+// Synced with Discovery card template and Firestore favorites.js
 
 import './listings-data.js';
+import { paintButton } from './favorites.js';
 
 const grid = document.getElementById('LatestItemsGrid');
 const COUNT = 6;
@@ -18,8 +19,7 @@ const TEXT = {
         perDay: ' / day',
         perWeek: ' / week',
         perHour: ' / hour',
-        save: 'Add to wishlist',
-        saved: 'Remove from wishlist',
+        save: 'Save to favorites',
         share: 'Share listing',
         shareText: 'Check out this listing on Ewha Market!',
         copied: 'Link copied!',
@@ -82,7 +82,6 @@ const TEXT = {
         perWeek: ' / 주',
         perHour: ' / 시간',
         save: '찜하기',
-        saved: '찜 해제',
         share: '공유하기',
         shareText: '이화마켓에서 이 게시글을 확인해보세요!',
         copied: '링크가 복사되었습니다!',
@@ -221,8 +220,11 @@ function createCard(listing, t) {
 
     const actions = el('div', 'item-quick-actions');
 
+    // Firestore-backed wishlist button handled by favorites.js via [data-fav-btn]
     const wishlistBtn = el('button', 'item-action-btn wishlist-btn');
     wishlistBtn.type = 'button';
+    wishlistBtn.setAttribute('aria-label', t.save);
+    wishlistBtn.dataset.favBtn = '';
     wishlistBtn.dataset.favId = listing.listingId;
     wishlistBtn.dataset.favTitle = listing.title || '';
     wishlistBtn.dataset.favPrice = priceText(listing, t);
@@ -239,38 +241,7 @@ function createCard(listing, t) {
             <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/>
         </svg>
     `;
-
-    function syncWishlistState() {
-        let wishlist = [];
-        try {
-            wishlist = JSON.parse(localStorage.getItem('ewhaWishlist') || '[]');
-        } catch (e) { }
-        const saved = wishlist.includes(listing.listingId);
-        wishlistBtn.classList.toggle('active', saved);
-        const label = saved ? t.saved : t.save;
-        wishlistBtn.title = label;
-        wishlistBtn.setAttribute('aria-label', label);
-        wishlistBtn.setAttribute('aria-pressed', String(saved));
-    }
-
-    syncWishlistState();
-
-    wishlistBtn.addEventListener('click', function () {
-        let wishlist = [];
-        try {
-            wishlist = JSON.parse(localStorage.getItem('ewhaWishlist') || '[]');
-        } catch (e) { }
-
-        if (wishlist.includes(listing.listingId)) {
-            wishlist = wishlist.filter(id => id !== listing.listingId);
-        } else {
-            wishlist.push(listing.listingId);
-        }
-        try {
-            localStorage.setItem('ewhaWishlist', JSON.stringify(wishlist));
-        } catch (e) { }
-        syncWishlistState();
-    });
+    paintButton(wishlistBtn);
 
     const shareBtn = el('button', 'item-action-btn share-btn');
     shareBtn.type = 'button';

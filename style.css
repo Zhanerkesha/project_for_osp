@@ -1034,13 +1034,13 @@ input, select, textarea {
     border-color: #00462a;
 }
 
-#LatestItemsGrid .wishlist-btn.active {
+#LatestItemsGrid .wishlist-btn.is-favorite {
     color: #e54865;
     background: #fff0f3;
     border-color: #f4b6c2;
 }
 
-#LatestItemsGrid .wishlist-btn.active svg {
+#LatestItemsGrid .wishlist-btn.is-favorite svg {
     fill: #e54865;
     stroke: #e54865;
 }
