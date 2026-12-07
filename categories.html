@@ -8,12 +8,14 @@
     <title>Categories - Ewha Market</title>
 
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="auth-ui.css">
     <link rel="stylesheet" href="discovery.css">
 
     <!-- Lucide icons -->
     <script defer src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
 
-<script type="module" src="discovery.js"></script>    <script src="language.js" defer></script>
+    <script type="module" src="discovery.js"></script>
+    <script src="language.js" defer></script>
 </head>
 
 <body class="discovery-page categories-page">
@@ -26,21 +28,31 @@
             <!-- SHARED EWHA FLOWER LOGO -->
             <a href="index.html" class="brand-logo">
 
-                <svg class="brand-flower" viewBox="4 4 56 56" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M32 32 C25 22, 23 11, 29 8 C31 7, 32 9.5, 32 9.5 C32 9.5, 33 7, 35 8 C41 11, 39 22, 32 32 Z"/>
-                        <path d="M32 32 C25 22, 23 11, 29 8 C31 7, 32 9.5, 32 9.5 C32 9.5, 33 7, 35 8 C41 11, 39 22, 32 32 Z" transform="rotate(72 32 32)"/>
-                        <path d="M32 32 C25 22, 23 11, 29 8 C31 7, 32 9.5, 32 9.5 C32 9.5, 33 7, 35 8 C41 11, 39 22, 32 32 Z" transform="rotate(144 32 32)"/>
-                        <path d="M32 32 C25 22, 23 11, 29 8 C31 7, 32 9.5, 32 9.5 C32 9.5, 33 7, 35 8 C41 11, 39 22, 32 32 Z" transform="rotate(216 32 32)"/>
-                        <path d="M32 32 C25 22, 23 11, 29 8 C31 7, 32 9.5, 32 9.5 C32 9.5, 33 7, 35 8 C41 11, 39 22, 32 32 Z" transform="rotate(288 32 32)"/>
+                <svg class="brand-flower" viewBox="4 4 56 56" width="44" height="44" fill="none" stroke="currentColor"
+                    stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path
+                        d="M32 32 C25 22, 23 11, 29 8 C31 7, 32 9.5, 32 9.5 C32 9.5, 33 7, 35 8 C41 11, 39 22, 32 32 Z" />
+                    <path
+                        d="M32 32 C25 22, 23 11, 29 8 C31 7, 32 9.5, 32 9.5 C32 9.5, 33 7, 35 8 C41 11, 39 22, 32 32 Z"
+                        transform="rotate(72 32 32)" />
+                    <path
+                        d="M32 32 C25 22, 23 11, 29 8 C31 7, 32 9.5, 32 9.5 C32 9.5, 33 7, 35 8 C41 11, 39 22, 32 32 Z"
+                        transform="rotate(144 32 32)" />
+                    <path
+                        d="M32 32 C25 22, 23 11, 29 8 C31 7, 32 9.5, 32 9.5 C32 9.5, 33 7, 35 8 C41 11, 39 22, 32 32 Z"
+                        transform="rotate(216 32 32)" />
+                    <path
+                        d="M32 32 C25 22, 23 11, 29 8 C31 7, 32 9.5, 32 9.5 C32 9.5, 33 7, 35 8 C41 11, 39 22, 32 32 Z"
+                        transform="rotate(288 32 32)" />
 
-                        <line x1="32" y1="32" x2="32" y2="21" stroke-width="1.8"/>
-                        <line x1="32" y1="32" x2="42.5" y2="28.5" stroke-width="1.8"/>
-                        <line x1="32" y1="32" x2="38.5" y2="41" stroke-width="1.8"/>
-                        <line x1="32" y1="32" x2="25.5" y2="41" stroke-width="1.8"/>
-                        <line x1="32" y1="32" x2="21.5" y2="28.5" stroke-width="1.8"/>
+                    <line x1="32" y1="32" x2="32" y2="21" stroke-width="1.8" />
+                    <line x1="32" y1="32" x2="42.5" y2="28.5" stroke-width="1.8" />
+                    <line x1="32" y1="32" x2="38.5" y2="41" stroke-width="1.8" />
+                    <line x1="32" y1="32" x2="25.5" y2="41" stroke-width="1.8" />
+                    <line x1="32" y1="32" x2="21.5" y2="28.5" stroke-width="1.8" />
 
-                        <circle cx="32" cy="32" r="3.2" fill="#f1f5f9" stroke="currentColor" stroke-width="2.2"/>
-                    </svg>
+                    <circle cx="32" cy="32" r="3.2" fill="#f1f5f9" stroke="currentColor" stroke-width="2.2" />
+                </svg>
 
                 <span>Ewha<br>Market</span>
 
@@ -145,7 +157,8 @@
                 <div class="page-header c2-head">
                     <div>
                         <h1 data-i18n="browseCategory">Browse by Category</h1>
-                        <p class="text-muted" data-i18n="c2Intro">Pick what you need and go straight to the listings.</p>
+                        <p class="text-muted" data-i18n="c2Intro">Pick what you need and go straight to the listings.
+                        </p>
                     </div>
                     <span class="c2-trust">
                         <i data-lucide="shield-check" aria-hidden="true"></i>
@@ -158,23 +171,26 @@
                     <!-- BUY / RENT / SERVICES SWITCH + SEARCH -->
                     <div class="c2-top">
                         <div class="c2-seg" role="tablist" data-i18n-aria="c2WhatNeed" aria-label="What do you need?">
-                            <button type="button" class="on" role="tab" id="c2-tab-buy" aria-selected="true" aria-controls="c2-panel-buy" data-tab="buy">
+                            <button type="button" class="on" role="tab" id="c2-tab-buy" aria-selected="true"
+                                aria-controls="c2-panel-buy" data-tab="buy">
                                 <i data-lucide="shopping-bag" aria-hidden="true"></i><span data-i18n="buy">Buy</span>
                             </button>
-                            <button type="button" role="tab" id="c2-tab-rent" aria-selected="false" aria-controls="c2-panel-rent" data-tab="rent" tabindex="-1">
+                            <button type="button" role="tab" id="c2-tab-rent" aria-selected="false"
+                                aria-controls="c2-panel-rent" data-tab="rent" tabindex="-1">
                                 <i data-lucide="repeat" aria-hidden="true"></i><span data-i18n="rent">Rent</span>
                             </button>
-                            <button type="button" role="tab" id="c2-tab-service" aria-selected="false" aria-controls="c2-panel-service" data-tab="service" tabindex="-1">
-                                <i data-lucide="graduation-cap" aria-hidden="true"></i><span data-i18n="services">Services</span>
+                            <button type="button" role="tab" id="c2-tab-service" aria-selected="false"
+                                aria-controls="c2-panel-service" data-tab="service" tabindex="-1">
+                                <i data-lucide="graduation-cap" aria-hidden="true"></i><span
+                                    data-i18n="services">Services</span>
                             </button>
                         </div>
 
                         <form class="c2-find" action="search.html" method="GET" role="search">
                             <i data-lucide="search" aria-hidden="true"></i>
-                            <input type="search" name="q" id="c2Search"
-                                placeholder="Search in Buy, e.g. calculus"
-                                data-i18n-placeholder="c2SearchBuy"
-                                data-i18n-aria="c2SearchBuy" aria-label="Search in Buy, e.g. calculus">
+                            <input type="search" name="q" id="c2Search" placeholder="Search in Buy, e.g. calculus"
+                                data-i18n-placeholder="c2SearchBuy" data-i18n-aria="c2SearchBuy"
+                                aria-label="Search in Buy, e.g. calculus">
                             <input type="hidden" name="type" id="c2SearchType" value="buy">
                         </form>
                     </div>
@@ -186,22 +202,32 @@
                             <a class="c2-big" href="search.html?type=buy&amp;category=books">
                                 <img src="images/calculus-book.jpeg" alt="" loading="lazy">
                                 <span class="c2-tag" data-i18n="c2Popular">Popular</span>
-                                <div><strong data-i18n="c2Textbooks">Textbooks</strong><small data-i18n="c2TextbooksDesc">Course books from past semesters</small></div>
+                                <div><strong data-i18n="c2Textbooks">Textbooks</strong><small
+                                        data-i18n="c2TextbooksDesc">Course books from past semesters</small></div>
                             </a>
                             <a class="c2-big" href="search.html?type=notes&amp;category=study">
                                 <img src="images/cat-notes.jpg" alt="" loading="lazy">
                                 <span class="c2-tag" data-i18n="c2Popular">Popular</span>
-                                <div><strong data-i18n="c2StudyNotes">Study notes</strong><small data-i18n="c2StudyNotesDesc">Lecture notes and summaries</small></div>
+                                <div><strong data-i18n="c2StudyNotes">Study notes</strong><small
+                                        data-i18n="c2StudyNotesDesc">Lecture notes and summaries</small></div>
                             </a>
                         </div>
                         <h2 class="c2-label c2-label-gap" data-i18n="c2AllCategories">All categories</h2>
                         <div class="c2-grid">
-                            <a class="c2-tile" href="search.html?type=buy&amp;category=electronics"><i data-lucide="laptop" aria-hidden="true"></i><span data-i18n="electronics">Electronics</span></a>
-                            <a class="c2-tile" href="search.html?type=buy&amp;category=fashion"><i data-lucide="shirt" aria-hidden="true"></i><span data-i18n="clothes">Clothes</span></a>
-                            <a class="c2-tile" href="search.html?type=buy&amp;category=furniture"><i data-lucide="bed" aria-hidden="true"></i><span data-i18n="c2Dorm">Dorm essentials</span></a>
-                            <a class="c2-tile" href="search.html?type=buy&amp;category=stationery"><i data-lucide="pencil" aria-hidden="true"></i><span data-i18n="stationery">Stationery</span></a>
-                            <a class="c2-tile" href="search.html?type=free"><i data-lucide="gift" aria-hidden="true"></i><span data-i18n="freeItems">Free Items</span></a>
-                            <a class="c2-tile" href="search.html?type=buy&amp;category=other"><i data-lucide="package" aria-hidden="true"></i><span data-i18n="other">Other</span></a>
+                            <a class="c2-tile" href="search.html?type=buy&amp;category=electronics"><i
+                                    data-lucide="laptop" aria-hidden="true"></i><span
+                                    data-i18n="electronics">Electronics</span></a>
+                            <a class="c2-tile" href="search.html?type=buy&amp;category=fashion"><i data-lucide="shirt"
+                                    aria-hidden="true"></i><span data-i18n="clothes">Clothes</span></a>
+                            <a class="c2-tile" href="search.html?type=buy&amp;category=furniture"><i data-lucide="bed"
+                                    aria-hidden="true"></i><span data-i18n="c2Dorm">Dorm essentials</span></a>
+                            <a class="c2-tile" href="search.html?type=buy&amp;category=stationery"><i
+                                    data-lucide="pencil" aria-hidden="true"></i><span
+                                    data-i18n="stationery">Stationery</span></a>
+                            <a class="c2-tile" href="search.html?type=free"><i data-lucide="gift"
+                                    aria-hidden="true"></i><span data-i18n="freeItems">Free Items</span></a>
+                            <a class="c2-tile" href="search.html?type=buy&amp;category=other"><i data-lucide="package"
+                                    aria-hidden="true"></i><span data-i18n="other">Other</span></a>
                         </div>
                     </div>
 
@@ -212,19 +238,25 @@
                             <a class="c2-big" href="search.html?type=rent&amp;category=calculators">
                                 <img src="images/engineering-calculator.jpeg" alt="" loading="lazy">
                                 <span class="c2-tag" data-i18n="c2Popular">Popular</span>
-                                <div><strong data-i18n="calculators">Calculators</strong><small data-i18n="c2CalculatorsDesc">Borrow one for exam week</small></div>
+                                <div><strong data-i18n="calculators">Calculators</strong><small
+                                        data-i18n="c2CalculatorsDesc">Borrow one for exam week</small></div>
                             </a>
                             <a class="c2-big" href="search.html?type=rent&amp;category=books">
                                 <img src="images/linear-algebra.jpg" alt="" loading="lazy">
                                 <span class="c2-tag" data-i18n="c2Popular">Popular</span>
-                                <div><strong data-i18n="c2Textbooks">Textbooks</strong><small data-i18n="c2RentBooksDesc">Rent for one semester</small></div>
+                                <div><strong data-i18n="c2Textbooks">Textbooks</strong><small
+                                        data-i18n="c2RentBooksDesc">Rent for one semester</small></div>
                             </a>
                         </div>
                         <h2 class="c2-label c2-label-gap" data-i18n="c2AllCategories">All categories</h2>
                         <div class="c2-grid">
-                            <a class="c2-tile" href="search.html?type=rent&amp;category=cameras"><i data-lucide="camera" aria-hidden="true"></i><span data-i18n="c2Cameras">Cameras</span></a>
-                            <a class="c2-tile" href="search.html?type=rent&amp;category=event-equipment"><i data-lucide="flask-conical" aria-hidden="true"></i><span data-i18n="c2StudyEquipment">Study equipment</span></a>
-                            <a class="c2-tile" href="search.html?type=rent&amp;category=other"><i data-lucide="package" aria-hidden="true"></i><span data-i18n="other">Other</span></a>
+                            <a class="c2-tile" href="search.html?type=rent&amp;category=cameras"><i data-lucide="camera"
+                                    aria-hidden="true"></i><span data-i18n="c2Cameras">Cameras</span></a>
+                            <a class="c2-tile" href="search.html?type=rent&amp;category=event-equipment"><i
+                                    data-lucide="flask-conical" aria-hidden="true"></i><span
+                                    data-i18n="c2StudyEquipment">Study equipment</span></a>
+                            <a class="c2-tile" href="search.html?type=rent&amp;category=other"><i data-lucide="package"
+                                    aria-hidden="true"></i><span data-i18n="other">Other</span></a>
                         </div>
                     </div>
 
@@ -235,18 +267,24 @@
                             <a class="c2-big" href="search.html?type=services&amp;category=tutoring">
                                 <img src="images/python-tutoring.jpeg" alt="" loading="lazy">
                                 <span class="c2-tag" data-i18n="c2Popular">Popular</span>
-                                <div><strong data-i18n="tutoring">Tutoring</strong><small data-i18n="c2TutoringDesc">Learn from Ewha students</small></div>
+                                <div><strong data-i18n="tutoring">Tutoring</strong><small
+                                        data-i18n="c2TutoringDesc">Learn from Ewha students</small></div>
                             </a>
                             <a class="c2-big" href="search.html?type=services&amp;category=language">
                                 <img src="images/language-exchange.jpeg" alt="" loading="lazy">
                                 <span class="c2-tag" data-i18n="c2Popular">Popular</span>
-                                <div><strong data-i18n="languageExchange">Language Exchange</strong><small data-i18n="c2LanguageDesc">Practice Korean and English</small></div>
+                                <div><strong data-i18n="languageExchange">Language Exchange</strong><small
+                                        data-i18n="c2LanguageDesc">Practice Korean and English</small></div>
                             </a>
                         </div>
                         <h2 class="c2-label c2-label-gap" data-i18n="c2AllCategories">All categories</h2>
                         <div class="c2-grid">
-                            <a class="c2-tile" href="search.html?type=services&amp;category=study-groups"><i data-lucide="users" aria-hidden="true"></i><span data-i18n="c2StudyPartner">Study partner</span></a>
-                            <a class="c2-tile" href="search.html?type=services&amp;category=skill-sharing"><i data-lucide="sparkles" aria-hidden="true"></i><span data-i18n="c2SkillSharing">Skill sharing</span></a>
+                            <a class="c2-tile" href="search.html?type=services&amp;category=study-groups"><i
+                                    data-lucide="users" aria-hidden="true"></i><span data-i18n="c2StudyPartner">Study
+                                    partner</span></a>
+                            <a class="c2-tile" href="search.html?type=services&amp;category=skill-sharing"><i
+                                    data-lucide="sparkles" aria-hidden="true"></i><span data-i18n="c2SkillSharing">Skill
+                                    sharing</span></a>
                         </div>
                     </div>
 
@@ -264,8 +302,10 @@
                 </section>
 
                 <!-- + Add item button -->
-                <a href="add-item.html" class="add-item-bar" data-i18n-aria="btn.addItem" data-i18n-title="btn.addItem" aria-label="Add item" title="Add item">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
+                <a href="add-item.html" class="add-item-bar" data-i18n-aria="btn.addItem" data-i18n-title="btn.addItem"
+                    aria-label="Add item" title="Add item">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"
+                        stroke-linecap="round" aria-hidden="true">
                         <line x1="12" y1="5" x2="12" y2="19" />
                         <line x1="5" y1="12" x2="19" y2="12" />
                     </svg>
@@ -384,7 +424,7 @@
         </div>
 
     </div>
-
+    <script type="module" src="auth-ui.js"></script>
 </body>
 
 </html>

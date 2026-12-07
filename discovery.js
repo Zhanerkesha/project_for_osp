@@ -92,7 +92,7 @@ import { paintButton } from "./favorites.js";
 
             return {
                 id: item.listingId,
-                title: item.title || "Untitled",
+                title: formatListingTitle(item.title),
                 type: type,
                 category: type === "buy" && price === 0
                     ? "free-items"
@@ -102,7 +102,9 @@ import { paintButton } from "./favorites.js";
                 priceUnit: unitMap[item.priceUnit] || "",
                 description: item.description || "",
                 image: item.imageUrl || "images/ewha.jpg",
-                courseName: item.courseName || "",
+                courseName: item.courseName
+                    ? formatListingTitle(item.courseName)
+                    : "",
                 courseCode: item.courseCode || "",
                 subject: item.subject || "",
                 date: item.createdAt || 0,
@@ -246,6 +248,28 @@ import { paintButton } from "./favorites.js";
     // HELPER FUNCTIONS
     // =====================================
 
+    function formatListingTitle(value) {
+        const title = String(value || "Untitled").trim();
+
+        const correctedTitles = {
+            "ribbon pouch": "Ribbon Pouch",
+            "snoopy tshirt": "Snoopy T-shirt",
+            "pencilcase": "Pencil Case",
+            "english service": "English Service",
+            "math for ai notes": "Math for AI Notes",
+            "korean language mentor": "Korean Language Mentor",
+            "ipad a16 protective case": "iPad A16 Protective Case",
+            "korean language and culture": "Korean Language and Culture",
+            "koreqa language and culture": "Korean Language and Culture",
+            "korean language": "Korean Language",
+            "korea language": "Korean Language",
+            "embedded systems": "Embedded Systems",
+            "calculator": "Calculator",
+            "piano": "Piano"
+        };
+
+        return correctedTitles[title.toLowerCase()] || title;
+    }
     function normalize(value) {
 
         return String(value || "")
