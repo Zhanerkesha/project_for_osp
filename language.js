@@ -431,7 +431,6 @@ const listingTranslations = {
     "Pencil Case": "필통",
     "English Service": "영어 서비스",
     "Math for AI Notes": "인공지능 수학 필기",
-    "Korean Language Mentor": "한국어 멘토",
     "Arabic-Russian Language Exchange": "아랍어-러시아어 언어 교환",
     "math for AI notes": "인공지능 수학 필기",
     "english service": "영어 서비스",
