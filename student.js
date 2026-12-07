@@ -169,6 +169,18 @@ function renderStats() {
     $("cnt" + type.charAt(0).toUpperCase() + type.slice(1)).textContent =
       active.filter((l) => l.listingType === type).length;
   });
+  $("cntDone").textContent = done.length;
+}
+
+function isDone(listing) {
+  return DONE_STATUSES.includes(listing.status);
+}
+
+// "Sold" / "Rented" / "Done" label for a finished deal
+function doneLabel(listing) {
+  if (listing.listingType === "rent") return t("student.doneLabel.rent");
+  if (listing.listingType === "service") return t("student.doneLabel.service");
+  return t("student.doneLabel.buy");
 }
 
 // Badge colour + label, same as the "Featured Listings" cards on categories.html
@@ -225,19 +237,39 @@ function createCard(listing) {
     .filter(Boolean)
     .join(" • ");
 
+  // Finished deals stay visible (they build trust) but look faded, with a "Sold" stamp
+  if (isDone(listing)) {
+    card.classList.add("is-done");
+    const stamp = document.createElement("span");
+    stamp.className = "student-card-done";
+    stamp.textContent = doneLabel(listing);
+    imageBox.appendChild(stamp);
+  }
+
   body.append(price, title, meta);
   card.append(imageBox, body);
   return card;
+}
+
+// Change an element's translation key and text together, so a later language switch keeps it right
+function setI18n(el, key) {
+  el.setAttribute("data-i18n", key);
+  el.textContent = t(key);
 }
 
 function renderListings() {
   const grid = $("stuGrid");
   grid.textContent = "";
 
+  const showDone = state.filter === "done";
   const shown = state.listings
-    .filter(isActive)
-    .filter((l) => state.filter === "all" || l.listingType === state.filter)
-    .sort((a, b) => toMillis(b.createdAt) - toMillis(a.createdAt));
+    .filter(showDone ? isDone : isActive)
+    .filter((l) => showDone || state.filter === "all" || l.listingType === state.filter)
+    .sort((a, b) => toMillis(b.updatedAt || b.createdAt) - toMillis(a.updatedAt || a.createdAt));
+
+  // Heading and empty message follow the tab: "Active listings" or "Completed deals"
+  setI18n($("stuListingsTitle"), showDone ? "student.listingsDone" : "student.listings");
+  setI18n($("stuEmpty").querySelector("p"), showDone ? "student.emptyDone" : "student.empty");
 
   shown.forEach((listing) => grid.appendChild(createCard(listing)));
   $("stuEmpty").hidden = shown.length > 0;

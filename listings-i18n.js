@@ -215,7 +215,7 @@
       "login.success": "Login successful! Redirecting...",
       "login.error.credentials": "Incorrect email or password.",
       "login.error.attempts": "Too many attempts. Please try again later.",
-      "login.error.network": "Network error. Please check your connection.",
+      "login.error.network": "Couldn't reach the login server. Turn off ad blockers or VPN for this site, or try another browser or network.",
       "login.error.general": "Login failed. Please try again.",
       "login.success.verification":
         "Verification email sent. Please check your inbox.",
@@ -256,7 +256,7 @@
       "register.error.terms": "Please accept the content policy to continue.",
       "register.error.exists":
         "An account with this email already exists. Try logging in.",
-      "register.error.network": "Network error. Please check your connection.",
+      "register.error.network": "Couldn't reach the login server. Turn off ad blockers or VPN for this site, or try another browser or network.",
       "register.error.attempts": "Too many attempts. Please try again later.",
       "register.error.general":
         "Could not create the account. Please try again.",
@@ -588,7 +588,7 @@
       "login.error.attempts":
         "시도가 너무 많습니다. 잠시 후 다시 시도해 주세요.",
       "login.error.network":
-        "네트워크 오류입니다. 인터넷 연결을 확인해 주세요.",
+        "로그인 서버에 연결할 수 없습니다. 이 사이트에서 광고 차단기나 VPN을 끄거나, 다른 브라우저 또는 네트워크로 다시 시도해 주세요.",
       "login.error.general": "로그인에 실패했습니다. 다시 시도해 주세요.",
       "login.success.verification":
         "인증 이메일을 보냈습니다. 받은 편지함을 확인해 주세요.",
@@ -629,7 +629,7 @@
       "register.error.exists":
         "이미 이 이메일로 가입된 계정이 있습니다. 로그인해 주세요.",
       "register.error.network":
-        "네트워크 오류입니다. 인터넷 연결을 확인해 주세요.",
+        "로그인 서버에 연결할 수 없습니다. 이 사이트에서 광고 차단기나 VPN을 끄거나, 다른 브라우저 또는 네트워크로 다시 시도해 주세요.",
       "register.error.attempts":
         "시도가 너무 많습니다. 잠시 후 다시 시도해 주세요.",
       "register.error.general": "계정을 만들 수 없습니다. 다시 시도해 주세요.",
