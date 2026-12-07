@@ -374,6 +374,7 @@ const dictionary = {
     searchResults: ["Search Results", "검색 결과"],
     availableListings: ["Available Listings", "등록된 게시글"],
     noResults: ["No results found", "검색 결과가 없습니다"],
+    noResultsDescription: ["Try a different keyword, change your filters, or broaden your search.", "다른 검색어를 입력하거나 필터 및 검색 범위를 변경해 보세요."],
 
     noResultsDescription: [
         "Try another keyword or change your filters.",
