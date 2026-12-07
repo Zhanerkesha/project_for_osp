@@ -98,6 +98,10 @@ import { paintButton } from "./favorites.js";
                     ? "free-items"
                     : categoryMap[item.category] || item.category,
                 condition: conditionMap[item.condition] || "",
+                // Original values from add-item, saved with a heart so the
+                // Favorites page groups and translates them like item-detail does
+                rawCategory: item.category || "",
+                rawCondition: item.condition || "",
                 price: price,
                 priceUnit: unitMap[item.priceUnit] || "",
                 description: item.description || "",
@@ -580,8 +584,8 @@ import { paintButton } from "./favorites.js";
         wishlistButton.dataset.favImage = listing.image;
         wishlistButton.dataset.favLink = detailURL;
         wishlistButton.dataset.favLocation = listing.location || "";
-        wishlistButton.dataset.favCategory = listing.category || "";
-        wishlistButton.dataset.favCondition = listing.condition || "";
+        wishlistButton.dataset.favCategory = listing.rawCategory || listing.category || "";
+        wishlistButton.dataset.favCondition = listing.rawCondition || listing.condition || "";
         wishlistButton.dataset.favType = listing.type === "services" ? "service"
             : (listing.type === "notes" ? "buy" : listing.type);
         paintButton(wishlistButton);
