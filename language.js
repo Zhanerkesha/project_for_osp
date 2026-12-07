@@ -335,6 +335,7 @@ const dictionary = {
     priceRange: ["Price Range", "가격 범위"],
     min: ["Min", "최소"],
     max: ["Max", "최대"],
+    topSearchPlaceholder: ["Enter item title, course code, or keyword...", "상품명, 과목 코드 또는 검색어를 입력하세요..."],
 
     courseCode: ["Course Code / Name", "과목 코드 / 과목명"],
 
@@ -941,8 +942,8 @@ function applyLanguage(language) {
     if (languageButton) {
         languageButton.textContent =
             currentLanguage === "en"
-                ? "🌐 한국어"
-                : "🌐 EN";
+                ? "🌐 EN"
+                : "🌐 KO";
 
         languageButton.title =
             currentLanguage === "en"
