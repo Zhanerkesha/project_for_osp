@@ -8,7 +8,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 First public release of Ewha Market, the campus-only marketplace for verified Ewha students.
 
 ### Added
-- Ewha-only accounts: sign up with `@ewha.ac.kr` / `@ewhain.net`, email verification, password reset and email links that return to the login page (#43, #44, #55)
+- Ewha-only accounts: sign up with `@ewha.ac.kr` / `@ewhain.net`, email verification, password reset and email links that return to the login page (#44, #55)
 - Listings for Buy & Sell, Rent & Borrow, Student Services and Study Notes, with My Listings to edit, mark as sold/rented or delete
 - Up to 5 photos per listing and a Swiper photo gallery on the item page (#47)
 - Home page shows the latest real listings from Firestore (#46)
