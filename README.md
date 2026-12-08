@@ -5,6 +5,8 @@ Team **code_till_death** · Open Software Platform (Fall 2026)
 
 **Live site:** https://zhanerkesha.github.io/project_for_osp/
 
+![Ewha Market home page](images/screenshot-home.jpg)
+
 ## Features
 - **Ewha-only accounts** — sign up with `@ewha.ac.kr` / `@ewhain.net` and verify by email
 - **Buy & Sell, Rent & Borrow, Student Services, Study Notes** in one place
@@ -24,8 +26,14 @@ Team **code_till_death** · Open Software Platform (Fall 2026)
 2. Choose the type (Buy, Rent or Service), then add a title, price, description, up to 5 photos and meetup spot.
 3. Manage your posts in **My Listings**: edit, mark as sold or rented, or delete.
 
-**Run locally:** `git clone https://github.com/Zhanerkesha/project_for_osp.git`,
-open the folder in VS Code, and start it with the Live Server extension.
+## Run locally
+1. Clone the repo: `git clone https://github.com/Zhanerkesha/project_for_osp.git`
+2. Open the folder in VS Code and start it with the **Live Server** extension.
+   Opening the HTML files directly (`file://`) does not work, because the pages use JavaScript modules.
+3. App Check: copy `app-check-debug.example.js` to `app-check-debug.local.js` and paste the team's debug token
+   (ask a teammate with Firebase access). This file is in `.gitignore`, so the token never goes to GitHub.
+   Without it, Firebase prints a debug token in the browser console that must be registered in
+   Firebase Console → App Check → Manage debug tokens before listings load on localhost.
 
 ## Built with open source
 | Library | Version | License | How we use it | Instead of | Why we chose it |
@@ -60,6 +68,15 @@ Libraries load from their official CDNs (not redistributed). Versions are pinned
 - At least one teammate review before merging, using our PR template in `.github/`
 - Roles and deadlines tracked in our team Notion
 
+## How to contribute
+1. Create a branch from `main`: `feature/<name>` for new work, `fix/<name>` for bug fixes.
+2. Make small commits with clear messages (what changed and why).
+3. Open a pull request into `main` and fill in the PR template (`.github/pull_request_template.md`).
+4. At least **1 teammate review and approval** is required; `main` is protected.
+5. Merge, then delete the branch. GitHub Pages updates the live site from `main` about a minute later.
+
+Found a bug? Open an issue with the page, the steps to reproduce it and a screenshot.
+
 ## Team
 | Member | GitHub | Role | Pages |
 | --- | --- | --- | --- |
@@ -75,3 +92,10 @@ Libraries load from their official CDNs (not redistributed). Versions are pinned
 - Icons: [Lucide](https://lucide.dev) (ISC)
 - Photo gallery: [Swiper](https://swiperjs.com) (MIT)
 - Map: [Leaflet](https://leafletjs.com) (BSD-2-Clause), map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (ODbL)
+
+## Changelog
+See [CHANGELOG.md](CHANGELOG.md). Current version: **v1.0.0**.
+
+## License
+Ewha Market is released under the [MIT License](LICENSE).
+Third-party libraries keep their own licenses (see *Built with open source*), and photos from Unsplash follow the Unsplash License.
