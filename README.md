@@ -11,7 +11,7 @@ Team **code_till_death** · Open Software Platform (Fall 2026)
 - **Ewha-only accounts** — sign up with `@ewha.ac.kr` / `@ewhain.net` and verify by email
 - **Buy & Sell, Rent & Borrow, Student Services, Study Notes** in one place
 - **Search and categories** to find items quickly
-- **Favorites and 1:1 chat** with sellers
+- **Favorites and 1:1 chat** with sellers (chat messages are a demo for now and are not saved yet)
 - **Korean / English** language toggle
 
 ## How to use
@@ -39,8 +39,7 @@ Team **code_till_death** · Open Software Platform (Fall 2026)
 | Library | Version | License | How we use it | Instead of | Why we chose it |
 | --- | --- | --- | --- | --- | --- |
 | [Firebase JS SDK](https://github.com/firebase/firebase-js-sdk) – Auth | 10.14.1 | Apache-2.0 | Sign-up, login, email verification, password reset | Supabase Auth | Built-in email verification enforces Ewha-only access; runs fully in the browser on static hosting |
-| [Firebase JS SDK](https://github.com/firebase/firebase-js-sdk) – Firestore | 10.14.1 | Apache-2.0 | Listings, users, favorites, real-time chat | Supabase, PocketBase | Flexible documents fit 3 listing types; real-time sync makes chat work without our own server |
-| [Fuse.js](https://www.fusejs.io) | 7.0.0 | Apache-2.0 | Typo-tolerant fuzzy search on `search.html` | Lunr.js | Lightweight client-side fuzzy matching with zero backend setup |
+| [Firebase JS SDK](https://github.com/firebase/firebase-js-sdk) – Firestore | 10.14.1 | Apache-2.0 | Listings, users, favorites, chats and contacts | Supabase, PocketBase | Flexible documents fit 3 listing types; real-time updates without running our own server |
 | [Lucide](https://lucide.dev) | 0.468.0 | ISC | Category icons | Font Awesome | Free, no attribution required, consistent style | 
 | [Swiper](https://swiperjs.com) | 11.2.10 | MIT | Swipe gallery for listings with several photos on `item-detail.html` | CSS scroll-snap | Touch swiping, pagination dots, keyboard and screen-reader support out of the box |
 | [Git](https://git-scm.com) | — | GPL-2.0 | Branches, pull requests, peer review | — | Lets 6 members build in parallel |
